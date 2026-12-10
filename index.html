@@ -85,20 +85,20 @@
     .hud-top {
       position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px;
       z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; pointer-events: none;
+      gap: 8px; pointer-events: none;
     }
 
     .hud-pill {
       pointer-events: auto; background: var(--glass-bg); border: 1px solid var(--border-soft);
       border-radius: var(--radius-md); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-hud); padding: 7px 12px; display: flex; align-items: center; gap: 11px;
+      box-shadow: var(--shadow-hud); padding: 6px 10px; display: flex; align-items: center; gap: 8px;
     }
 
-    .sim-diamond { width: 24px; height: 24px; display: grid; place-items: center; flex-shrink: 0; }
-    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 15px; letter-spacing: 0.03em; line-height: 1.2; }
-    .brand-sub { font-size: 12px; color: var(--ink-secondary); display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+    .sim-diamond { width: 22px; height: 22px; display: grid; place-items: center; flex-shrink: 0; }
+    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-secondary); display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
 
-    .status-chip { padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--amber-soft); color: var(--amber-ink); }
+    .status-chip { padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--amber-soft); color: var(--amber-ink); }
     .status-chip.wild { background: var(--sage-soft); color: #91e5ab; }
     .status-chip.live { background: var(--slate-soft); color: #a7d5f7; }
     .status-chip.cloud-off { background: rgba(255, 255, 255, 0.08); color: var(--ink-secondary); }
@@ -110,9 +110,9 @@
     .cloud-steps ol { margin: 8px 0 0 18px; padding: 0; }
     .cloud-steps code { font-family: var(--font-mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, 0.35); color: #f6e7d4; }
 
-    .needs-strip { display: flex; align-items: center; gap: 12px; }
-    .need-item { width: 88px; }
-    .need-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+    .needs-strip { display: flex; align-items: center; gap: 8px; }
+    .need-item { width: 66px; }
+    .need-head { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px; }
     .need-head span:first-child { color: var(--ink-secondary); }
     .need-head span:last-child { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
     .need-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; }
@@ -121,7 +121,8 @@
     .need-fill.sta { background: var(--amber); }
     .need-fill.san { background: var(--slate); }
 
-    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .toolbar-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .toolbar-group .btn { min-height: 34px; padding: 5px 8px; font-size: 11.5px; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -173,11 +174,11 @@
       box-shadow: var(--shadow-hud); overflow: hidden;
     }
     .story-dock.minimized .story-body { display: none; }
-    .story-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--border-soft); cursor: pointer; }
+    .story-head { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--border-soft); cursor: pointer; }
     .story-title-wrap { min-width: 0; }
     .story-title { font-family: var(--font-serif); font-size: 15px; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .story-sub { font-size: 12px; color: var(--ink-secondary); }
-    .story-body { padding: 12px 14px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 55vh; position: relative; }
+    .story-body { flex: 1; min-height: 0; padding: 12px 14px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 55vh; position: relative; }
 
     .ai-loading-bar {
       display: none; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 9px;
@@ -226,12 +227,12 @@
       box-shadow: var(--shadow-hud); overflow: hidden; display: none; flex-direction: column; max-height: 66vh;
     }
     .drawer-dock.open { display: flex; }
-    .drawer-tabs { display: flex; border-bottom: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.04); overflow-x: auto; scrollbar-width: none; }
+    .drawer-tabs { display: flex; flex-shrink: 0; border-bottom: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.04); overflow-x: auto; scrollbar-width: none; }
     .drawer-tabs::-webkit-scrollbar { display: none; }
     .drawer-tab { flex: 1 0 auto; min-height: 40px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; white-space: nowrap; }
     .drawer-tab.active { color: var(--amber-ink); border-bottom-color: var(--amber); background: rgba(255, 255, 255, 0.05); }
     #btnCloseDrawer { position: sticky; right: 0; background: #231e19; border-left: 1px solid var(--border-soft); flex: 0 0 34px !important; z-index: 2; }
-    .drawer-content { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-content { flex: 1; min-height: 0; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 
     /* Create-a-Sim & Pet Studio Controls */
     .cas-section { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-soft); }
@@ -312,15 +313,153 @@
     .toast-msg { background: rgba(24, 20, 16, 0.95); border: 1px solid var(--amber); border-radius: 999px; padding: 7px 15px; font-size: 13px; color: var(--ink-primary); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48); animation: fadeSlide 0.2s ease; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Collapsible Panels & Zen Pure-Scenery Mode */
+    .hud-mini-vitals { display: none; align-items: center; gap: 6px; font-size: 11px; font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+    .mv-hp { color: #ff9c90; } .mv-sta { color: #f8c682; } .mv-san { color: #9fd0f5; }
+    .hud-compact-actions { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; flex-shrink: 0; }
+    .btn-mini { min-height: 28px; padding: 3px 8px; font-size: 11.5px; border-radius: 8px; }
+    .mobile-only-btn { display: none; }
+
+    .cam-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px 3px; border-bottom: 1px solid var(--border-soft); margin-bottom: 2px; font-size: 11px; font-weight: 700; color: var(--amber-ink); }
+    .cam-fold-btn { background: transparent; border: none; color: var(--ink-secondary); cursor: pointer; font-size: 12px; padding: 2px 5px; border-radius: 6px; line-height: 1; }
+    .cam-fold-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink-primary); }
+    .camera-dock.collapsed .cam-body { display: none; }
+    .camera-dock.collapsed .cam-card-head { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .cam-body { display: flex; flex-direction: column; gap: 5px; }
+
+    #hudToolbarPill.collapsed, #hudNeedsPill.collapsed { display: none; }
+
+    /* Zen Mode (Pure Fullscreen 3D Scenery) */
+    .zen-exit-btn {
+      position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; z-index: 45;
+      display: none; align-items: center; gap: 5px;
+      padding: 6px 12px; min-height: 34px; border-radius: 999px;
+      background: rgba(18, 16, 13, 0.64); border: 1px solid rgba(242, 230, 210, 0.32);
+      color: var(--ink-primary); font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .app-3d.zen-ui .zen-exit-btn { display: inline-flex; }
+    .app-3d.zen-ui .hud-top,
+    .app-3d.zen-ui .camera-dock,
+    .app-3d.zen-ui .story-dock,
+    .app-3d.zen-ui .drawer-dock,
+    .app-3d.zen-ui .mode-bar,
+    .app-3d.zen-ui .placement-banner {
+      display: none !important;
+    }
+
     @media (max-width: 960px) {
       .placement-banner { top: 136px; }
       .mode-bar { top: 132px; max-width: calc(100vw - 24px); }
     }
-    @media (max-width: 820px) {
-      .need-item { width: 70px; }
-      .camera-dock { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); right: 10px; }
-      .story-dock { width: calc(100vw - 92px); left: 10px; }
-      .drawer-dock { width: calc(100vw - 20px); right: 10px; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; }
+
+    /* Mobile Portrait & Landscape Compact Collapsible HUD */
+    @media (max-width: 920px), (max-height: 560px) {
+      .mobile-only-btn { display: inline-flex; }
+      .hud-top {
+        top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px;
+        gap: 6px; align-items: flex-start;
+      }
+      #hudBrandPill {
+        width: 100%; padding: 4px 8px; gap: 6px; border-radius: 12px;
+        min-height: 36px; flex-wrap: nowrap;
+      }
+      #hudBrandPill .sim-diamond { width: 17px; height: 17px; }
+      #hudBrandPill .sim-diamond svg { width: 15px; height: 19px; }
+      #hudBrandPill .brand-title { display: none; }
+      #hudBrandPill .brand-info { min-width: 0; flex: 1; overflow: hidden; }
+      #hudBrandPill .brand-sub {
+        margin-top: 0; gap: 4px; flex-wrap: nowrap; overflow: hidden;
+        font-size: 11px; white-space: nowrap;
+      }
+      #hudEngineChip { display: none; }
+      #hudDayClock { overflow: hidden; text-overflow: ellipsis; }
+      .hud-mini-vitals { display: inline-flex; }
+
+      #hudNeedsPill { width: auto; padding: 5px 10px; border-radius: 11px; }
+      .need-item { width: 68px; }
+      .need-head { font-size: 11px; margin-bottom: 2px; }
+
+      #hudToolbarPill {
+        width: 100%; padding: 5px 7px; gap: 5px; border-radius: 12px;
+        justify-content: flex-start;
+      }
+      #hudToolbarPill .btn { min-height: 32px; padding: 4px 8px; font-size: 11.5px; }
+
+      /* Mobile Camera Panel: Collapsed completely off-screen until tapped, expands as compact 2-col grid! */
+      .camera-dock {
+        top: calc(max(6px, env(safe-area-inset-top)) + 44px);
+        right: 8px; bottom: auto; z-index: 28;
+      }
+      .camera-dock.collapsed { display: none; }
+      .camera-dock .cam-card {
+        width: 168px; padding: 6px; max-height: calc(100dvh - 58px); overflow-y: auto;
+      }
+      .camera-dock .cam-body {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+      }
+      .camera-dock .cam-row { display: flex; gap: 3px; min-width: 0; }
+      .camera-dock .cam-btn {
+        min-height: 30px; min-width: 0; padding: 3px 5px; font-size: 11px; border-radius: 7px;
+      }
+      .camera-dock .cam-row .cam-btn { padding: 3px 2px; }
+
+      /* Compact Mode Bars & Placement Banner */
+      .mode-bar {
+        top: calc(max(6px, env(safe-area-inset-top)) + 44px);
+        max-width: calc(100vw - 16px); padding: 5px 9px; gap: 5px;
+        font-size: 11px; border-radius: 12px;
+      }
+      .mode-bar .mode-desc-long { display: none; }
+      .placement-banner {
+        top: calc(max(6px, env(safe-area-inset-top)) + 44px);
+        max-width: calc(100vw - 16px); padding: 5px 10px; font-size: 11.5px;
+      }
+      .toast-box { top: calc(max(6px, env(safe-area-inset-top)) + 46px); }
+      .toast-msg { font-size: 12px; padding: 5px 12px; }
+
+      /* Slim Bottom Story Card (auto-minimized to compact caption pill on mobile!) */
+      .story-dock {
+        left: 8px; bottom: max(8px, env(safe-area-inset-bottom));
+        width: calc(100vw - 16px); max-width: 420px; border-radius: 13px;
+      }
+      .story-dock.minimized { width: auto; max-width: min(310px, calc(100vw - 16px)); }
+      .story-dock.minimized .story-head { padding: 6px 10px; gap: 8px; }
+      .story-dock.minimized .story-sub { display: none; }
+      .story-dock.minimized .story-title { font-size: 13px; }
+      .story-head { padding: 8px 11px; }
+      .story-body { max-height: 38dvh; padding: 9px 11px 11px; }
+
+      /* Portrait Mobile Drawer: Clean Bottom Half-Sheet */
+      .drawer-dock {
+        left: 8px; right: 8px; width: auto;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        max-height: 48dvh; z-index: 32; border-radius: 14px;
+      }
+    }
+
+    /* Extra Narrow Portrait Phone Tuning (e.g. iPhone 375~430px vertical) */
+    @media (max-width: 600px) {
+      #hudCloudChip, #hudDayClock, .btn-label-wide { display: none; }
+      #hudModeChip { padding: 1px 6px; font-size: 10.5px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+      .hud-mini-vitals { gap: 4px; font-size: 10.5px; }
+      .hud-compact-actions { gap: 4px; }
+      .btn-mini { padding: 3px 7px; font-size: 11px; }
+    }
+
+    /* Extra Landscape Phone Tuning (e.g. iPhone 844x390 horizontal) */
+    @media (max-height: 560px) {
+      #hudToolbarPill {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: auto; max-width: calc(100vw - 16px);
+      }
+      #hudToolbarPill::-webkit-scrollbar { display: none; }
+      .story-dock { width: min(340px, 56vw); }
+      .story-body { max-height: 48dvh; }
+      .drawer-dock {
+        left: auto; right: 8px; width: min(340px, 49vw);
+        max-height: calc(100dvh - 54px); bottom: max(6px, env(safe-area-inset-bottom));
+      }
     }
   </style>
 </head>
@@ -329,17 +468,18 @@
     <canvas id="glCanvas" aria-label="無盡邊境與小屋 3D v3 光遇風互動世界"></canvas>
     <div id="worldOverlay"><div id="worldTooltip" class="world-tooltip"></div></div>
     <div id="constellationLayer" aria-label="觀星星座互動圖層"></div>
+    <button id="btnExitZen" class="zen-exit-btn" type="button" title="恢復顯示操作介面">👁️ 顯示面板</button>
 
     <!-- Top Floating HUD -->
     <header class="hud-top">
-      <div class="hud-pill">
+      <div id="hudBrandPill" class="hud-pill">
         <div class="sim-diamond" aria-hidden="true">
           <svg id="hudPlumbob" width="20" height="24" viewBox="0 0 20 24">
             <polygon points="10,1 19,12 10,23 1,12" fill="#5ea878" stroke="#c8f5d6" stroke-width="1.2" />
             <polygon points="10,1 14,12 10,23 6,12" fill="rgba(255,255,255,0.22)" />
           </svg>
         </div>
-        <div>
+        <div class="brand-info">
           <div class="brand-title">無盡邊境與小屋 3D</div>
           <div class="brand-sub">
             <span id="hudModeChip" class="status-chip">🏡 小屋安全區</span>
@@ -348,9 +488,19 @@
             <span id="hudDayClock">第 1 天 · 晨光 · 雲海霞光</span>
           </div>
         </div>
+        <div class="hud-mini-vitals" aria-label="簡要生命體力精神">
+          <span class="mv-hp">♥<span id="miniHp">100</span></span>
+          <span class="mv-sta">⚡<span id="miniSta">100</span></span>
+          <span class="mv-san">✦<span id="miniSan">100</span></span>
+        </div>
+        <div class="hud-compact-actions">
+          <button id="btnHudMenuToggle" class="btn btn-mini mobile-only-btn" type="button" title="展開或收合功能選單與數值條">☰ 選單</button>
+          <button id="btnCamDockToggle" class="btn btn-mini mobile-only-btn" type="button" title="展開或收合鏡頭、天氣與觀星控制">📷<span class="btn-label-wide"> 視角</span></button>
+          <button id="btnZenToggle" class="btn btn-mini" type="button" title="一鍵隱藏所有介面，純淨欣賞 3D 風景">👁️</button>
+        </div>
       </div>
 
-      <div class="hud-pill">
+      <div id="hudNeedsPill" class="hud-pill">
         <div class="needs-strip">
           <div class="need-item">
             <div class="need-head"><span>生命</span><span id="valHp">100</span></div>
@@ -367,7 +517,7 @@
         </div>
       </div>
 
-      <div class="hud-pill toolbar-group">
+      <div id="hudToolbarPill" class="hud-pill toolbar-group">
         <button id="btnToggleAvatar" class="btn" type="button" title="模擬市民：自訂角色性別、髮型、服飾與配色">👤 造型</button>
         <button id="btnTogglePet" class="btn" type="button" title="領養與照顧你的 3D 療癒寵物夥伴">🐾 養寵</button>
         <button id="btnToggleCabinBuild" class="btn" type="button" title="模擬市民：小屋內部 3D 傢俱佈置與真室內體驗">🪑 佈置</button>
@@ -387,38 +537,44 @@
 
     <!-- True Interior Room Experience Bar -->
     <div id="interiorBar" class="mode-bar interior">
-      <span>🛋️ <strong>真室內漫遊模式</strong> · 拖曳 360° 環顧你的溫馨虛擬房，點擊傢俱、火爐或寵物即可互動</span>
+      <span>🛋️ <strong>真室內漫遊</strong><span class="mode-desc-long"> · 拖曳 360° 環顧你的溫馨虛擬房，點擊傢俱、火爐或寵物即可互動</span></span>
       <button id="btnInteriorBuild" class="btn btn-primary" style="min-height:30px;padding:3px 10px;" type="button">🪑 佈置傢俱</button>
       <button id="btnExitInterior" class="btn" style="min-height:30px;padding:3px 10px;" type="button">🏡 返回剖面</button>
     </div>
 
     <!-- Stargazing Constellation Mode Bar -->
     <div id="stargazeBar" class="mode-bar">
-      <span id="stargazeSummary">🔭 <strong>觀星模式</strong> · 拖曳仰望星空並點擊發光星座收集祝福（0/5）</span>
+      <span id="stargazeSummary">🔭 <strong>觀星模式</strong><span class="mode-desc-long"> · 拖曳仰望星空並點擊發光星座收集祝福（0/5）</span></span>
       <div id="stargazeChips" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;"></div>
       <button id="btnStarWish" class="btn btn-primary" style="min-height:30px;padding:3px 10px;" type="button">🌠 對流星許願</button>
       <button id="btnExitStargaze" class="btn" style="min-height:30px;padding:3px 10px;" type="button">結束觀星</button>
     </div>
 
     <!-- Right Camera & Visual Controls -->
-    <aside class="camera-dock" aria-label="3D 鏡頭、天氣與觀星控制">
+    <aside id="cameraDock" class="camera-dock" aria-label="3D 鏡頭、天氣與觀星控制">
       <div class="cam-card">
-        <button id="btnCamInterior" class="cam-btn" type="button" title="走進小屋內 360° 體驗真實虛擬房間">🛋️ 真室內</button>
-        <button id="btnCamCabin" class="cam-btn active" type="button" title="拉近至模擬市民小屋剖面視角">🏡 小屋</button>
-        <button id="btnCamMap" class="cam-btn" type="button" title="拉遠俯瞰光遇式山川坡地與雲海全景">🗺️ 山川</button>
-        <button id="btnCamStargaze" class="cam-btn" type="button" title="抬頭仰望繁星、極光、流星與互動星座">🔭 觀星</button>
-        <button id="btnCamWalls" class="cam-btn active" type="button" title="切換小屋牆面剖面／完整屋頂">🧱 剖面</button>
-        <div class="cam-row">
-          <button id="btnRotL" class="cam-btn" type="button" title="逆時針旋轉 45°">⟲</button>
-          <button id="btnRotR" class="cam-btn" type="button" title="順時針旋轉 45°">⟳</button>
+        <div class="cam-card-head">
+          <span>📷 視角</span>
+          <button id="btnCamFold" class="cam-fold-btn" type="button" title="收合或展開鏡頭控制列">▾</button>
         </div>
-        <div class="cam-row">
-          <button id="btnZoomIn" class="cam-btn" type="button" title="拉近鏡頭">＋</button>
-          <button id="btnZoomOut" class="cam-btn" type="button" title="拉遠鏡頭">－</button>
+        <div class="cam-body">
+          <button id="btnCamInterior" class="cam-btn" type="button" title="走進小屋內 360° 體驗真實虛擬房間">🛋️ 真室內</button>
+          <button id="btnCamCabin" class="cam-btn active" type="button" title="拉近至模擬市民小屋剖面視角">🏡 小屋</button>
+          <button id="btnCamMap" class="cam-btn" type="button" title="拉遠俯瞰光遇式山川坡地與雲海全景">🗺️ 山川</button>
+          <button id="btnCamStargaze" class="cam-btn" type="button" title="抬頭仰望繁星、極光、流星與互動星座">🔭 觀星</button>
+          <button id="btnCamWalls" class="cam-btn active" type="button" title="切換小屋牆面剖面／完整屋頂">🧱 剖面</button>
+          <div class="cam-row">
+            <button id="btnRotL" class="cam-btn" type="button" title="逆時針旋轉 45°">⟲</button>
+            <button id="btnRotR" class="cam-btn" type="button" title="順時針旋轉 45°">⟳</button>
+          </div>
+          <div class="cam-row">
+            <button id="btnZoomIn" class="cam-btn" type="button" title="拉近鏡頭">＋</button>
+            <button id="btnZoomOut" class="cam-btn" type="button" title="拉遠鏡頭">－</button>
+          </div>
+          <button id="btnCycleTime" class="cam-btn" type="button" title="切換晨／晝／暮／夜 3D 光影與即時陰影">☀️ 光影</button>
+          <button id="btnCycleWeather" class="cam-btn" type="button" title="切換雲海霞光／晴朗／細雨／飄雪／極光">🌦️ 天氣</button>
+          <button id="btnToggleShadow" class="cam-btn active" type="button" title="開關即時 GPU 軟陰影">🌓 陰影</button>
         </div>
-        <button id="btnCycleTime" class="cam-btn" type="button" title="切換晨／晝／暮／夜 3D 光影與即時陰影">☀️ 光影</button>
-        <button id="btnCycleWeather" class="cam-btn" type="button" title="切換雲海霞光／晴朗／細雨／飄雪／極光">🌦️ 天氣</button>
-        <button id="btnToggleShadow" class="cam-btn active" type="button" title="開關即時 GPU 軟陰影">🌓 陰影</button>
       </div>
     </aside>
 
@@ -1633,7 +1789,7 @@
             : sanitized.narrative,
           callbackNotice: sanitized.callbackNotice, lastDeltaPills: pills, choices: emergency ? [] : sanitized.choices
         };
-        document.getElementById('storyDock').classList.remove('minimized');
+        setStoryMinimized(false);
         saveState();
         renderUI();
       }
@@ -4901,7 +5057,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       // Sync Stargazing Mode Bar & discovered constellation chips
       const sgSum = document.getElementById('stargazeSummary');
       const sgChips = document.getElementById('stargazeChips');
-      if (sgSum) sgSum.innerHTML = `🔭 <strong>觀星模式</strong> · 拖曳仰望星空點擊發光星座（已發現 ${sg.discovered.length}/${CONSTELLATIONS.length}）`;
+      if (sgSum) sgSum.innerHTML = `🔭 <strong>觀星 (${sg.discovered.length}/${CONSTELLATIONS.length})</strong><span class="mode-desc-long"> · 拖曳仰望星空點擊發光星座收集祝福</span>`;
       if (sgChips) {
         sgChips.innerHTML = CONSTELLATIONS.map(c => {
           const found = sg.discovered.includes(c.id);
@@ -4915,6 +5071,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       document.getElementById('valHp').textContent = `${p.hp}`; document.getElementById('barHp').style.width = `${(p.hp/p.hpMax)*100}%`;
       document.getElementById('valSta').textContent = `${p.stamina}`; document.getElementById('barSta').style.width = `${(p.stamina/p.staminaMax)*100}%`;
       document.getElementById('valSan').textContent = `${p.sanity}`; document.getElementById('barSan').style.width = `${(p.sanity/p.sanityMax)*100}%`;
+      const mHp = document.getElementById('miniHp'), mSta = document.getElementById('miniSta'), mSan = document.getElementById('miniSan');
+      if (mHp) mHp.textContent = `${p.hp}`;
+      if (mSta) mSta.textContent = `${p.stamina}`;
+      if (mSan) mSan.textContent = `${p.sanity}`;
       document.getElementById('btnUndo').disabled = undoStack.length === 0;
 
       const minV = Math.min(p.hp, p.stamina, p.sanity);
@@ -4958,13 +5118,77 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       body.querySelectorAll('[data-cid]').forEach(b => b.addEventListener('click', () => resolveChoice(b.dataset.cid, b.dataset.clabel)));
       const qr = document.getElementById('btnQuickRest'); if (qr) qr.addEventListener('click', restInCabin);
-      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); showToast('🛋️ 已走進「真室內」虛擬房！拖曳 360° 環顧並點擊傢俱、火爐或寵物互動'); });
+      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); if (isCompactViewport()) setStoryMinimized(true); showToast('🛋️ 已走進「真室內」虛擬房！拖曳 360° 環顧並點擊傢俱、火爐或寵物互動'); });
       const qh = document.getElementById('btnQuickHearth'); if (qh) qh.addEventListener('click', warmByHearth);
-      const qe = document.getElementById('btnQuickExplore'); if (qe) qe.addEventListener('click', () => { World3D.setCameraPreset('map'); showToast('直接點擊山坡花坡、瀑布谷或相鄰 3D 迷霧即可出門探險！'); });
+      const qe = document.getElementById('btnQuickExplore'); if (qe) qe.addEventListener('click', () => { World3D.setCameraPreset('map'); if (isCompactViewport()) setStoryMinimized(true); showToast('直接點擊山坡花坡、瀑布谷或相鄰 3D 迷霧即可出門探險！'); });
       const rh = document.getElementById('btnRetHome'); if (rh) rh.addEventListener('click', returnToCabin);
       const ff = document.getElementById('freeForm');
       if (ff) ff.addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('freeInput'); if (!inp.value.trim()) return; const v = inp.value; inp.value = ''; resolveFreeText(v); });
       renderDrawer();
+    }
+
+    // Responsive Collapsible Panels & Zen Mode Controller
+    let wasCompactViewport = null;
+    function isCompactViewport() {
+      return window.innerWidth <= 920 || window.innerHeight <= 560;
+    }
+    function setMenuOpen(open) {
+      const tb = document.getElementById('hudToolbarPill');
+      const nd = document.getElementById('hudNeedsPill');
+      const btn = document.getElementById('btnHudMenuToggle');
+      if (tb) tb.classList.toggle('collapsed', !open);
+      if (nd) nd.classList.toggle('collapsed', !open);
+      if (btn) {
+        btn.classList.toggle('active', open);
+        btn.textContent = open ? '✕ 收合' : '☰ 選單';
+      }
+      if (open && isCompactViewport()) {
+        setCamDockOpen(false);
+        setStoryMinimized(true);
+      }
+    }
+    function setCamDockOpen(open) {
+      const dock = document.getElementById('cameraDock');
+      const btn = document.getElementById('btnCamDockToggle');
+      const fold = document.getElementById('btnCamFold');
+      if (dock) dock.classList.toggle('collapsed', !open);
+      if (btn) btn.classList.toggle('active', open);
+      if (fold) fold.textContent = open ? '▾' : '▴';
+      if (open && isCompactViewport()) {
+        setMenuOpen(false);
+        setStoryMinimized(true);
+      }
+    }
+    function setStoryMinimized(min) {
+      const dock = document.getElementById('storyDock');
+      const btn = document.getElementById('btnMinStory');
+      if (dock) dock.classList.toggle('minimized', min);
+      if (btn) btn.textContent = min ? '展開' : '收合';
+      if (!min && isCompactViewport()) {
+        setMenuOpen(false);
+        setCamDockOpen(false);
+        if (document.getElementById('drawerDock')?.classList.contains('open')) closeDrawer();
+      }
+    }
+    function setZenMode(enabled) {
+      const app = document.getElementById('app3d');
+      if (app) app.classList.toggle('zen-ui', enabled);
+      const btn = document.getElementById('btnZenToggle');
+      if (btn) btn.classList.toggle('active', enabled);
+      if (enabled) showToast('👁️ 純淨風景模式：點左上角「👁️ 顯示面板」可隨時恢復介面');
+    }
+    function syncResponsiveHUD(force = false) {
+      const compact = isCompactViewport();
+      if (!force && compact === wasCompactViewport) return;
+      wasCompactViewport = compact;
+      if (compact) {
+        setMenuOpen(false);
+        setCamDockOpen(false);
+        setStoryMinimized(true);
+      } else {
+        setMenuOpen(true);
+        setCamDockOpen(true);
+      }
     }
 
     function updateAvatarPatch(patch, toastMsg) {
@@ -4999,6 +5223,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
     function openDrawer(tab) {
       activeDrawerTab = tab;
+      if (isCompactViewport()) {
+        setMenuOpen(false);
+        setCamDockOpen(false);
+        setStoryMinimized(true);
+      }
       document.getElementById('drawerDock').classList.add('open');
       document.querySelectorAll('.drawer-tab[data-dtab]').forEach(t => t.classList.toggle('active', t.dataset.dtab === tab));
       document.getElementById('btnToggleAvatar').classList.toggle('active', tab === 'avatar');
@@ -5382,21 +5611,42 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     document.querySelectorAll('.modal-tab[data-aitab]').forEach(t => t.addEventListener('click', () => switchAITab(t.dataset.aitab)));
     document.querySelectorAll('.modal-tab[data-savetab]').forEach(t => t.addEventListener('click', () => switchSaveTab(t.dataset.savetab)));
 
-    document.getElementById('btnOpenAI').addEventListener('click', () => openAIModal('live'));
-    document.getElementById('btnOpenSave').addEventListener('click', () => openSaveModal());
-    document.getElementById('hudCloudChip').addEventListener('click', () => openSaveModal('cloud'));
+    document.getElementById('btnOpenAI').addEventListener('click', () => { if (isCompactViewport()) setMenuOpen(false); openAIModal('live'); });
+    document.getElementById('btnOpenSave').addEventListener('click', () => { if (isCompactViewport()) setMenuOpen(false); openSaveModal(); });
+    document.getElementById('hudCloudChip').addEventListener('click', () => { if (isCompactViewport()) setMenuOpen(false); openSaveModal('cloud'); });
     document.getElementById('btnUndo').addEventListener('click', undoLast);
+
+    // Collapsible Mobile HUD & Zen Mode Triggers
+    document.getElementById('btnHudMenuToggle')?.addEventListener('click', () => {
+      const isClosed = document.getElementById('hudToolbarPill').classList.contains('collapsed');
+      setMenuOpen(isClosed);
+    });
+    document.getElementById('btnCamDockToggle')?.addEventListener('click', () => {
+      const isClosed = document.getElementById('cameraDock').classList.contains('collapsed');
+      setCamDockOpen(isClosed);
+    });
+    document.getElementById('btnCamFold')?.addEventListener('click', () => {
+      const isClosed = document.getElementById('cameraDock').classList.contains('collapsed');
+      setCamDockOpen(isClosed);
+    });
+    document.getElementById('btnZenToggle')?.addEventListener('click', () => {
+      const app = document.getElementById('app3d');
+      setZenMode(!app.classList.contains('zen-ui'));
+    });
+    document.getElementById('btnExitZen')?.addEventListener('click', () => setZenMode(false));
 
     document.getElementById('btnCamInterior').addEventListener('click', () => {
       World3D.setCameraPreset('interior');
+      if (isCompactViewport()) setCamDockOpen(false);
       renderDrawer();
       showToast('🛋️ 已切換至「真室內」體驗！拖曳 360° 欣賞你的虛擬房間與窗外風景');
     });
-    document.getElementById('btnCamCabin').addEventListener('click', () => { World3D.setCameraPreset('cabin'); renderDrawer(); });
-    document.getElementById('btnCamMap').addEventListener('click', () => { World3D.setCameraPreset('map'); renderDrawer(); });
+    document.getElementById('btnCamCabin').addEventListener('click', () => { World3D.setCameraPreset('cabin'); if (isCompactViewport()) setCamDockOpen(false); renderDrawer(); });
+    document.getElementById('btnCamMap').addEventListener('click', () => { World3D.setCameraPreset('map'); if (isCompactViewport()) setCamDockOpen(false); renderDrawer(); });
     document.getElementById('btnCamStargaze').addEventListener('click', () => {
       closeDrawer();
       World3D.setCameraPreset('stargaze');
+      if (isCompactViewport()) setCamDockOpen(false);
       renderUI();
       showToast('🔭 觀星模式已展開！拖曳仰望極光星空並點擊發光星座收集祝福');
     });
@@ -5429,7 +5679,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.setShadowsEnabled(next);
       showToast(next ? '已開啟即時 GPU 軟陰影' : '已關閉即時陰影（省電模式）');
     });
-    document.getElementById('storyHeader').addEventListener('click', () => { const min = document.getElementById('storyDock').classList.toggle('minimized'); document.getElementById('btnMinStory').textContent = min ? '展開' : '收合'; });
+    document.getElementById('storyHeader').addEventListener('click', () => {
+      const nextMin = !document.getElementById('storyDock').classList.contains('minimized');
+      setStoryMinimized(nextMin);
+    });
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.remove('open')));
     document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); }));
 
@@ -5733,6 +5986,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
     renderUI();
     renderCloudChip();
+    syncResponsiveHUD(true);
+    window.addEventListener('resize', () => syncResponsiveHUD(false));
+    window.addEventListener('orientationchange', () => setTimeout(() => syncResponsiveHUD(false), 120));
     CloudSync.checkOnStartup();
   })();
   </script>
