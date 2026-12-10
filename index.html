@@ -218,20 +218,22 @@
     .input-field:focus, .code-area:focus, .select-field:focus { border-color: var(--amber); }
     .code-area { font-family: var(--font-mono); font-size: 12px; resize: vertical; user-select: text; }
 
-    /* Bottom-Right Build & Inspector Drawer */
+    /* Bottom-Right Build & Inspector Drawer (clears right camera dock cleanly) */
     .drawer-dock {
-      position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20;
-      width: min(414px, calc(100vw - 24px)); background: var(--glass-bg); border: 1px solid var(--border-strong);
+      position: absolute; right: 112px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20;
+      width: min(392px, calc(100vw - 126px)); background: var(--glass-bg); border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-hud); overflow: hidden; display: none; flex-direction: column; max-height: 68vh;
+      box-shadow: var(--shadow-hud); overflow: hidden; display: none; flex-direction: column; max-height: 66vh;
     }
     .drawer-dock.open { display: flex; }
-    .drawer-tabs { display: flex; border-bottom: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.04); }
-    .drawer-tab { flex: 1; min-height: 40px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 4px 2px; white-space: nowrap; }
+    .drawer-tabs { display: flex; border-bottom: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.04); overflow-x: auto; scrollbar-width: none; }
+    .drawer-tabs::-webkit-scrollbar { display: none; }
+    .drawer-tab { flex: 1 0 auto; min-height: 40px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; white-space: nowrap; }
     .drawer-tab.active { color: var(--amber-ink); border-bottom-color: var(--amber); background: rgba(255, 255, 255, 0.05); }
+    #btnCloseDrawer { position: sticky; right: 0; background: #231e19; border-left: 1px solid var(--border-soft); flex: 0 0 34px !important; z-index: 2; }
     .drawer-content { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 
-    /* Create-a-Sim (Avatar Studio) Controls */
+    /* Create-a-Sim & Pet Studio Controls */
     .cas-section { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-soft); }
     .cas-label { font-size: 12px; font-weight: 700; color: var(--amber-ink); display: flex; align-items: center; justify-content: space-between; }
     .cas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
@@ -251,6 +253,37 @@
     }
     .swatch-btn:hover { transform: scale(1.12); }
     .swatch-btn.active { border-color: #ffffff; transform: scale(1.16); box-shadow: 0 0 0 2px var(--amber); }
+
+    /* Stargazing & True Interior Floating Overlays */
+    #constellationLayer { position: absolute; inset: 0; pointer-events: none; z-index: 16; overflow: hidden; }
+    .star-pin {
+      position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(14, 22, 46, 0.84); border: 1px solid rgba(164, 212, 255, 0.65);
+      color: #dff0ff; cursor: pointer; backdrop-filter: blur(8px); white-space: nowrap;
+      box-shadow: 0 0 18px rgba(130, 195, 255, 0.42); transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .star-dot { width: 7px; height: 7px; border-radius: 999px; background: #9fd8ff; box-shadow: 0 0 8px #9fd8ff; flex-shrink: 0; }
+    .star-pin:hover { transform: translate(-50%, -50%) scale(1.08); border-color: #ffe399; color: #fff6d6; }
+    .star-pin.discovered, .star-pin.found { background: rgba(38, 30, 18, 0.90); border-color: #f3c669; color: #ffe5a6; box-shadow: 0 0 20px rgba(243, 198, 105, 0.52); }
+    .star-pin.discovered .star-dot, .star-pin.found .star-dot { background: #ffd872; box-shadow: 0 0 10px #ffd872; }
+
+    .mode-bar {
+      position: absolute; left: 50%; top: 122px; transform: translateX(-50%); z-index: 24;
+      display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px;
+      max-width: min(680px, calc(100vw - 240px));
+      background: rgba(16, 20, 32, 0.90); border: 1px solid rgba(154, 196, 240, 0.45);
+      border-radius: var(--radius-lg); padding: 7px 13px; backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); font-size: 12px; color: var(--ink-primary);
+    }
+    .mode-bar.active { display: flex; }
+    .mode-bar.interior { background: rgba(28, 22, 16, 0.90); border-color: rgba(223, 142, 59, 0.48); }
+    .pet-meter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pet-meter { background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 6px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pet-meter .need-bar { height: 7px; margin-top: 4px; }
+    .need-fill.aff { background: #e87a90; }
+    .need-fill.hun { background: #6cc58b; }
 
     .row-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-soft); }
     .row-card .rc-title { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -275,12 +308,13 @@
     .audit-panel.warn { border-color: var(--amber); }
     .audit-panel.err { border-color: var(--crimson); }
 
-    .toast-box { position: fixed; top: 118px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+    .toast-box { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
     .toast-msg { background: rgba(24, 20, 16, 0.95); border: 1px solid var(--amber); border-radius: 999px; padding: 7px 15px; font-size: 13px; color: var(--ink-primary); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48); animation: fadeSlide 0.2s ease; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (max-width: 960px) {
       .placement-banner { top: 136px; }
+      .mode-bar { top: 132px; max-width: calc(100vw - 24px); }
     }
     @media (max-width: 820px) {
       .need-item { width: 70px; }
@@ -292,8 +326,9 @@
 </head>
 <body>
   <div id="app3d" class="app-3d">
-    <canvas id="glCanvas" aria-label="無盡邊境與小屋 3D v2 互動微縮世界"></canvas>
+    <canvas id="glCanvas" aria-label="無盡邊境與小屋 3D v3 光遇風互動世界"></canvas>
     <div id="worldOverlay"><div id="worldTooltip" class="world-tooltip"></div></div>
+    <div id="constellationLayer" aria-label="觀星星座互動圖層"></div>
 
     <!-- Top Floating HUD -->
     <header class="hud-top">
@@ -310,7 +345,7 @@
             <span id="hudModeChip" class="status-chip">🏡 小屋安全區</span>
             <span id="hudEngineChip" class="status-chip live">本地 DM</span>
             <button id="hudCloudChip" class="status-chip cloud-off status-chip-btn" type="button" title="Google Sheets 雲端同步狀態（點擊開啟設定）">☁️ 本機</button>
-            <span id="hudDayClock">第 1 天 · 晨光</span>
+            <span id="hudDayClock">第 1 天 · 晨光 · 雲海霞光</span>
           </div>
         </div>
       </div>
@@ -334,12 +369,13 @@
 
       <div class="hud-pill toolbar-group">
         <button id="btnToggleAvatar" class="btn" type="button" title="模擬市民：自訂角色性別、髮型、服飾與配色">👤 造型</button>
-        <button id="btnToggleCabinBuild" class="btn" type="button" title="模擬市民：小屋內部 3D 傢俱佈置">🪑 小屋佈置</button>
-        <button id="btnToggleCityBuild" class="btn btn-sage" type="button" title="模擬城市：在荒野地塊蓋營火、瞭望塔、農田與驛站">🏗️ 荒野建設</button>
-        <button id="btnToggleBag" class="btn" type="button" title="背包、因果標籤與冒險日誌">🎒 背包/因果</button>
-        <button id="btnOpenAI" class="btn btn-slate" type="button" title="設定真實 Gemini API 或半自動防呆橋接">✨ Gemini AI</button>
-        <button id="btnUndo" class="btn" type="button" title="復原上一步">↩ 復原</button>
-        <button id="btnOpenSave" class="btn" type="button" title="本機 JSON 存檔與 Google Sheets 雲端同步">💾 存檔</button>
+        <button id="btnTogglePet" class="btn" type="button" title="領養與照顧你的 3D 療癒寵物夥伴">🐾 養寵</button>
+        <button id="btnToggleCabinBuild" class="btn" type="button" title="模擬市民：小屋內部 3D 傢俱佈置與真室內體驗">🪑 佈置</button>
+        <button id="btnToggleCityBuild" class="btn btn-sage" type="button" title="模擬城市：在荒野山坡蓋營火、瞭望塔、農田與驛站">🏗️ 聚落</button>
+        <button id="btnToggleBag" class="btn" type="button" title="背包、因果標籤與冒險日誌">🎒 背包</button>
+        <button id="btnOpenAI" class="btn btn-slate" type="button" title="設定最新 Gemini 4/3.x API 或防呆橋接">✨ AI</button>
+        <button id="btnUndo" class="btn" type="button" title="復原上一步">↩</button>
+        <button id="btnOpenSave" class="btn" type="button" title="本機 JSON 存檔與 Google Sheets 雲端同步">💾</button>
       </div>
     </header>
 
@@ -349,11 +385,28 @@
       <button id="btnCancelPlace" class="btn" style="min-height:28px;padding:2px 9px;" type="button">取消</button>
     </div>
 
+    <!-- True Interior Room Experience Bar -->
+    <div id="interiorBar" class="mode-bar interior">
+      <span>🛋️ <strong>真室內漫遊模式</strong> · 拖曳 360° 環顧你的溫馨虛擬房，點擊傢俱、火爐或寵物即可互動</span>
+      <button id="btnInteriorBuild" class="btn btn-primary" style="min-height:30px;padding:3px 10px;" type="button">🪑 佈置傢俱</button>
+      <button id="btnExitInterior" class="btn" style="min-height:30px;padding:3px 10px;" type="button">🏡 返回剖面</button>
+    </div>
+
+    <!-- Stargazing Constellation Mode Bar -->
+    <div id="stargazeBar" class="mode-bar">
+      <span id="stargazeSummary">🔭 <strong>觀星模式</strong> · 拖曳仰望星空並點擊發光星座收集祝福（0/5）</span>
+      <div id="stargazeChips" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;"></div>
+      <button id="btnStarWish" class="btn btn-primary" style="min-height:30px;padding:3px 10px;" type="button">🌠 對流星許願</button>
+      <button id="btnExitStargaze" class="btn" style="min-height:30px;padding:3px 10px;" type="button">結束觀星</button>
+    </div>
+
     <!-- Right Camera & Visual Controls -->
-    <aside class="camera-dock" aria-label="3D 鏡頭與視覺控制">
+    <aside class="camera-dock" aria-label="3D 鏡頭、天氣與觀星控制">
       <div class="cam-card">
+        <button id="btnCamInterior" class="cam-btn" type="button" title="走進小屋內 360° 體驗真實虛擬房間">🛋️ 真室內</button>
         <button id="btnCamCabin" class="cam-btn active" type="button" title="拉近至模擬市民小屋剖面視角">🏡 小屋</button>
-        <button id="btnCamMap" class="cam-btn" type="button" title="拉遠至模擬城市等角沙盤全景">🗺️ 沙盤</button>
+        <button id="btnCamMap" class="cam-btn" type="button" title="拉遠俯瞰光遇式山川坡地與雲海全景">🗺️ 山川</button>
+        <button id="btnCamStargaze" class="cam-btn" type="button" title="抬頭仰望繁星、極光、流星與互動星座">🔭 觀星</button>
         <button id="btnCamWalls" class="cam-btn active" type="button" title="切換小屋牆面剖面／完整屋頂">🧱 剖面</button>
         <div class="cam-row">
           <button id="btnRotL" class="cam-btn" type="button" title="逆時針旋轉 45°">⟲</button>
@@ -364,6 +417,7 @@
           <button id="btnZoomOut" class="cam-btn" type="button" title="拉遠鏡頭">－</button>
         </div>
         <button id="btnCycleTime" class="cam-btn" type="button" title="切換晨／晝／暮／夜 3D 光影與即時陰影">☀️ 光影</button>
+        <button id="btnCycleWeather" class="cam-btn" type="button" title="切換雲海霞光／晴朗／細雨／飄雪／極光">🌦️ 天氣</button>
         <button id="btnToggleShadow" class="cam-btn active" type="button" title="開關即時 GPU 軟陰影">🌓 陰影</button>
       </div>
     </aside>
@@ -373,17 +427,18 @@
       <div id="storyHeader" class="story-head">
         <div class="story-title-wrap">
           <h2 id="storyTitle" class="story-title">壁爐微光下的邊境小屋</h2>
-          <div id="storySub" class="story-sub">小屋安全區 · 即時軟陰影＋動態水面已啟動</div>
+          <div id="storySub" class="story-sub">小屋安全區 · 光遇山川雲海＋真室內漫遊已啟動</div>
         </div>
         <button id="btnMinStory" class="btn" style="min-height:28px;padding:3px 9px;" type="button">收合</button>
       </div>
       <div id="storyBody" class="story-body"></div>
     </section>
 
-    <!-- Bottom-Right Sims & SimCity Build / Avatar / Bag / World Drawer -->
-    <aside id="drawerDock" class="drawer-dock" aria-label="角色造型、建造、背包與因果抽屜">
+    <!-- Bottom-Right Sims & SimCity Build / Avatar / Pet / Bag / World Drawer -->
+    <aside id="drawerDock" class="drawer-dock" aria-label="角色造型、養寵、建造、背包與因果抽屜">
       <div class="drawer-tabs">
         <button class="drawer-tab" data-dtab="avatar" type="button">👤 造型</button>
+        <button class="drawer-tab" data-dtab="pet" type="button">🐾 寵物</button>
         <button class="drawer-tab active" data-dtab="cabin_build" type="button">🪑 小屋</button>
         <button class="drawer-tab" data-dtab="city_build" type="button">🏗️ 聚落</button>
         <button class="drawer-tab" data-dtab="bag" type="button">🎒 背包</button>
@@ -684,14 +739,61 @@
     ];
 
     const BIOMES = {
-      cabin:          { icon: '🏡', name: '邊境小屋',     top: [0.36, 0.54, 0.30], desc: '爐火搖曳的 3D 微縮庇護所，可點擊屋內傢俱互動。' },
-      mist_pine:      { icon: '🌲', name: '迷霧松林',     top: [0.24, 0.41, 0.27], desc: '蒼翠松柏在濃霧裡輕輕搖曳，林下暗藏未知生靈。' },
-      waterwheel:     { icon: '⚙️', name: '古舊水車遺跡', top: [0.32, 0.47, 0.32], desc: '反光溪流穿過黑木水車與青苔石基，齒輪低鳴。' },
-      bone_marsh:     { icon: '🌫️', name: '白霧泥沼',     top: [0.23, 0.31, 0.27], desc: '幽暗沼澤漂浮點點磷光，步步皆須謹慎。' },
-      whisper_stones: { icon: '🪨', name: '低語石碑林',   top: [0.38, 0.41, 0.38], desc: '環狀巨石陣中央懸浮著微光星盤祭台。' },
-      starfall_creek: { icon: '✨', name: '星落溪谷',     top: [0.28, 0.48, 0.42], desc: '清澈溪水倒映星芒，立著一座荒野引路燈柱。' },
-      ruined_belfry:  { icon: '🔔', name: '荒廢鐘塔',     top: [0.39, 0.38, 0.33], desc: '半傾倒石砌鐘塔直指霧海，銅鐘無風自晃。' }
+      cabin:          { icon: '🏡', name: '邊境小屋',     top: [0.38, 0.56, 0.31], desc: '座落於晨曦山坡上的 3D 庇護所，可切換「真室內」漫遊佈置並照顧寵物。' },
+      mist_pine:      { icon: '🌲', name: '翠霧松林坡',   top: [0.27, 0.46, 0.29], desc: '隨山勢起伏的蒼翠松林緩坡，晨風與光之微粒在林間輕舞。' },
+      waterwheel:     { icon: '🌊', name: '水車瀑布谷',   top: [0.33, 0.50, 0.34], desc: '山泉順著青苔石階傾瀉成飛瀑，推動古舊黑木水車與清澈溪流。' },
+      sunlit_meadow:  { icon: '🌻', name: '光遇晨曦花坡', top: [0.46, 0.62, 0.32], desc: '宛如雲野般的金色柔光花坡，微風拂過草海與飛舞的光之微粒。' },
+      cloud_cliff:    { icon: '☁️', name: '雲海觀星崖',   top: [0.42, 0.53, 0.44], desc: '高聳於層層雲海之上的秘境石崖，極目遠眺雪峰與飛翔的雲翼白鰩。' },
+      bone_marsh:     { icon: '🌫️', name: '映月幽澤',     top: [0.24, 0.34, 0.31], desc: '靜謐低窪的鏡面水澤倒映天光星海，點點螢火漂浮水面。' },
+      whisper_stones: { icon: '🪨', name: '低語石碑嶺',   top: [0.40, 0.45, 0.40], desc: '矗立在山脊高地的環狀古石陣，中央懸浮著微光星盤祭台。' },
+      starfall_creek: { icon: '✨', name: '星落溪谷',     top: [0.30, 0.51, 0.44], desc: '澄澈溪水蜿蜒流過翠綠河谷，水面映照落日與繁星。' },
+      ruined_belfry:  { icon: '🔔', name: '蒼穹鐘塔峰',   top: [0.42, 0.42, 0.36], desc: '坐落高嶺的半傾倒石砌鐘塔，鐘聲在雲海與山谷間悠遠迴盪。' }
     };
+
+    function smoothstep(e0, e1, x) { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+    function sampleTerrainY(wx, wz) {
+      const cabDist = Math.max(Math.abs(wx), Math.abs(wz));
+      const hillBlend = smoothstep(1.52, 2.55, cabDist);
+      const macroSlope = (-wz * 0.082 - wx * 0.042);
+      const rolling = Math.sin(wx * 0.24 + 0.45) * 0.42 + Math.cos(wz * 0.22 - 0.35) * 0.38
+                    + Math.sin((wx + wz) * 0.16) * 0.32;
+      const riverDist = Math.abs(wx - TILE_SIZE * 0.96 - Math.sin(wz * 0.26) * 1.1);
+      const riverCarve = (1.0 - smoothstep(0.65, 2.15, riverDist)) * 0.46;
+      const rawY = 0.16 + Math.max(-0.42, Math.min(2.35, macroSlope + rolling - riverCarve));
+      return 0.16 * (1 - hillBlend) + rawY * hillBlend;
+    }
+
+    const WEATHER_CATALOG = [
+      { id: 'cloud_sea', icon: '🌤️', name: '雲海霞光', desc: '金色流動雲海與飄浮光粒，如光遇晨島般寧靜溫暖。', fogTint: [1.06, 1.00, 0.94], sunBoost: 1.06, aurora: 0.0 },
+      { id: 'clear',     icon: '☀️', name: '晴朗微風', desc: '澄澈天穹、遠山雪峰一覽無遺，金色微塵在草坡飄舞。', fogTint: [1.00, 1.04, 1.06], sunBoost: 1.12, aurora: 0.0 },
+      { id: 'rain',      icon: '🌧️', name: '細雨微霧', desc: '溫柔雨絲灑落屋簷與溪谷，在真室內聽雨烤火特別療癒。', fogTint: [0.76, 0.84, 0.92], sunBoost: 0.62, aurora: 0.0 },
+      { id: 'snow',      icon: '❄️', name: '靜謐飄雪', desc: '銀白雪花緩緩飄落松林山坡，讓屋內鑄鐵火爐更顯溫暖。', fogTint: [0.92, 0.96, 1.04], sunBoost: 0.78, aurora: 0.12 },
+      { id: 'aurora',    icon: '🌌', name: '極光星霧', desc: '翡翠與紫羅蘭極光在蒼穹流動，滿天繁星閃爍不息。',     fogTint: [0.78, 0.92, 1.02], sunBoost: 0.75, aurora: 1.0 }
+    ];
+
+    const PET_CATALOG = {
+      species: [
+        { id: 'spirit_fox', icon: '🦊', name: '迷霧小狐', desc: '蓬鬆雪尾與尖耳，最喜歡在光遇花坡奔跑、幫你嗅出林間松木！' },
+        { id: 'cloud_cat',  icon: '🐱', name: '雲朵小貓', desc: '圓潤治癒的毛球，愛窩在鑄鐵火爐與暖絨地毯旁呼嚕取暖。' },
+        { id: 'shiba_pup',  icon: '🐶', name: '暖陽柴犬', desc: '元氣滿滿的捲尾夥伴，忠實陪你攀爬每一座山川坡地。' },
+        { id: 'star_owl',   icon: '🦉', name: '星夜白梟', desc: '會拍翅飄浮跟隨的微光光之梟，觀星時格外親近星光！' }
+      ],
+      colors: ['#e89248', '#f2ece1', '#5a504b', '#d9b06c', '#98b4cc', '#d9899f']
+    };
+    const DEFAULT_PET = { species: 'spirit_fox', name: '小雲朵', color: '#e89248', affection: 60, hunger: 85, following: true };
+
+    const CONSTELLATIONS = [
+      { id: 'white_crow',       icon: '🕊️', name: '白鴉引路座',   tag: '#星夜見證白鴉星座', lore: '羽翼舒展於北方蒼穹，據說能庇佑踏入濃霧的旅人平安歸返。',
+        stars: [[-0.45, 0.62, -0.64], [-0.28, 0.70, -0.65], [-0.14, 0.66, -0.73], [-0.36, 0.56, -0.74], [-0.04, 0.58, -0.81]], edges: [[0,1],[1,2],[1,3],[2,4]] },
+      { id: 'wanderer_lantern', icon: '🏮', name: '旅人提燈座',   tag: '#星辰點亮旅人提燈', lore: '六顆暖金恆星如提燈懸於天頂，為遠行者在無盡邊境照亮微光。',
+        stars: [[0.18, 0.78, -0.59], [0.28, 0.72, -0.63], [0.10, 0.70, -0.70], [0.22, 0.63, -0.74], [0.20, 0.85, -0.49]], edges: [[4,0],[0,1],[0,2],[1,3],[2,3]] },
+      { id: 'starfall_river',   icon: '🌊', name: '星落天河座',   tag: '#聆聽星落天河的低語', lore: '如光之溪流橫貫東南方夜空，每逢流星劃過便映照山間瀑布。',
+        stars: [[0.58, 0.56, -0.58], [0.66, 0.62, -0.42], [0.74, 0.58, -0.34], [0.78, 0.50, -0.36], [0.68, 0.48, -0.54]], edges: [[0,1],[1,2],[2,3],[1,4]] },
+      { id: 'ancient_tree',     icon: '🌲', name: '雲崖古樹座',   tag: '#與雲崖古樹星靈共鳴', lore: '紮根於西側雪峰之上的古老樹冠星座，見證無數聚落萌芽。',
+        stars: [[-0.72, 0.54, -0.43], [-0.64, 0.66, -0.39], [-0.56, 0.72, -0.40], [-0.74, 0.66, -0.12], [-0.64, 0.50, -0.58]], edges: [[4,0],[0,1],[1,2],[1,3]] },
+      { id: 'aurora_fox',       icon: '🦊', name: '極光靈狐座',   tag: '#獲得極光靈狐的星祝', lore: '靈動跳躍在南方星海中的靈狐星影，特別眷顧溫柔善待夥伴之人。',
+        stars: [[0.14, 0.60, 0.78], [0.28, 0.66, 0.69], [0.40, 0.62, 0.67], [0.20, 0.52, 0.83], [0.48, 0.70, 0.52]], edges: [[3,0],[0,1],[1,2],[2,4]] }
+    ];
 
     const USABLE_ITEMS = {
       ration:        { stamina: 25, hp: 5,  sanity: 0,  msg: '享用風乾肉條，體力回升！' },
@@ -810,24 +912,64 @@
       st.player.avatar = normalizeAvatar(st.player.avatar);
       return st.player.avatar;
     }
+    function ensurePet(st) {
+      const raw = (st && st.pet && typeof st.pet === 'object') ? st.pet : {};
+      const spOk = PET_CATALOG.species.some(s => s.id === raw.species);
+      const hexOk = typeof raw.color === 'string' && /^#[0-9a-f]{6}$/i.test(raw.color.trim());
+      st.pet = {
+        species: spOk ? raw.species : DEFAULT_PET.species,
+        name: (typeof raw.name === 'string' && raw.name.trim()) ? raw.name.trim().slice(0, 14) : DEFAULT_PET.name,
+        color: hexOk ? raw.color.trim() : DEFAULT_PET.color,
+        affection: clamp(Math.round(Number.isFinite(Number(raw.affection)) ? Number(raw.affection) : DEFAULT_PET.affection), 0, 100),
+        hunger: clamp(Math.round(Number.isFinite(Number(raw.hunger)) ? Number(raw.hunger) : DEFAULT_PET.hunger), 0, 100),
+        following: raw.following !== false
+      };
+      return st.pet;
+    }
+    function ensureWeather(st) {
+      const w = String(st?.weather || 'cloud_sea');
+      st.weather = WEATHER_CATALOG.some(x => x.id === w) ? w : 'cloud_sea';
+      return st.weather;
+    }
+    function ensureStargazing(st) {
+      const sg = (st && st.stargazing && typeof st.stargazing === 'object') ? st.stargazing : {};
+      const validIds = new Set(CONSTELLATIONS.map(c => c.id));
+      st.stargazing = {
+        discovered: Array.isArray(sg.discovered) ? [...new Set(sg.discovered.filter(id => validIds.has(id)))] : [],
+        wishes: Math.max(0, Math.round(Number(sg.wishes) || 0))
+      };
+      return st.stargazing;
+    }
+    function ensureAllExtras(st) {
+      ensureAvatar(st);
+      ensurePet(st);
+      ensureWeather(st);
+      ensureStargazing(st);
+      return st;
+    }
 
     function createInitialState() {
       return {
-        meta: { schemaVersion: SCHEMA_VERSION, saveId: 'frontier3d2-' + Math.random().toString(36).slice(2, 7), updatedAt: new Date().toISOString(), mode: 'cabin', day: 1, phaseIndex: 0 },
+        meta: { schemaVersion: SCHEMA_VERSION, saveId: 'frontier3d3-' + Math.random().toString(36).slice(2, 7), updatedAt: new Date().toISOString(), mode: 'cabin', day: 1, phaseIndex: 0 },
         player: { hp: 100, hpMax: 100, stamina: 100, staminaMax: 100, sanity: 100, sanityMax: 100, pos: { x: 0, y: 0 }, statusEffects: [], avatar: deepClone(DEFAULT_AVATAR) },
+        pet: deepClone(DEFAULT_PET),
+        weather: 'cloud_sea',
+        stargazing: { discovered: [], wishes: 0 },
         inventory: [
           { id: 'torch',     name: '松脂火把', qty: 2, tag: 'light',    desc: '驅散迷霧與寒意，探險時提供關鍵優勢' },
-          { id: 'ration',    name: '風乾肉條', qty: 3, tag: 'food',     desc: '可使用：體力 +25、生命 +5' },
+          { id: 'ration',    name: '風乾肉條', qty: 3, tag: 'food',     desc: '可使用：體力 +25、生命 +5（也可餵寵物點心！）' },
           { id: 'calm_tea',  name: '安神草茶', qty: 1, tag: 'food',     desc: '可使用：精神 +25、體力 +5' },
-          { id: 'rope',      name: '粗麻繩索', qty: 1, tag: 'tool',     desc: '攀爬遺跡或拉起受困者時實用' },
-          { id: 'pine_wood', name: '乾燥松木', qty: 4, tag: 'material', desc: '可建造小屋 3D 傢俱或荒野聚落建築（營火/瞭望塔/農田）！' }
+          { id: 'rope',      name: '粗麻繩索', qty: 1, tag: 'tool',     desc: '攀爬山崖遺跡或拉起受困者時實用' },
+          { id: 'pine_wood', name: '乾燥松木', qty: 4, tag: 'material', desc: '可建造小屋 3D 火爐／傢俱或荒野聚落建築！' }
         ],
         cabin: { level: 1, warmth: 75, decor: [{ id: 'hearth_stone', name: '溫熱壁爐石', buff: { restStamina: 15 }, desc: '鑲嵌於壁爐前：休息體力額外 +15' }] },
         map: {
-          '0,0': { biome: 'cabin', name: '邊境小屋', visited: 1, cleared: true, note: '爐火不熄的 3D 安全起點。', poi: 'home', structure: null, landmark3d: 'none' }
+          '0,0':  { biome: 'cabin',         name: '邊境小屋',     visited: 1, cleared: true,  note: '座落於山坡晨光中的 3D 庇護所，可切換「真室內」體驗房間。', poi: 'home', structure: null, landmark3d: 'none' },
+          '0,-1': { biome: 'sunlit_meadow', name: '光遇晨曦花坡', visited: 0, cleared: false, note: '小屋北側起伏的金色花坡，遠眺雪峰與飛翔的雲翼白鰩。', poi: 'sunlit_meadow', structure: null, landmark3d: 'none' },
+          '1,0':  { biome: 'waterwheel',    name: '水車瀑布谷',   visited: 0, cleared: false, note: '東側山泉傾瀉成飛瀑，順坡匯入清澈反光溪谷。', poi: 'waterwheel', structure: null, landmark3d: 'none' }
         },
         worldTags: [], npcs: {},
-        journal: [{ day: 1, pos: '0,0', summary: '你在邊境小屋點燃第一盞油燈，準備開拓屬於自己的 3D 邊境聚落。', tags: [] }]
+        journal: [{ day: 1, pos: '0,0', summary: '你在山坡小屋點燃第一盞油燈，身旁的小夥伴「小雲朵」搖著尾巴望向窗外雲海與瀑布溪谷。', tags: [] }]
       };
     }
 
@@ -840,7 +982,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createInitialState();
         const p = JSON.parse(raw);
-        if (p && p.meta && p.player && p.map) { ensureAvatar(p); return p; }
+        if (p && p.meta && p.player && p.map) return ensureAllExtras(p);
         return createInitialState();
       } catch { return createInitialState(); }
     })();
@@ -898,9 +1040,9 @@
     let pendingStructureId = null; // Active SimCity placement blueprint
 
     let currentScene = {
-      title: '壁爐微光下的 3D 邊境小屋',
-      subtitle: '小屋安全區 · 即時軟陰影與反光水面已啟動',
-      narrative: '晨光灑落微縮木屋，投下柔和的即時 3D 陰影。你可以：\n• 點擊屋內床鋪／壁爐互動，或開啟「🪑 小屋佈置」放上 3D 傢俱\n• 點擊門外迷霧方塊探險，並用「🏗️ 荒野建設」蓋起瞭望塔、星露農田與前哨營火\n• 點擊「✨ Gemini AI」貼入 API Key，讓 AI 即時生成專屬 3D 奇觀地標！',
+      title: '山坡晨光中的 3D 邊境小屋',
+      subtitle: '小屋安全區 · 光遇式山川雲海、真室內漫遊與 3D 養寵已啟動',
+      narrative: '柔金晨光掠過起伏的花坡與飛瀑溪谷，雲翼白鰩在遠方雪峰與雲海間滑翔。你可以：\n• 點右側「🛋️ 真室內」走進木屋 360° 體驗自己的溫馨房間，或開「🪑 佈置」放上鑄鐵火爐與傢俱\n• 點上方「🐾 養寵」摸摸身旁的 3D 夥伴「小雲朵」，切換「🌦️ 天氣」或點「🔭 觀星」仰望極光與星座\n• 點擊門外山坡地塊（花坡、瀑布水車谷）與相鄰迷霧踏上無盡邊境探險！',
       callbackNotice: null, lastDeltaPills: [], choices: []
     };
 
@@ -928,7 +1070,7 @@
         if (!st || !st.meta || !st.map) return true;
         return st.meta.day === 1
           && st.meta.phaseIndex === 0
-          && Object.keys(st.map).length <= 1
+          && Object.keys(st.map).length <= 3
           && (st.journal || []).length <= 1
           && (st.cabin?.decor || []).length <= 1
           && (st.worldTags || []).length === 0;
@@ -974,7 +1116,7 @@
         if (!opts.skipUndo) pushUndoSnapshot();
         cancelFrontierPlacement();
         state = cloudSave;
-        ensureAvatar(state);
+        ensureAllExtras(state);
         cloudConfig.lastCloudUpdatedAt = cloudUpdatedAt || cloudSave.meta.updatedAt || '';
         saveCloudConfig();
         pendingCloudConflict = null;
@@ -987,6 +1129,8 @@
           callbackNotice: null, lastDeltaPills: [], choices: []
         };
         World3D.rebuildAvatar(state.player.avatar);
+        World3D.rebuildPet(state.pet);
+        World3D.invalidateTerrainCache();
         World3D.snapCharacterTo(p.pos.x, p.pos.y);
         World3D.focusOnTile(p.pos.x, p.pos.y, state.meta.mode === 'cabin');
         saveState({ skipCloud: true, preserveTimestamp: true });
@@ -1495,6 +1639,10 @@
       }
     };
 
+    function getWeatherSpec(id = state.weather) {
+      return WEATHER_CATALOG.find(w => w.id === id) || WEATHER_CATALOG[0];
+    }
+
     function buildAIContextObject(playerActionText) {
       const { x, y } = state.player.pos, localMap3x3 = {};
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -1505,12 +1653,18 @@
         }
       }
       const av = ensureAvatar(state);
+      const pet = ensurePet(state);
+      const sg = ensureStargazing(state);
+      const wSpec = getWeatherSpec(ensureWeather(state));
+      const petSp = PET_CATALOG.species.find(s => s.id === pet.species)?.name || pet.species;
       const findLbl = (list, id) => (list.find(x => x.id === id)?.label || id);
       const avatarSummary = `${av.name}（${findLbl(AVATAR_CATALOG.genders, av.gender)} · ${findLbl(AVATAR_CATALOG.outfits, av.outfit)} · ${findLbl(AVATAR_CATALOG.hairs, av.hair)} · ${findLbl(AVATAR_CATALOG.hats, av.hat)}）`;
       const activeWorldTags = state.worldTags.filter(t => !t.resolved).sort((a, b) => (b.weight + Math.random()) - (a.weight + Math.random())).slice(0, 3);
       return {
-        meta: { day: state.meta.day, phase: PHASES[state.meta.phaseIndex], mode: state.meta.mode },
+        meta: { day: state.meta.day, phase: PHASES[state.meta.phaseIndex], weather: wSpec.name, mode: state.meta.mode },
         player: { hp: state.player.hp, stamina: state.player.stamina, sanity: state.player.sanity, pos: state.player.pos, appearance: avatarSummary },
+        pet: { name: pet.name, species: petSp, affection: pet.affection, hunger: pet.hunger, following: pet.following },
+        stargazingDiscovered: sg.discovered.length,
         inventory: state.inventory.map(i => ({ id: i.id, name: i.name, qty: i.qty, tag: i.tag })),
         cabinDecor: state.cabin.decor.map(d => d.name),
         settlementSummary: getGlobalBuffs(state),
@@ -1533,9 +1687,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     async function callGeminiLiveDM(playerActionText) {
       const systemInstruction = `你是「無盡邊境與小屋 3D」的沉浸式地下城主（DM）。
 規則：
-1. 以細膩優美的繁體中文（110~190字）描寫環境與事件，嚴格依據玩家背包物品、體力、精神以及周圍已建造的聚落建築（營火/瞭望塔/農田/驛站）做合情合理的成敗判定。
+1. 以細膩優美、富光遇般遼闊詩意的繁體中文（110~190字）描寫起伏山川坡地、天氣變化與事件，自然帶入玩家同行寵物（pet）與目前天氣（meta.weather），並嚴格依據玩家背包物品、體力、精神以及周圍已建造的聚落建築（營火/瞭望塔/農田/驛站）做合情合理的成敗判定。
 2. 若玩家輸入不切實際的外掛要求（如變出神劍、瞬間回滿血），必須幽默且堅定地拒絕並給予輕微精神消耗。
-3. 若 activeWorldTags 有未回收伏筆，請積極融入劇情並在收束時放入 tagsResolve。
+3. 若 activeWorldTags 有未回收伏筆（包含觀星星座祝福標籤），請積極融入劇情並在收束時放入 tagsResolve。
 4. 若玩家所在座標不是 (0,0) 且該格尚未有特殊奇觀，可適時在 tileUpdate.landmark3d 選擇最貼合劇情的 3D 模型（giant_mushroom / crystal_spire / obsidian_obelisk / ancient_torii / stone_fountain / floating_lanterns）與 accentColor (#hex)，讓 3D 地圖即時長出奇觀！
 5. 獎勵可包含「乾燥松木 (pine_wood)」或「古青銅齒輪 (bronze_gear)」供玩家擴建 3D 聚落與小屋，choices 須給 2~4 個清楚選項（包含至少一個探索或返回小屋選項）。`;
 
@@ -1604,13 +1758,13 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     /* =========================================================================
        4. Gameplay Commands: Explore, SimCity Frontier Building & Sims Cabin
        ========================================================================= */
-    const WILD_BIOMES = ['mist_pine', 'waterwheel', 'bone_marsh', 'whisper_stones', 'starfall_creek', 'ruined_belfry'];
+    const WILD_BIOMES = ['sunlit_meadow', 'waterwheel', 'mist_pine', 'cloud_cliff', 'starfall_creek', 'whisper_stones', 'bone_marsh', 'ruined_belfry'];
     function pickBiome(x, y) {
       if (x === 0 && y === 0) return 'cabin';
-      if (x === 0 && y === -1) return 'mist_pine';
+      if (x === 0 && y === -1) return 'sunlit_meadow';
       if (x === 1 && y === 0)  return 'waterwheel';
       if (x === 0 && y === 1)  return 'starfall_creek';
-      if (x === -1 && y === 0) return 'whisper_stones';
+      if (x === -1 && y === 0) return 'cloud_cliff';
       return WILD_BIOMES[Math.abs((x * 73856093) ^ (y * 19349663)) % WILD_BIOMES.length];
     }
 
@@ -1691,6 +1845,34 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         };
       }
 
+      if (b === 'sunlit_meadow') {
+        return {
+          title: '光遇晨曦花坡與雲翼白鰩',
+          narrative: `柔金暖風掠過連綿起伏的花坡，漫坡野花隨風搖曳。頭頂數隻發光的雲翼白鰩緩緩滑過雲海，灑下點點溫熱光粒！${structNote}`,
+          delta: { hp: 0, stamina: -Math.max(2, moveCost - 2), sanity: 10 + structBonusSanity },
+          choices: [
+            { id: 'chase_manta_light', label: '追隨雲翼白鰩的光粒收集晨露', hint: '精神大增並獲得銀霧菇與松木', costHint: '體力 -4' },
+            { id: 'pick_sunflowers', label: '在花坡採集安神花草與乾燥松木', hint: '補充茶飲與建造材料', costHint: '體力 -5' },
+            { id: 'return_home', label: '沿著花坡緩緩返回小屋', hint: '帶著暖風返程', costHint: '返程' }
+          ],
+          journalSummary: '漫步於如光遇雲野般的光遇晨曦花坡。'
+        };
+      }
+
+      if (b === 'cloud_cliff') {
+        return {
+          title: '雲海觀星崖的風之祭壇',
+          narrative: `你沿著緩坡登上高聳的雲海觀星崖，腳下是翻湧的金色雲海與遠方雪山群峰，風之祭壇上的星盤正微微共鳴！${structNote}`,
+          delta: { hp: 0, stamina: -moveCost, sanity: 12 + structBonusSanity },
+          choices: [
+            { id: 'cliff_stargaze', label: '在雲崖開啟「🔭 觀星模式」仰望天穹', hint: '探索互動星座並獲得星辰祝福！', costHint: '觀星' },
+            { id: 'wind_shrine_pray', label: '於風之祭壇祈禱並拾取青銅遺物', hint: '取得乾燥松木與古青銅齒輪', costHint: '體力 -6' },
+            { id: 'return_home', label: '俯瞰雲海後折返邊境小屋', hint: '返程', costHint: '返程' }
+          ],
+          journalSummary: '登上俯瞰雪峰與雲海的雲海觀星崖。'
+        };
+      }
+
       if (b === 'whisper_stones') {
         return {
           title: '低語石碑林的星盤祭台',
@@ -1720,6 +1902,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
     function resolveLocalChoice(choiceId) {
       if (choiceId === 'return_home') { returnToCabin(); return; }
+      if (choiceId === 'cliff_stargaze') {
+        World3D.setCameraPreset('stargaze');
+        showToast('🔭 已於雲海觀星崖展開星空！點擊發光星座或「🌠 對流星許願」吧！');
+        return;
+      }
       if (choiceId === 'move_deeper') {
         const { x, y } = state.player.pos;
         const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
@@ -1732,6 +1919,46 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       let res = null;
       switch (choiceId) {
+        case 'chase_manta_light':
+          res = {
+            title: '沐浴雲翼白鰩的光雨', narrative: '你沿著草坡奔跑，雲翼白鰩溫柔地低空盤旋，灑下溫暖星塵。你在微光草叢裡拾得銀霧菇與乾燥松木！',
+            delta: { hp: 5, stamina: -4, sanity: 14 },
+            itemsAdd: [
+              { id: 'silver_shroom', name: '銀霧菇', qty: 1, tag: 'food', desc: '全狀態恢復' },
+              { id: 'pine_wood', name: '乾燥松木', qty: 2, tag: 'material', desc: '建造材料' }
+            ],
+            tagsAdd: [{ id: 'wt_manta_friend', tag: '#與雲翼白鰩在花坡共舞', weight: 2 }],
+            tileUpdate: { cleared: true, note: '白鰩光雨灑落的療癒花坡。' },
+            choices: [{ id: 'move_deeper', label: '繼續探索起伏山川', hint: '擴展 3D 沙盤', costHint: '移動' }, { id: 'return_home', label: '帶著暖意返回小屋', hint: '返程', costHint: '返程' }],
+            journalSummary: '在晨曦花坡追隨雲翼白鰩並拾獲銀霧菇與松木。'
+          };
+          break;
+        case 'pick_sunflowers':
+          res = {
+            title: '花坡的芬芳收穫', narrative: '你編織了一束金黃野花並收集了安神草茶與乾燥松木，空氣中瀰漫著太陽與青草的味道。',
+            delta: { hp: 0, stamina: -5, sanity: 10 },
+            itemsAdd: [
+              { id: 'calm_tea', name: '安神草茶', qty: 1, tag: 'food', desc: '精神 +25' },
+              { id: 'pine_wood', name: '乾燥松木', qty: 2, tag: 'material', desc: '建造材料' }
+            ],
+            choices: [{ id: 'move_deeper', label: '探索相鄰山川地塊', hint: '擴展地圖', costHint: '移動' }, { id: 'return_home', label: '返回邊境小屋', hint: '返程', costHint: '返程' }],
+            journalSummary: '於晨曦花坡採集安神草茶與松木。'
+          };
+          break;
+        case 'wind_shrine_pray':
+          res = {
+            title: '雲崖風之祭壇的回音', narrative: '山風吹過石拱門發出悠揚長鳴，祭壇凹槽緩緩浮出古青銅齒輪與乾燥松木，遠方雪峰在霞光中閃耀。',
+            delta: { hp: 0, stamina: -6, sanity: 12 },
+            itemsAdd: [
+              { id: 'bronze_gear', name: '古青銅齒輪', qty: 1, tag: 'material', desc: '建造驛站與典籍書架的零件' },
+              { id: 'pine_wood', name: '乾燥松木', qty: 2, tag: 'material', desc: '建造材料' }
+            ],
+            tagsAdd: [{ id: 'wt_cliff_wind', tag: '#聆聽了雲海觀星崖的風鈴', weight: 2 }],
+            tileUpdate: { cleared: true, note: '曾於風之祭壇祈禱並遠眺雲海。' },
+            choices: [{ id: 'cliff_stargaze', label: '立即在此仰望星空觀星', hint: '開啟觀星模式', costHint: '觀星' }, { id: 'return_home', label: '帶著齒輪返回小屋', hint: '返程', costHint: '返程' }],
+            journalSummary: '在雲海觀星崖風之祭壇獲得古青銅齒輪與松木。'
+          };
+          break;
         case 'save_crow':
           res = {
             title: '善意與白羽之約', narrative: '你割斷網繩救下白鴉，牠落下一根溫熱白羽後展翅飛向你的小屋方向，你也順手收集了乾燥松木。',
@@ -1836,6 +2063,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     function resolveChoice(choiceId, labelText) {
       if (isAIBusy) return;
       if (choiceId === 'return_home') { returnToCabin(); return; }
+      if (choiceId === 'cliff_stargaze') { resolveLocalChoice('cliff_stargaze'); return; }
       if (choiceId === 'move_deeper') { resolveLocalChoice('move_deeper'); return; }
       if (apiConfig.enabled && apiConfig.apiKey) {
         dispatchAIAction(`玩家選擇了行動：「${labelText || choiceId}」`, () => resolveLocalChoice(choiceId));
@@ -1891,6 +2119,16 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.walkCharacterTo(tx, ty, false);
       World3D.focusOnTile(tx, ty, false);
 
+      // High-affection pet companion occasionally sniffs out materials along the hills!
+      const pet = ensurePet(state);
+      if (pet.following && pet.affection >= 65 && Math.random() < 0.38) {
+        const foundWood = Math.random() < 0.65;
+        if (foundWood) addInventoryItem('pine_wood', '乾燥松木', 1, 'material', '建造 3D 傢俱與聚落建築材料');
+        else addInventoryItem('silver_shroom', '銀霧菇', 1, 'food', '可使用：體力+15、生命+10、精神+10');
+        World3D.triggerPetHop();
+        setTimeout(() => World3D.spawnFloatingText(`🐾 ${pet.name}嗅出${foundWood ? '松木+1' : '銀霧菇+1'}！`, 'tag'), 360);
+      }
+
       const fallback = () => {
         const enc = generateLocalEncounter(tile, cost);
         const checked = FailsafeEngine.validateAndSanitize(enc, state);
@@ -1922,8 +2160,8 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (cost > 0) pills.push({ text: `返程體力 -${cost}`, kind: 'neg' });
       pills.push({ text: '安心感 精神 +6', kind: 'pos' });
       currentScene = {
-        title: '推門歸來：3D 邊境小屋', subtitle: '小屋安全區 · 點擊床鋪休整或佈置 3D 傢俱',
-        narrative: '你推開松木門回到溫暖壁爐旁。點床鋪休整一夜即可收成你在荒野建造的星露農田與驛站產出！',
+        title: '推門歸來：3D 邊境小屋', subtitle: '小屋安全區 · 點擊床鋪休整、切換「真室內」或陪寵物玩耍',
+        narrative: '你推開松木門回到溫暖壁爐旁。點床鋪休整一夜即可收成你在荒野建造的星露農田與驛站產出，也能點右側「🛋️ 真室內」走進房間細細欣賞！',
         callbackNotice: null, lastDeltaPills: pills, choices: []
       };
       World3D.walkCharacterTo(0, 0, true);
@@ -1943,7 +2181,13 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       state.cabin.warmth = clamp(state.cabin.warmth + 15 + buffs.warmthBonus, 0, 100);
       state.meta.day += 1; state.meta.phaseIndex = 0;
 
+      const pet = ensurePet(state);
+      pet.hunger = clamp(pet.hunger - 12, 15, 100);
+      const cozyPet = hasDecor('iron_stove') || hasDecor('woven_rug');
+      if (cozyPet) pet.affection = clamp(pet.affection + 5, 0, 100);
+
       const pills = [{ text: `進入第 ${state.meta.day} 天`, kind: 'info' }, { text: `生命 +${hpG}`, kind: 'pos' }, { text: `體力 +${staG}`, kind: 'pos' }, { text: `精神 +${sanG}`, kind: 'pos' }];
+      if (cozyPet) pills.push({ text: `🐾 ${pet.name}親密 +5`, kind: 'tag' });
       // SimCity Daily Settlement Economy Harvest!
       if (buffs.farms > 0) {
         addInventoryItem('ration', '風乾肉條', buffs.farms, 'food', '可使用：體力 +25、生命 +5');
@@ -1962,7 +2206,8 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.walkCharacterInCabin(-0.85, -0.55);
       World3D.spawnFloatingText(`第 ${state.meta.day} 天 晨光收成！`, 'pos');
       let cb = null, prose = '一夜好眠。晨光穿透小屋窗櫺，在木地板上拉出細長柔和的陰影。';
-      if (hasDecor('iron_stove')) prose += '\n鑄鐵暖心火爐徹夜散發柔和炭火與銅壺茶香，讓你醒來時渾身暖洋洋的。';
+      if (hasDecor('iron_stove')) prose += `\n鑄鐵暖心火爐徹夜散發柔和炭火與銅壺茶香，${pet.name}蜷縮在暖烘烘的爐旁安穩沉睡。`;
+      else prose += `\n身旁的「${pet.name}」伸了個懶腰，搖著尾巴期待今天新的山川探險！`;
       if (buffs.farms > 0 || buffs.depots > 0) {
         prose += `\n你的邊境聚落（農田 ×${buffs.farms}、驛站 ×${buffs.depots}、瞭望塔 ×${buffs.towers}）已送來今晨的豐碩收成！`;
       }
@@ -2001,6 +2246,133 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       saveState(); renderUI(); showToast('🔥 在鑄鐵火爐旁煮茶取暖（體力 +12、精神 +12）！');
     }
 
+    function setWeather(id, silent = false) {
+      const spec = WEATHER_CATALOG.find(w => w.id === id);
+      if (!spec) return;
+      state.weather = spec.id;
+      if (spec.id === 'aurora' && state.meta.phaseIndex < 2) {
+        state.meta.phaseIndex = 3; // Aurora shines best under deep starry sky!
+      }
+      saveState({ source: 'weather' });
+      renderUI();
+      if (!silent) showToast(`${spec.icon} 天氣切換為「${spec.name}」— ${spec.desc}`);
+    }
+
+    function cycleWeather() {
+      const idx = WEATHER_CATALOG.findIndex(w => w.id === ensureWeather(state));
+      const next = WEATHER_CATALOG[(idx + 1) % WEATHER_CATALOG.length];
+      setWeather(next.id, false);
+    }
+
+    function updatePetPatch(patch, toastMsg) {
+      const pet = ensurePet(state);
+      Object.assign(pet, patch);
+      ensurePet(state);
+      World3D.rebuildPet(state.pet, true);
+      saveState({ source: 'pet' });
+      const box = document.getElementById('drawerContent');
+      const prevScroll = box ? box.scrollTop : 0;
+      renderDrawer();
+      if (box) box.scrollTop = prevScroll;
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function interactPet(kind) {
+      const pet = ensurePet(state);
+      pushUndoSnapshot();
+      if (kind === 'pet') {
+        pet.affection = clamp(pet.affection + 8, 0, 100);
+        state.player.sanity = clamp(state.player.sanity + 6, 0, state.player.sanityMax);
+        World3D.triggerPetHop();
+        World3D.spawnFloatingText(`💛 撫摸${pet.name} 親密+8 精神+6`, 'pos');
+        showToast(`🐾 ${pet.name}開心地瞇起眼睛蹭蹭你的手！（親密 +8 · 精神 +6）`);
+      } else if (kind === 'feed') {
+        const hasRation = hasItem(state, 'ration') > 0;
+        if (hasRation) {
+          const it = state.inventory.find(i => i.id === 'ration');
+          it.qty -= 1;
+          state.inventory = state.inventory.filter(i => i.qty > 0);
+          pet.hunger = clamp(pet.hunger + 35, 0, 100);
+          pet.affection = clamp(pet.affection + 12, 0, 100);
+          state.player.sanity = clamp(state.player.sanity + 8, 0, state.player.sanityMax);
+          World3D.triggerPetHop();
+          World3D.spawnFloatingText(`🍖 ${pet.name}飽食+35 親密+12`, 'tag');
+          showToast(`🍖 餵了肉乾點心給「${pet.name}」！（飽食 +35 · 親密 +12）`);
+        } else {
+          pet.hunger = clamp(pet.hunger + 18, 0, 100);
+          pet.affection = clamp(pet.affection + 5, 0, 100);
+          World3D.triggerPetHop();
+          World3D.spawnFloatingText(`🫐 餵山莓點心 飽食+18`, 'pos');
+          showToast(`🫐 摘了些山野甜莓餵給「${pet.name}」！（飽食 +18 · 親密 +5）`);
+        }
+      } else if (kind === 'play') {
+        state.player.stamina = clamp(state.player.stamina - 4, 5, state.player.staminaMax);
+        pet.hunger = clamp(pet.hunger - 6, 10, 100);
+        pet.affection = clamp(pet.affection + 14, 0, 100);
+        state.player.sanity = clamp(state.player.sanity + 10, 0, state.player.sanityMax);
+        World3D.triggerPetHop(true);
+        World3D.spawnFloatingText(`🎾 和${pet.name}玩耍 親密+14 精神+10`, 'tag');
+        showToast(`🎾 你與「${pet.name}」繞著地板追逐嬉戲，氣氛超療癒！（親密 +14 · 精神 +10）`);
+      }
+      saveState({ source: 'pet' });
+      renderUI();
+    }
+
+    function discoverConstellation(cid) {
+      const c = CONSTELLATIONS.find(x => x.id === cid);
+      if (!c) return;
+      const sg = ensureStargazing(state);
+      const isNew = !sg.discovered.includes(c.id);
+      if (isNew) {
+        pushUndoSnapshot();
+        sg.discovered.push(c.id);
+        state.player.sanity = clamp(state.player.sanity + 14, 0, state.player.sanityMax);
+        const tagId = 'wt_star_' + c.id;
+        if (!state.worldTags.some(w => w.id === tagId)) {
+          state.worldTags.push({ id: tagId, tag: c.tag, day: state.meta.day, weight: 2, resolved: false });
+        }
+        state.journal.unshift({ day: state.meta.day, pos: coordKey(state.player.pos.x, state.player.pos.y), summary: `觀星發現「${c.name}」，獲得星辰祝福（${c.tag}）。`, tags: [c.tag] });
+        World3D.triggerMeteorShower();
+        currentScene = {
+          title: `✨ 發現星座：${c.icon} ${c.name}`,
+          subtitle: `觀星圖鑑 ${sg.discovered.length}/${CONSTELLATIONS.length} · 星辰祝福已化為世界因果標籤`,
+          narrative: `${c.lore}\n\n一縷銀藍星流順著天際劃落，溫柔平復了旅途的疲憊（精神 +14，並將「${c.tag}」銘刻於世界因果）。`,
+          callbackNotice: sg.discovered.length === CONSTELLATIONS.length ? '🌟 恭喜集齊邊境蒼穹全部 5 座星座！天際極光為你常駐閃耀！' : null,
+          lastDeltaPills: [{ text: `精神 +14`, kind: 'pos' }, { text: `因果 ${c.tag}`, kind: 'tag' }],
+          choices: []
+        };
+        saveState({ source: 'stargaze' });
+        renderUI();
+        showToast(`✨ 已點亮「${c.icon} ${c.name}」！獲得精神 +14 與星辰祝福！`);
+      } else {
+        World3D.triggerMeteorShower();
+        showToast(`${c.icon} ${c.name}：${c.lore}`);
+      }
+    }
+
+    function makeStarWish() {
+      const sg = ensureStargazing(state);
+      pushUndoSnapshot();
+      sg.wishes += 1;
+      state.player.sanity = clamp(state.player.sanity + 10, 0, state.player.sanityMax);
+      state.player.stamina = clamp(state.player.stamina + 10, 0, state.player.staminaMax);
+      state.cabin.warmth = clamp(state.cabin.warmth + 8, 0, 100);
+      if (state.weather !== 'aurora') state.weather = 'aurora';
+      World3D.triggerMeteorShower();
+      state.journal.unshift({ day: state.meta.day, pos: coordKey(state.player.pos.x, state.player.pos.y), summary: `在極光流星雨下許下第 ${sg.wishes} 個心願。`, tags: [] });
+      currentScene = {
+        title: '🌠 流星雨與極光之願',
+        subtitle: `觀星許願第 ${sg.wishes} 次 · 翡翠極光掠過邊境蒼穹`,
+        narrative: '數道明亮流星拖著金色光尾劃破極光夜空！你默默許下心願，溫柔的星光將暖意送回山坡上的邊境小屋與身旁夥伴。',
+        callbackNotice: null,
+        lastDeltaPills: [{ text: '體力 +10', kind: 'pos' }, { text: '精神 +10', kind: 'pos' }, { text: '🌌 極光降臨', kind: 'tag' }],
+        choices: []
+      };
+      saveState({ source: 'stargaze' });
+      renderUI();
+      showToast('🌠 流星劃破極光夜空！體力 +10 · 精神 +10！');
+    }
+
     function craftCabinFurniture(catalogId) {
       const spec = CABIN_CATALOG.find(c => c.id === catalogId);
       if (!spec || hasDecor(spec.id)) return;
@@ -2012,7 +2384,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       state.inventory = state.inventory.filter(i => i.qty > 0);
       state.cabin.decor.push({ id: spec.id, name: spec.name, buff: deepClone(spec.buff), desc: spec.desc });
       state.cabin.level = 1 + Math.floor(state.cabin.decor.length / 2);
-      World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); World3D.triggerDecorPop(spec.id);
+      if (World3D.getCameraMode() !== 'interior') {
+        World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true);
+      }
+      World3D.triggerDecorPop(spec.id);
       World3D.spawnFloatingText(`已建造 ${spec.name}！`, 'tag');
       saveState(); renderUI(); showToast(`已於 3D 小屋內擺放「${spec.name}」！`);
     }
@@ -2093,7 +2468,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       });
 
       World3D.focusOnTile(tx, ty, false);
-      World3D.spawnFloatingTextAt(tx * TILE_SIZE, 1.8, ty * TILE_SIZE, `🏗️ 建成 ${spec.name}！`, 'tag');
+      World3D.spawnFloatingTextAt(tx * TILE_SIZE, sampleTerrainY(tx * TILE_SIZE, ty * TILE_SIZE) + 1.8, ty * TILE_SIZE, `🏗️ 建成 ${spec.name}！`, 'tag');
       showToast(revealedCount ? `🗼 瞭望塔落成！已驅散周圍 ${revealedCount} 格 3D 迷霧！` : `🏗️ 已在 (${tx},${ty}) 建成「${spec.name}」！`);
       cancelFrontierPlacement();
       saveState();
@@ -2117,29 +2492,38 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       cancelFrontierPlacement();
       const prev = undoStack.pop();
       state = prev.state; currentScene = prev.scene;
-      ensureAvatar(state);
+      ensureAllExtras(state);
       try { localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack)); } catch {}
       World3D.rebuildAvatar(state.player.avatar, false);
+      World3D.rebuildPet(state.pet, false);
+      World3D.invalidateTerrainCache();
       World3D.snapCharacterTo(state.player.pos.x, state.player.pos.y);
       World3D.focusOnTile(state.player.pos.x, state.player.pos.y, state.meta.mode === 'cabin');
       saveState(); renderUI(); showToast('已復原至上一步狀態。');
     }
 
     /* =========================================================================
-       5. Native Zero-Dependency WebGL Engine v2:
+       5. Native Zero-Dependency WebGL Engine v3:
           - 1024x1024 RGBA-Packed Real-Time Shadow Map + 3x3 PCF Soft Shadows
-          - Sky Atmospheric Gradient Dome
-          - Specular Animated Water Reflections + Metallic Brass + Grain Shader
-          - Sims Cabin Cutaway + SimCity Frontier Structures + 6 AI 3D Landmarks
+          - Sky Atmospheric Dome + Shimmering Aurora + 3D Starfield & Constellations
+          - Sky-Style Sloped Terrain Heightfield + Waterfall + Snow Mountains + Cloud Sea + Mantas
+          - True Interior Virtual Room + 3D Pet Follower + Dynamic Weather Particles
        ========================================================================= */
     const World3D = (() => {
       const canvas = document.getElementById('glCanvas');
       const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
       const tooltipEl = document.getElementById('worldTooltip');
       const overlayEl = document.getElementById('worldOverlay');
+      const starLayerEl = document.getElementById('constellationLayer');
 
       if (!gl) {
-        return { walkCharacterTo(){}, walkCharacterInCabin(){}, snapCharacterTo(){}, setCameraPreset(){}, focusOnTile(){}, setWallsCutaway(){}, triggerTilePop(){}, triggerDecorPop(){}, spawnFloatingText(){}, spawnFloatingTextAt(){}, rotateBy(){}, zoomBy(){}, setBuildHighlight(){}, setShadowsEnabled(){} };
+        return {
+          walkCharacterTo(){}, walkCharacterInCabin(){}, snapCharacterTo(){}, setCameraPreset(){}, focusOnTile(){},
+          setWallsCutaway(){}, rebuildAvatar(){}, rebuildPet(){}, triggerPetHop(){}, triggerMeteorShower(){},
+          invalidateTerrainCache(){}, getCameraMode(){ return 'cabin'; }, spinCharacter(){},
+          triggerTilePop(){}, triggerDecorPop(){}, spawnFloatingText(){}, spawnFloatingTextAt(){},
+          rotateBy(){}, zoomBy(){}, setBuildHighlight(){}, setShadowsEnabled(){}
+        };
       }
 
       function compile(type, src) {
@@ -2155,7 +2539,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         return p;
       }
 
-      // ---- Program A: Atmospheric Sky Dome Gradient ----
+      // ---- Program A: Atmospheric Sky Dome + Celestial Halo + Shimmering Aurora Borealis ----
       const skyProg = makeProg(`
         attribute vec2 aQuad;
         varying vec2 vUv;
@@ -2166,11 +2550,38 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         uniform vec3 uSkyTop;
         uniform vec3 uSkyHor;
         uniform vec3 uSunCol;
+        uniform float uTime;
+        uniform float uAurora;
+        uniform vec2 uSunScreen;
+        uniform float uSunVis;
+        uniform float uAspect;
         void main() {
           float h = clamp(vUv.y, 0.0, 1.0);
-          vec3 col = mix(uSkyHor, uSkyTop, pow(h, 0.72));
-          float band = exp(-pow((h - 0.34) * 5.2, 2.0)) * 0.16;
+          vec3 col = mix(uSkyHor, uSkyTop, pow(h, 0.68));
+          float band = exp(-pow((h - 0.30) * 4.4, 2.0)) * 0.18;
           col += uSunCol * band;
+
+          // Celestial sun / moon warm radiance halo
+          if (uSunVis > 0.01) {
+            vec2 d = (vUv - uSunScreen) * vec2(uAspect, 1.0);
+            float dist = length(d);
+            float disc = smoothstep(0.068, 0.022, dist) * 0.85;
+            float halo = exp(-dist * 5.2) * 0.42;
+            col += uSunCol * (disc + halo) * uSunVis;
+          }
+
+          // Shimmering Aurora Borealis silk ribbons
+          if (uAurora > 0.01) {
+            float wave1 = sin(vUv.x * 5.5 + uTime * 0.32) * 0.08 + sin(vUv.x * 11.0 - uTime * 0.48) * 0.035;
+            float ribbon1 = exp(-pow((h - (0.66 + wave1)) * 7.2, 2.0));
+            float shimmer1 = 0.65 + 0.35 * sin(vUv.x * 26.0 + uTime * 1.3 + h * 9.0);
+            float wave2 = cos(vUv.x * 4.2 - uTime * 0.26) * 0.07 + sin(vUv.x * 9.5 + uTime * 0.42) * 0.03;
+            float ribbon2 = exp(-pow((h - (0.54 + wave2)) * 8.0, 2.0));
+            float shimmer2 = 0.60 + 0.40 * cos(vUv.x * 20.0 - uTime * 1.1);
+            vec3 aurA = vec3(0.18, 0.92, 0.68) * ribbon1 * shimmer1;
+            vec3 aurB = vec3(0.56, 0.42, 0.98) * ribbon2 * shimmer2 * 0.82;
+            col += (aurA + aurB) * uAurora * smoothstep(0.24, 0.48, h) * 0.62;
+          }
           gl_FragColor = vec4(col, 1.0);
         }
       `);
@@ -2181,8 +2592,124 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         aQuad: gl.getAttribLocation(skyProg, 'aQuad'),
         uSkyTop: gl.getUniformLocation(skyProg, 'uSkyTop'),
         uSkyHor: gl.getUniformLocation(skyProg, 'uSkyHor'),
-        uSunCol: gl.getUniformLocation(skyProg, 'uSunCol')
+        uSunCol: gl.getUniformLocation(skyProg, 'uSunCol'),
+        uTime: gl.getUniformLocation(skyProg, 'uTime'),
+        uAurora: gl.getUniformLocation(skyProg, 'uAurora'),
+        uSunScreen: gl.getUniformLocation(skyProg, 'uSunScreen'),
+        uSunVis: gl.getUniformLocation(skyProg, 'uSunVis'),
+        uAspect: gl.getUniformLocation(skyProg, 'uAspect')
       };
+
+      // ---- Program D: 3D Starfield, Interactive Constellations & Shooting Stars ----
+      const starProg = makeProg(`
+        attribute vec3 aPos;
+        attribute vec3 aCol;
+        attribute float aSize;
+        attribute float aPhase;
+        uniform mat4 uSkyVP;
+        uniform float uTime;
+        uniform float uDpr;
+        uniform float uAlpha;
+        varying vec3 vCol;
+        varying float vAlpha;
+        void main() {
+          gl_Position = uSkyVP * vec4(aPos, 1.0);
+          float tw = 0.58 + 0.42 * sin(uTime * 2.5 + aPhase);
+          gl_PointSize = clamp(aSize * uDpr * (0.85 + 0.30 * tw), 1.5, 22.0);
+          vCol = aCol;
+          vAlpha = uAlpha * tw;
+        }
+      `, `
+        precision mediump float;
+        uniform float uIsLine;
+        varying vec3 vCol;
+        varying float vAlpha;
+        void main() {
+          if (uIsLine > 0.5) {
+            gl_FragColor = vec4(vCol, vAlpha);
+          } else {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+            float core = smoothstep(0.5, 0.03, d);
+            float glow = pow(core, 1.8);
+            gl_FragColor = vec4(vCol * (0.85 + 0.65 * core), vAlpha * glow);
+          }
+        }
+      `);
+      const starLoc = {
+        aPos: gl.getAttribLocation(starProg, 'aPos'),
+        aCol: gl.getAttribLocation(starProg, 'aCol'),
+        aSize: gl.getAttribLocation(starProg, 'aSize'),
+        aPhase: gl.getAttribLocation(starProg, 'aPhase'),
+        uSkyVP: gl.getUniformLocation(starProg, 'uSkyVP'),
+        uTime: gl.getUniformLocation(starProg, 'uTime'),
+        uDpr: gl.getUniformLocation(starProg, 'uDpr'),
+        uAlpha: gl.getUniformLocation(starProg, 'uAlpha'),
+        uIsLine: gl.getUniformLocation(starProg, 'uIsLine')
+      };
+
+      // Build deterministic 3D Starfield + Constellation Anchor Stars (8 floats/vertex: pos3, col3, size1, phase1)
+      const STAR_STRIDE = 8 * 4;
+      const starFieldData = [];
+      let starSeed = 42197;
+      const nextRand = () => { starSeed = (starSeed * 1664525 + 1013904223) >>> 0; return starSeed / 4294967296; };
+      const starTints = [[1.0, 0.98, 0.92], [0.80, 0.90, 1.0], [1.0, 0.90, 0.72], [0.92, 0.86, 1.0]];
+      for (let i = 0; i < 290; i++) {
+        const theta = nextRand() * Math.PI * 2;
+        const elev = 0.08 + Math.pow(nextRand(), 0.72) * 0.90;
+        const r = Math.sqrt(Math.max(0.001, 1 - elev * elev));
+        const c = starTints[i % starTints.length];
+        starFieldData.push(Math.cos(theta) * r * 72, elev * 72, Math.sin(theta) * r * 72, c[0], c[1], c[2], 2.0 + nextRand() * 3.6, nextRand() * 6.28);
+      }
+      // Brighter anchor stars for all 5 interactive constellations
+      const constellationCenters = [];
+      const constellationLineBufs = [];
+      for (const cs of CONSTELLATIONS) {
+        let sx = 0, sy = 0, sz = 0;
+        const normStars = cs.stars.map(st => {
+          const l = Math.hypot(st[0], st[1], st[2]) || 1;
+          const p = [st[0]/l * 72, st[1]/l * 72, st[2]/l * 72];
+          sx += p[0]; sy += p[1]; sz += p[2];
+          starFieldData.push(p[0], p[1], p[2], 1.0, 0.94, 0.74, 7.2, sx * 0.1);
+          return p;
+        });
+        constellationCenters.push({ id: cs.id, icon: cs.icon, name: cs.name, pos: [sx / normStars.length, sy / normStars.length, sz / normStars.length] });
+        const lineData = [];
+        for (const [ia, ib] of cs.edges) {
+          const pa = normStars[ia], pb = normStars[ib];
+          lineData.push(pa[0], pa[1], pa[2], 0.85, 0.93, 1.0, 1, 0, pb[0], pb[1], pb[2], 0.85, 0.93, 1.0, 1, 0);
+        }
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lineData), gl.STATIC_DRAW);
+        constellationLineBufs.push({ id: cs.id, vbo, count: lineData.length / 8 });
+      }
+      const starFieldVbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, starFieldVbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(starFieldData), gl.STATIC_DRAW);
+      const starFieldCount = starFieldData.length / 8;
+
+      // Dynamic Shooting Star (Meteor) Pool
+      const meteors = [];
+      const meteorVbo = gl.createBuffer();
+      function spawnMeteor(nowSec, bright = false) {
+        const az = Math.random() * Math.PI * 2;
+        const el = 0.42 + Math.random() * 0.44;
+        const r = Math.sqrt(1 - el * el);
+        const sx = Math.cos(az) * r * 68, sy = el * 68, sz = Math.sin(az) * r * 68;
+        const dirA = az + (Math.random() < 0.5 ? 0.65 : -0.65);
+        const speed = bright ? 42 : 30;
+        meteors.push({
+          t0: nowSec, dur: bright ? 1.15 : 0.9,
+          x: sx, y: sy, z: sz,
+          vx: Math.cos(dirA) * speed, vy: -14 - Math.random() * 10, vz: Math.sin(dirA) * speed,
+          col: bright ? [1.0, 0.92, 0.62] : [0.86, 0.94, 1.0]
+        });
+      }
+      function triggerMeteorShower() {
+        const nowSec = performance.now() * 0.001;
+        for (let i = 0; i < 6; i++) spawnMeteor(nowSec + i * 0.16, true);
+      }
 
       // ---- Program B: Shadow Depth Pass (RGBA Packed 24-bit Depth, Zero Extensions) ----
       const depthProg = makeProg(`
@@ -2427,33 +2954,108 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         }
       }
 
-      // ---- Build Upgraded High-Craft Low-Poly Meshes ----
-      function makePlinth(topCol, waterChannel = false, marsh = false) {
-        const mb = new MeshBuilder(), s = TILE_SIZE - 0.14;
-        mb.addBox(0, -0.58, 0, s*0.95, 0.46, s*0.95, [0.27, 0.25, 0.24], 0, 0, 3);
-        mb.addBox(0, -0.22, 0, s, 0.28, s, [0.43, 0.31, 0.22], 0, 0, 3);
-        if (waterChannel) {
-          mb.addBox(-s*0.30, 0.04, 0, s*0.40, 0.24, s, topCol, 0, 0, 3);
-          mb.addBox( s*0.30, 0.04, 0, s*0.40, 0.24, s, topCol, 0, 0, 3);
-          // Reflective animated water channel (matId = 1)!
-          mb.addBox(0, -0.02, 0, s*0.24, 0.14, s, [0.16, 0.56, 0.72], 0.10, 0, 1);
-          mb.addBox(0, 0.12, 0.65, 1.18, 0.07, 0.38, [0.54, 0.38, 0.24], 0, 0, 3);
-        } else if (marsh) {
-          // Reflective marsh water surface (matId = 1)!
-          mb.addBox(0, 0.0, 0, s, 0.16, s, [0.14, 0.28, 0.29], 0.06, 0, 1);
-          mb.addBox(-1.1, 0.10, -0.9, 1.32, 0.14, 1.4, topCol, 0, 0, 3);
-          mb.addBox( 1.0, 0.10,  0.9, 1.40, 0.14, 1.2, topCol, 0, 0, 3);
-          mb.addBox( 0.0, 0.10,  0.0, 1.00, 0.12, 1.0, [0.32, 0.38, 0.29], 0, 0, 3);
-        } else mb.addBox(0, 0.04, 0, s, 0.24, s, topCol, 0, 0, 3);
-        return mb.upload();
+      // ---- Continuous Sky-Style Sloped Terrain Heightfield Tile Builder ----
+      const tileMeshCache = new Map();
+      function invalidateTerrainCache() {
+        for (const m of tileMeshCache.values()) {
+          if (m && m.vbo) { try { gl.deleteBuffer(m.vbo); } catch {} }
+        }
+        tileMeshCache.clear();
       }
 
-      const MESH = {
-        plinthCabin: makePlinth(BIOMES.cabin.top), plinthPine: makePlinth(BIOMES.mist_pine.top),
-        plinthWater: makePlinth(BIOMES.waterwheel.top, true), plinthMarsh: makePlinth(BIOMES.bone_marsh.top, false, true),
-        plinthStones: makePlinth(BIOMES.whisper_stones.top), plinthCreek: makePlinth(BIOMES.starfall_creek.top, true),
-        plinthBelfry: makePlinth(BIOMES.ruined_belfry.top), plinthFog: makePlinth([0.28, 0.32, 0.36])
-      };
+      function getSlopedTileMesh(tx, ty, biome, isFog = false) {
+        const cacheKey = `${tx},${ty},${biome},${isFog ? 1 : 0}`;
+        if (tileMeshCache.has(cacheKey)) return tileMeshCache.get(cacheKey);
+
+        const mb = new MeshBuilder();
+        const N = 6;
+        const half = TILE_SIZE * 0.5;
+        const wx0 = tx * TILE_SIZE, wz0 = ty * TILE_SIZE;
+        const baseTop = isFog ? [0.32, 0.37, 0.42] : (BIOMES[biome]?.top || [0.34, 0.50, 0.32]);
+        const isWaterChan = !isFog && (biome === 'waterwheel' || biome === 'starfall_creek');
+        const isMarsh = !isFog && biome === 'bone_marsh';
+
+        const grid = [];
+        for (let iz = 0; iz <= N; iz++) {
+          const row = [];
+          const lz = -half + (iz / N) * TILE_SIZE;
+          for (let ix = 0; ix <= N; ix++) {
+            const lx = -half + (ix / N) * TILE_SIZE;
+            let y = sampleTerrainY(wx0 + lx, wz0 + lz);
+            if (isWaterChan) {
+              const streamDip = Math.max(0, 1 - Math.abs(lx) / 0.72) * 0.24;
+              y -= streamDip;
+            } else if (isMarsh) {
+              const island = Math.hypot(lx + 1.05, lz + 0.85) < 0.95 || Math.hypot(lx - 0.95, lz - 0.85) < 0.92 || Math.hypot(lx, lz) < 0.65;
+              y += island ? 0.05 : -0.14;
+            }
+            row.push([lx, y, lz]);
+          }
+          grid.push(row);
+        }
+
+        // Top continuous sloped terrain surface (CCW winding -> +Y normal)
+        for (let iz = 0; iz < N; iz++) {
+          for (let ix = 0; ix < N; ix++) {
+            const p00 = grid[iz][ix], p10 = grid[iz][ix + 1];
+            const p01 = grid[iz + 1][ix], p11 = grid[iz + 1][ix + 1];
+            const avgY = (p00[1] + p10[1] + p01[1] + p11[1]) * 0.25;
+            const slope = Math.max(Math.abs(p10[1] - p00[1]), Math.abs(p01[1] - p00[1])) / (TILE_SIZE / N);
+            const rockMix = clamp((slope - 0.20) * 1.45, 0, 0.68);
+            const sunLift = clamp((avgY - 0.16) * 0.16, -0.08, 0.22);
+            const rockCol = [0.45, 0.43, 0.40];
+            const col = [
+              clamp(baseTop[0] * (1 - rockMix) + rockCol[0] * rockMix + sunLift * 0.55, 0.08, 0.96),
+              clamp(baseTop[1] * (1 - rockMix) + rockCol[1] * rockMix + sunLift * 0.42, 0.08, 0.96),
+              clamp(baseTop[2] * (1 - rockMix) + rockCol[2] * rockMix + sunLift * 0.15, 0.08, 0.96)
+            ];
+            mb.addQuad(p01, p11, p10, p00, col, 0, 3);
+          }
+        }
+
+        // Sloped reflective stream ribbon + footbridge for waterwheel & starfall_creek
+        if (isWaterChan) {
+          const wCol = biome === 'starfall_creek' ? [0.16, 0.58, 0.78] : [0.18, 0.62, 0.76];
+          for (let iz = 0; iz < N; iz++) {
+            const z0 = -half + (iz / N) * TILE_SIZE;
+            const z1 = -half + ((iz + 1) / N) * TILE_SIZE;
+            const y0 = sampleTerrainY(wx0, wz0 + z0) - 0.07;
+            const y1 = sampleTerrainY(wx0, wz0 + z1) - 0.07;
+            mb.addQuad([-0.54, y1, z1], [0.54, y1, z1], [0.54, y0, z0], [-0.54, y0, z0], wCol, 0.14, 1);
+          }
+          const by = sampleTerrainY(wx0, wz0 + 0.68);
+          mb.addBox(0, by + 0.03, 0.68, 1.32, 0.07, 0.42, [0.56, 0.39, 0.24], 0, 0, 3);
+          mb.addBox(-0.62, by + 0.15, 0.52, 0.06, 0.24, 0.06, [0.42, 0.29, 0.17]);
+          mb.addBox( 0.62, by + 0.15, 0.52, 0.06, 0.24, 0.06, [0.42, 0.29, 0.17]);
+          mb.addBox(-0.62, by + 0.15, 0.84, 0.06, 0.24, 0.06, [0.42, 0.29, 0.17]);
+          mb.addBox( 0.62, by + 0.15, 0.84, 0.06, 0.24, 0.06, [0.42, 0.29, 0.17]);
+        } else if (isMarsh) {
+          const my = sampleTerrainY(wx0, wz0) - 0.06;
+          mb.addQuad([-half + 0.06, my, half - 0.06], [half - 0.06, my, half - 0.06], [half - 0.06, my, -half + 0.06], [-half + 0.06, my, -half + 0.06], [0.14, 0.32, 0.34], 0.08, 1);
+        }
+
+        // Earth & stone cliff skirts around all 4 edges so outer frontier borders look sculpted
+        const botY = -1.05;
+        const earthCol = isFog ? [0.24, 0.27, 0.31] : [0.42, 0.33, 0.25];
+        const stoneCol = isFog ? [0.18, 0.20, 0.24] : [0.30, 0.29, 0.28];
+        const addSkirt = (a, b) => {
+          const midY = (a[1] + b[1]) * 0.5 - 0.36;
+          mb.addQuad([a[0], midY, a[2]], [b[0], midY, b[2]], b, a, earthCol, 0, 3);
+          mb.addQuad([a[0], botY, a[2]], [b[0], botY, b[2]], [b[0], midY, b[2]], [a[0], midY, a[2]], stoneCol, 0, 3);
+        };
+        for (let i = 0; i < N; i++) {
+          addSkirt(grid[N][i], grid[N][i + 1]);         // South (+Z)
+          addSkirt(grid[0][i + 1], grid[0][i]);         // North (-Z)
+          addSkirt(grid[i][0], grid[i + 1][0]);         // West (-X)
+          addSkirt(grid[i + 1][N], grid[i][N]);         // East (+X)
+        }
+
+        const built = mb.upload();
+        tileMeshCache.set(cacheKey, built);
+        return built;
+      }
+
+      const MESH = {};
 
       // Richer Sims Cutaway Cabin Interior (plank floor, stone hearth w/ chimney cap, mullion window, potted fern, porch steps)
       MESH.cabinInteriorBase = (() => {
@@ -2462,9 +3064,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         mb.addBox(0, 0.35, 0, 2.72, 0.06, 2.52, [0.65, 0.48, 0.31], 0, 0, 3);
         mb.addBox(0, 0.20, 1.62, 1.50, 0.12, 0.58, [0.56, 0.41, 0.26], 0, 0, 3);
         mb.addBox(0, 0.17, 2.04, 0.92, 0.04, 0.32, [0.52, 0.50, 0.47], 0, 0, 3);
-        // Back & Left Walls with wood grain
+        // Back Wall + Left Wall with REAL open panoramic scenic window cutout (z in [-0.42,+0.58], y in [0.80,1.48])
+        const lWall = [0.51, 0.37, 0.25];
         mb.addBox(0, 1.05, -1.24, 2.74, 1.38, 0.14, [0.55, 0.40, 0.27], 0, 0, 3);
-        mb.addBox(-1.32, 1.05, 0, 0.14, 1.38, 2.60, [0.51, 0.37, 0.25], 0, 0, 3);
+        mb.addBox(-1.32, 0.58, 0,     0.14, 0.44, 2.60, lWall, 0, 0, 3); // lower sill wall
+        mb.addBox(-1.32, 1.61, 0,     0.14, 0.26, 2.60, lWall, 0, 0, 3); // upper header wall
+        mb.addBox(-1.32, 1.14, -0.86, 0.14, 0.68, 0.88, lWall, 0, 0, 3); // back pillar
+        mb.addBox(-1.32, 1.14,  0.94, 0.14, 0.68, 0.72, lWall, 0, 0, 3); // front pillar
+        // Left scenic window sill & walnut mullion crossbars (transparent view outside!)
+        mb.addBox(-1.26, 0.80, 0.08, 0.22, 0.045, 1.06, [0.36, 0.24, 0.15], 0, 0, 3);
+        mb.addBox(-1.32, 1.14, 0.08, 0.05, 0.68,  0.04, [0.36, 0.24, 0.15]);
+        mb.addBox(-1.32, 1.14, 0.08, 0.05, 0.04,  1.02, [0.36, 0.24, 0.15]);
         for (const [bx, bz] of [[-1.32,-1.24],[1.32,-1.24],[-1.32,1.24],[1.32,1.24]]) mb.addBox(bx, 1.05, bz, 0.18, 1.44, 0.18, [0.35, 0.24, 0.15], 0, 0, 3);
         // Detailed Fireplace + Iron Grate + Chimney Cap
         mb.addBox(0, 0.86, -1.04, 0.94, 0.98, 0.34, [0.49, 0.47, 0.45], 0, 0, 3);
@@ -2473,13 +3083,72 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         mb.addBox(0, 1.38, -1.02, 1.06, 0.10, 0.44, [0.38, 0.26, 0.17], 0, 0, 3);
         mb.addBox(0, 1.94, -1.08, 0.46, 1.18, 0.44, [0.44, 0.42, 0.40], 0, 0, 3);
         mb.addBox(0, 2.55, -1.08, 0.58, 0.08, 0.56, [0.36, 0.34, 0.33]); // chimney crown
-        // Glowing Left Window + Wooden Mullion Frame
-        mb.addBox(-1.32, 1.08, 0.10, 0.17, 0.48, 0.58, [0.98, 0.80, 0.44], 0.92);
-        mb.addBox(-1.32, 1.08, 0.10, 0.19, 0.04, 0.60, [0.36, 0.24, 0.15]);
-        mb.addBox(-1.32, 1.08, 0.10, 0.19, 0.50, 0.04, [0.36, 0.24, 0.15]);
         // Cozy Corner Potted Fern inside cabin
         mb.addCylinder(-1.05, 0.48, 0.98, 0.10, 0.13, 0.22, 6, [0.64, 0.36, 0.24]);
         mb.addOcta(-1.05, 0.68, 0.98, 0.18, 0.18, 0.18, [0.24, 0.56, 0.32]);
+        return mb.upload();
+      })();
+
+      // True Interior Virtual Room Shell: Real open scenic picture windows, warm cedar ceiling rafters, pendant lamp & painting!
+      MESH.cabinTrueInteriorShell = (() => {
+        const mb = new MeshBuilder();
+        const wallCol = [0.56, 0.42, 0.29];
+        const trimCol = [0.36, 0.25, 0.16];
+        const ceilA = [0.60, 0.45, 0.30];
+        const ceilB = [0.54, 0.40, 0.27];
+
+        // Right Wall (x = +1.32) with LARGE panoramic open window cutout (z in [-0.58, +0.58], y in [0.78, 1.48])
+        mb.addBox(1.32, 0.57, 0,    0.14, 0.42, 2.58, wallCol, 0, 0, 3); // lower sill wall
+        mb.addBox(1.32, 1.61, 0,    0.14, 0.26, 2.58, wallCol, 0, 0, 3); // upper header wall
+        mb.addBox(1.32, 1.13, -0.93, 0.14, 0.70, 0.72, wallCol, 0, 0, 3); // back pillar
+        mb.addBox(1.32, 1.13,  0.93, 0.14, 0.70, 0.72, wallCol, 0, 0, 3); // front pillar
+        // Right picture window wooden sill & delicate mullions
+        mb.addBox(1.26, 0.78, 0, 0.22, 0.05, 1.24, trimCol, 0, 0, 3);
+        mb.addBox(1.32, 1.13, 0, 0.05, 0.70, 0.04, trimCol);
+        mb.addBox(1.32, 1.13, 0, 0.05, 0.04, 1.18, trimCol);
+
+        // Front Wall (z = +1.24) with front door + TWO open scenic window cutouts!
+        mb.addBox(0, 0.86, 1.25, 0.56, 0.98, 0.11, [0.38, 0.24, 0.15], 0, 0, 3); // wooden front door
+        mb.addBox(0.18, 0.84, 1.18, 0.05, 0.05, 0.05, [0.90, 0.74, 0.34], 0.1, 0, 2); // brass handle
+        mb.addBox(0, 1.54, 1.24, 0.66, 0.40, 0.14, wallCol, 0, 0, 3); // door lintel
+        // Left & Right lower sills and headers around front windows (x in [-1.06,-0.50] & [0.50,1.06], y in [0.84,1.44])
+        for (const sx of [-1, 1]) {
+          mb.addBox(sx * 0.80, 0.60, 1.24, 1.04, 0.48, 0.14, wallCol, 0, 0, 3);
+          mb.addBox(sx * 0.80, 1.59, 1.24, 1.04, 0.30, 0.14, wallCol, 0, 0, 3);
+          mb.addBox(sx * 0.40, 1.14, 1.24, 0.22, 0.60, 0.14, wallCol, 0, 0, 3);
+          mb.addBox(sx * 1.18, 1.14, 1.24, 0.26, 0.60, 0.14, wallCol, 0, 0, 3);
+          mb.addBox(sx * 0.78, 0.84, 1.18, 0.62, 0.045, 0.20, trimCol, 0, 0, 3);
+          mb.addBox(sx * 0.78, 1.14, 1.24, 0.04, 0.60, 0.05, trimCol);
+          mb.addBox(sx * 0.78, 1.14, 1.24, 0.56, 0.04, 0.05, trimCol);
+        }
+
+        // Inward-facing warm cedar pitched ceiling & gable triangles (normals verified pointing INWARD)
+        const fl = [-1.40, 1.72,  1.28], bl = [-1.40, 1.72, -1.28];
+        const fr = [ 1.40, 1.72,  1.28], br = [ 1.40, 1.72, -1.28];
+        const tf = [ 0.00, 2.78,  1.28], tb = [ 0.00, 2.78, -1.28];
+        mb.addQuad(fl, bl, tb, tf, ceilA, 0, 3);
+        mb.addQuad(tf, tb, br, fr, ceilB, 0, 3);
+        mb.pushTri([-1.34, 1.72, -1.20], [1.34, 1.72, -1.20], [0, 2.76, -1.20], [0.58, 0.43, 0.29], 0, 3);
+        mb.pushTri([1.34, 1.72,  1.20], [-1.34, 1.72, 1.20], [0, 2.76,  1.20], [0.58, 0.43, 0.29], 0, 3);
+
+        // Exposed walnut ridge beam & 3 cross ceiling rafters
+        mb.addBox(0, 2.70, 0, 0.14, 0.14, 2.58, trimCol, 0, 0, 3);
+        for (const rz of [-0.72, 0.0, 0.72]) {
+          mb.addBox(0, 1.88, rz, 2.56, 0.10, 0.10, trimCol, 0, 0, 3);
+        }
+
+        // Hanging warm brass ceiling pendant lamp right above the cozy center
+        mb.addCylinder(0, 2.48, 0.06, 0.022, 0.022, 0.46, 6, [0.24, 0.22, 0.20], 0, 2);
+        mb.addCylinder(0, 2.26, 0.06, 0.22, 0.08, 0.11, 8, [0.76, 0.56, 0.26], 0.15, 2);
+        mb.addOcta(0, 2.15, 0.06, 0.11, 0.12, 0.11, [1.0, 0.88, 0.56], 1.0);
+
+        // Framed Mountain Sunrise Painting on back wall (right of hearth) & cozy left wall shelf
+        mb.addBox(0.84, 1.24, -1.16, 0.56, 0.38, 0.04, trimCol);
+        mb.addBox(0.84, 1.24, -1.14, 0.46, 0.28, 0.03, [0.88, 0.66, 0.46], 0.12);
+        mb.addBox(0.84, 1.18, -1.13, 0.44, 0.12, 0.03, [0.34, 0.48, 0.58]);
+        mb.addBox(-1.22, 1.28, -0.68, 0.16, 0.04, 0.54, trimCol, 0, 0, 3);
+        mb.addCylinder(-1.20, 1.36, -0.78, 0.04, 0.04, 0.12, 6, [0.96, 0.86, 0.62], 0.4);
+        mb.addCylinder(-1.20, 1.35, -0.56, 0.05, 0.03, 0.10, 6, [0.36, 0.64, 0.44]);
         return mb.upload();
       })();
 
@@ -3053,10 +3722,215 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       })();
       MESH.buildPad = (() => { const mb = new MeshBuilder(); mb.addBox(0, 0.02, 0, 0.60, 0.04, 0.60, [0.38, 0.88, 0.76], 0.88); return mb.upload(); })();
 
+      // ---- Sky: Children of the Light Scenic Horizon & Landscape Assets ----
+      MESH.distantMountains = (() => {
+        const mb = new MeshBuilder();
+        const peakCount = 34;
+        for (let i = 0; i < peakCount; i++) {
+          const ang = (i / peakCount) * Math.PI * 2;
+          const dist = 36 + ((i * 7) % 5) * 3.4;
+          const px = Math.cos(ang) * dist, pz = Math.sin(ang) * dist;
+          const h = 8.5 + ((i * 11) % 7) * 1.45;
+          const r = 6.2 + ((i * 5) % 4) * 1.6;
+          // Deep alpine slate base + misty pine flank + glowing snow-capped summit
+          mb.addCylinder(px, -3.5 + h * 0.36, pz, r * 1.08, r * 0.42, h * 0.72, 6, [0.30, 0.38, 0.48], 0.04, 3);
+          mb.addCylinder(px, -3.5 + h * 0.86, pz, r * 0.43, 0.02, h * 0.34, 6, [0.92, 0.94, 0.98], 0.16);
+        }
+        // Secondary closer grassy foothills
+        for (let i = 0; i < 18; i++) {
+          const ang = (i / 18) * Math.PI * 2 + 0.18;
+          const dist = 25 + (i % 3) * 2.8;
+          const px = Math.cos(ang) * dist, pz = Math.sin(ang) * dist;
+          const h = 4.2 + (i % 4) * 1.1;
+          mb.addCylinder(px, -3.2 + h * 0.5, pz, 5.8, 0.8, h, 6, [0.29, 0.44, 0.39], 0.02, 3);
+        }
+        return mb.upload();
+      })();
+
+      MESH.cloudSeaRing = (() => {
+        const mb = new MeshBuilder();
+        for (let i = 0; i < 28; i++) {
+          const ang = (i / 28) * Math.PI * 2;
+          const dist = 19.5 + (i % 4) * 3.6;
+          const cx = Math.cos(ang) * dist, cz = Math.sin(ang) * dist;
+          const cy = -1.6 + Math.sin(i * 1.7) * 0.85;
+          const sx = 3.2 + (i % 3) * 1.4, sy = 0.85 + (i % 2) * 0.35;
+          const col = [0.98, 0.94, 0.90];
+          mb.addOcta(cx, cy, cz, sx, sy, sx * 0.82, col, 0.32);
+          mb.addOcta(cx + Math.cos(ang + 0.25) * 1.8, cy + 0.35, cz + Math.sin(ang + 0.25) * 1.8, sx * 0.65, sy * 0.72, sx * 0.65, [1.0, 0.96, 0.92], 0.36);
+        }
+        return mb.upload();
+      })();
+
+      MESH.skyManta = (() => {
+        const mb = new MeshBuilder();
+        const white = [0.98, 0.99, 1.0];
+        const gold = [1.0, 0.88, 0.50];
+        const aqua = [0.72, 0.95, 1.0];
+        // Graceful curved diamond body & sweeping luminous wings (+Z forward)
+        mb.addOcta(0, 0, 0.12, 0.38, 0.12, 0.65, white, 0.78);
+        mb.addBox(-0.62, 0.04, -0.04, 0.82, 0.06, 0.44, white, 0.75, 0.18);
+        mb.addBox( 0.62, 0.04, -0.04, 0.82, 0.06, 0.44, white, 0.75, -0.18);
+        mb.addOcta(-1.12, 0.08, -0.14, 0.36, 0.045, 0.22, gold, 0.95);
+        mb.addOcta( 1.12, 0.08, -0.14, 0.36, 0.045, 0.22, gold, 0.95);
+        // Trailing dual luminous tail ribbons
+        mb.addBox(-0.14, 0.0, -0.82, 0.06, 0.03, 0.95, aqua, 0.92, 0.06);
+        mb.addBox( 0.14, 0.0, -0.82, 0.06, 0.03, 0.95, aqua, 0.92, -0.06);
+        return mb.upload();
+      })();
+
+      MESH.waterfall = (() => {
+        const mb = new MeshBuilder();
+        // Mossy alpine cascade cliff + multi-ribbon luminous waterfall curtain + foamy splash basin
+        mb.addBox(0, 0.56, -0.18, 1.56, 1.12, 0.58, [0.40, 0.42, 0.40], 0, 0, 3);
+        mb.addBox(-0.66, 0.88, -0.12, 0.46, 0.62, 0.52, [0.34, 0.48, 0.34], 0, 0, 3);
+        mb.addBox( 0.66, 0.82, -0.12, 0.48, 0.54, 0.52, [0.34, 0.48, 0.34], 0, 0, 3);
+        mb.addBox(0, 0.54, 0.14, 0.76, 1.10, 0.10, [0.46, 0.84, 0.96], 0.55, 0, 1);
+        mb.addBox(-0.22, 0.52, 0.19, 0.18, 1.04, 0.06, [0.84, 0.96, 1.0], 0.82, 0, 1);
+        mb.addBox( 0.20, 0.50, 0.19, 0.16, 1.00, 0.06, [0.84, 0.96, 1.0], 0.82, 0, 1);
+        mb.addOcta(0, 0.08, 0.26, 0.54, 0.14, 0.34, [0.88, 0.97, 1.0], 0.75);
+        return mb.upload();
+      })();
+
+      MESH.meadowFlowers = (() => {
+        const mb = new MeshBuilder();
+        const patches = [
+          [-1.12, -0.82, [1.0, 0.84, 0.34]], [-0.68, 0.74, [0.98, 0.72, 0.84]],
+          [0.88, -0.66, [0.98, 0.95, 0.82]], [1.14, 0.62, [0.76, 0.78, 1.0]],
+          [-0.22, -1.08, [1.0, 0.82, 0.36]], [0.34, 0.96, [0.98, 0.78, 0.46]],
+          [-1.24, 0.14, [0.98, 0.94, 0.88]], [0.18, -0.24, [1.0, 0.88, 0.42]]
+        ];
+        for (const [fx, fz, col] of patches) {
+          mb.addCylinder(fx, 0.11, fz, 0.03, 0.02, 0.22, 5, [0.30, 0.58, 0.28]);
+          mb.addOcta(fx, 0.24, fz, 0.10, 0.07, 0.10, col, 0.24);
+          mb.addOcta(fx + 0.16, 0.19, fz - 0.12, 0.075, 0.055, 0.075, col, 0.20);
+          mb.addOcta(fx - 0.14, 0.18, fz + 0.14, 0.07, 0.05, 0.07, [0.98, 0.96, 0.90], 0.18);
+        }
+        // Small luminous Sky bell pillar in the sunlit meadow
+        mb.addCylinder(0.68, 0.38, -0.18, 0.16, 0.12, 0.76, 6, [0.74, 0.72, 0.66], 0, 3);
+        mb.addOcta(0.68, 0.92, -0.18, 0.13, 0.18, 0.13, [1.0, 0.90, 0.54], 0.95, 2);
+        return mb.upload();
+      })();
+
+      MESH.cliffShrine = (() => {
+        const mb = new MeshBuilder();
+        const stone = [0.64, 0.66, 0.68];
+        // Wind-carved Sky stone sanctuary arch + glowing crystal shrine
+        mb.addBox(0, 0.08, 0, 1.54, 0.16, 1.32, [0.56, 0.58, 0.60], 0, 0, 3);
+        mb.addBox(-0.62, 0.84, -0.28, 0.24, 1.46, 0.24, stone, 0, 0, 3);
+        mb.addBox( 0.62, 0.84, -0.28, 0.24, 1.46, 0.24, stone, 0, 0, 3);
+        mb.addBox(0, 1.62, -0.28, 1.68, 0.22, 0.30, stone, 0, 0, 3);
+        mb.addBox(0, 1.80, -0.28, 1.24, 0.12, 0.22, [0.76, 0.78, 0.80], 0, 0, 3);
+        mb.addCylinder(0, 0.34, 0.12, 0.28, 0.22, 0.36, 6, [0.52, 0.55, 0.58], 0, 3);
+        mb.addOcta(0, 0.82, 0.12, 0.18, 0.28, 0.18, [0.74, 0.92, 1.0], 0.95, 2);
+        return mb.upload();
+      })();
+
+      // ---- Dynamic 3D Weather Particles (Rain Streaks, Snowflakes, Sky Light Motes) ----
+      MESH.rainDrop = (() => { const mb = new MeshBuilder(); mb.addBox(0, 0, 0, 0.020, 0.36, 0.020, [0.70, 0.86, 1.0], 0.65); return mb.upload(); })();
+      MESH.snowFlake = (() => { const mb = new MeshBuilder(); mb.addOcta(0, 0, 0, 0.055, 0.055, 0.055, [0.96, 0.98, 1.0], 0.85); return mb.upload(); })();
+      MESH.lightMote = (() => { const mb = new MeshBuilder(); mb.addOcta(0, 0, 0, 0.05, 0.07, 0.05, [1.0, 0.92, 0.62], 1.0); return mb.upload(); })();
+      const weatherParticles = Array.from({ length: 68 }, (_, i) => ({
+        ox: ((i * 73) % 100 / 100 - 0.5) * 18.0,
+        oz: ((i * 41) % 100 / 100 - 0.5) * 18.0,
+        phase: (i * 0.37) % 1,
+        speed: 0.72 + (i % 5) * 0.14
+      }));
+
+      // ---- Dynamic 3D Pet Builder (4 Adorable Species + Custom Fur/Feather Colors) ----
+      let petPopTime = -9;
+      function buildPetMesh(rawPet) {
+        const pet = rawPet || ensurePet(state);
+        const main = hexToRgb(pet.color) || [0.91, 0.57, 0.28];
+        const dark = tintCol(main, 0.70);
+        const cream = [0.97, 0.94, 0.88];
+        const eye = [0.10, 0.09, 0.09];
+        const nose = [0.20, 0.14, 0.14];
+        const mb = new MeshBuilder();
+
+        if (pet.species === 'cloud_cat') {
+          // Plump cozy cat with round head, triangular ears & curved upright tail
+          mb.addBox(0, 0.16, 0, 0.24, 0.19, 0.34, main);
+          mb.addBox(0, 0.14, 0.11, 0.18, 0.14, 0.14, cream);
+          mb.addBox(0, 0.29, 0.16, 0.22, 0.19, 0.20, main);
+          mb.addOcta(-0.08, 0.42, 0.16, 0.045, 0.065, 0.035, main);
+          mb.addOcta( 0.08, 0.42, 0.16, 0.045, 0.065, 0.035, main);
+          mb.addBox(-0.055, 0.31, 0.265, 0.032, 0.034, 0.014, eye);
+          mb.addBox( 0.055, 0.31, 0.265, 0.032, 0.034, 0.014, eye);
+          mb.addBox(0, 0.275, 0.268, 0.028, 0.020, 0.016, [0.96, 0.62, 0.66]);
+          for (const [px, pz] of [[-0.08,0.11],[0.08,0.11],[-0.08,-0.11],[0.08,-0.11]]) mb.addBox(px, 0.05, pz, 0.065, 0.10, 0.065, cream);
+          mb.addBox(0, 0.26, -0.20, 0.065, 0.22, 0.065, dark);
+          mb.addOcta(0, 0.38, -0.22, 0.055, 0.065, 0.055, cream);
+        } else if (pet.species === 'shiba_pup') {
+          // Cheerful Shiba Inu with cream chest, red collar + gold bell & donut curled tail
+          mb.addBox(0, 0.19, 0, 0.25, 0.21, 0.38, main);
+          mb.addBox(0, 0.16, 0.15, 0.19, 0.15, 0.12, cream);
+          mb.addBox(0, 0.26, 0.16, 0.21, 0.055, 0.06, [0.84, 0.26, 0.24]);
+          mb.addOcta(0, 0.22, 0.21, 0.035, 0.035, 0.035, [0.98, 0.84, 0.34], 0.35, 2);
+          mb.addBox(0, 0.35, 0.20, 0.22, 0.20, 0.21, main);
+          mb.addBox(0, 0.31, 0.31, 0.11, 0.09, 0.10, cream);
+          mb.addBox(0, 0.34, 0.365, 0.04, 0.03, 0.025, nose);
+          mb.addOcta(-0.085, 0.48, 0.19, 0.048, 0.072, 0.036, main);
+          mb.addOcta( 0.085, 0.48, 0.19, 0.048, 0.072, 0.036, main);
+          mb.addBox(-0.06, 0.37, 0.308, 0.030, 0.032, 0.014, eye);
+          mb.addBox( 0.06, 0.37, 0.308, 0.030, 0.032, 0.014, eye);
+          for (const [px, pz] of [[-0.085,0.12],[0.085,0.12],[-0.085,-0.12],[0.085,-0.12]]) mb.addBox(px, 0.065, pz, 0.068, 0.13, 0.068, cream);
+          mb.addOcta(0, 0.33, -0.19, 0.085, 0.085, 0.085, main);
+          mb.addOcta(0, 0.35, -0.16, 0.055, 0.055, 0.055, cream);
+        } else if (pet.species === 'star_owl') {
+          // Luminous floating Star Owl with glowing golden eyes & fluttering wings
+          mb.addCylinder(0, 0.24, 0, 0.16, 0.13, 0.30, 8, main, 0.16);
+          mb.addCylinder(0, 0.22, 0.05, 0.11, 0.09, 0.22, 8, cream, 0.12);
+          mb.addBox(0, 0.43, 0.02, 0.22, 0.17, 0.19, main, 0.18);
+          mb.addOcta(-0.09, 0.54, 0.02, 0.045, 0.065, 0.04, dark);
+          mb.addOcta( 0.09, 0.54, 0.02, 0.045, 0.065, 0.04, dark);
+          mb.addBox(-0.055, 0.44, 0.122, 0.044, 0.044, 0.016, [1.0, 0.88, 0.42], 0.92);
+          mb.addBox( 0.055, 0.44, 0.122, 0.044, 0.044, 0.016, [1.0, 0.88, 0.42], 0.92);
+          mb.addBox(-0.055, 0.44, 0.132, 0.020, 0.024, 0.010, eye);
+          mb.addBox( 0.055, 0.44, 0.132, 0.020, 0.024, 0.010, eye);
+          mb.addOcta(0, 0.40, 0.135, 0.028, 0.028, 0.036, [0.96, 0.72, 0.24]);
+          mb.addBox(-0.22, 0.29, -0.02, 0.20, 0.05, 0.18, cream, 0.35, 0.18);
+          mb.addBox( 0.22, 0.29, -0.02, 0.20, 0.05, 0.18, cream, 0.35, -0.18);
+        } else {
+          // Default: spirit_fox (slender mystical fox with big snow-tipped fluffy tail & tall ears!)
+          mb.addBox(0, 0.18, 0, 0.20, 0.17, 0.38, main);
+          mb.addBox(0, 0.17, 0.16, 0.15, 0.14, 0.10, cream);
+          mb.addBox(0, 0.32, 0.20, 0.19, 0.17, 0.19, main);
+          mb.addBox(0, 0.28, 0.31, 0.09, 0.075, 0.11, cream);
+          mb.addBox(0, 0.30, 0.37, 0.032, 0.026, 0.022, nose);
+          mb.addOcta(-0.08, 0.46, 0.19, 0.045, 0.090, 0.036, main);
+          mb.addOcta( 0.08, 0.46, 0.19, 0.045, 0.090, 0.036, main);
+          mb.addOcta(-0.08, 0.45, 0.21, 0.024, 0.052, 0.018, cream);
+          mb.addOcta( 0.08, 0.45, 0.21, 0.024, 0.052, 0.018, cream);
+          mb.addBox(-0.055, 0.34, 0.298, 0.028, 0.032, 0.014, eye);
+          mb.addBox( 0.055, 0.34, 0.298, 0.028, 0.032, 0.014, eye);
+          for (const [px, pz] of [[-0.07,0.12],[0.07,0.12],[-0.07,-0.12],[0.07,-0.12]]) mb.addBox(px, 0.06, pz, 0.055, 0.12, 0.055, dark);
+          // Big raised fluffy fox tail with snow-white tip
+          mb.addOcta(0, 0.26, -0.26, 0.10, 0.11, 0.16, main);
+          mb.addOcta(0, 0.35, -0.37, 0.085, 0.095, 0.13, cream, 0.18);
+        }
+        return mb.upload();
+      }
+
+      function rebuildPet(rawPet, triggerPop = false) {
+        disposeMesh(MESH.pet);
+        MESH.pet = buildPetMesh(rawPet || state.pet);
+        if (triggerPop) petPopTime = performance.now() * 0.001;
+      }
+      rebuildPet(ensurePet(state), false);
+
       const cam = { yaw: 0.72, targetYaw: 0.72, pitch: 0.56, targetPitch: 0.56, dist: 6.4, targetDist: 6.4, cx: 0, cy: 0.75, cz: 0, tx: 0, ty: 0.75, tz: 0 };
+      let cameraMode = 'cabin'; // 'cabin' | 'interior' | 'map' | 'stargaze' | 'avatar'
       let wallsCutaway = true, buildModeActive = false, shadowsEnabled = shadowFboReady;
       const sim = { x: 0.15, z: 0.35, targetX: 0.15, targetZ: 0.35, facing: 0.55, walkPhase: 0, isWalking: false };
+      const petAnim = { x: -0.45, z: 0.42, facing: 0.4, hopPhase: 0, happyUntil: -9, playUntil: -9, isMoving: false };
       const tilePopTimers = new Map(), decorPopTimers = new Map();
+
+      function triggerPetHop(playful = false) {
+        const nowS = performance.now() * 0.001;
+        petAnim.happyUntil = nowS + 1.6;
+        if (playful) petAnim.playUntil = nowS + 2.8;
+      }
 
       const CABIN_HOTSPOTS = [
         { id: 'bed',        label: '🛏️ 松木床鋪',     sub: '點擊休整過夜（收成農田與驛站）', min: [-1.25, 0.35, -1.15], max: [-0.35, 1.05, 0.10] },
@@ -3073,14 +3947,33 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         { catalogId: 'tea_table',       label: '🪑 建造：手工草藥茶几', sub: '點擊建造（松木×1 銀霧菇×1）', min: [-0.42, 0.35, 0.56], max: [0.28, 0.56, 1.15] }
       ];
 
-      let hoveredTarget = null, lastVP = M4.ident(), lastInvVP = M4.ident();
+      let hoveredTarget = null, lastVP = M4.ident(), lastInvVP = M4.ident(), lastSkyVP = M4.ident();
       const STRIDE = 11 * 4;
+      const MAX_ATTRIB = 6;
+      function useAttribs(indices) {
+        for (let i = 0; i < MAX_ATTRIB; i++) {
+          if (indices.includes(i)) gl.enableVertexAttribArray(i);
+          else gl.disableVertexAttribArray(i);
+        }
+      }
 
       // Render Queue collected once per frame and drawn in BOTH Shadow Pass and Beauty Pass!
       let drawList = [];
       function queueMesh(mesh, mat, tint = [1,1,1], emScale = 1.0, castShadow = true) {
         drawList.push({ mesh, mat, tint, emScale, castShadow });
       }
+
+      // Build clickable HTML constellation pins once and reposition them smoothly in stargaze mode
+      const starPinEls = constellationCenters.map(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-pin';
+        btn.dataset.cid = c.id;
+        btn.innerHTML = `<span class="star-dot"></span><span>${c.icon} ${esc(c.name)}</span>`;
+        btn.addEventListener('click', e => { e.stopPropagation(); discoverConstellation(c.id); });
+        starLayerEl.appendChild(btn);
+        return { ...c, el: btn };
+      });
 
       function worldToScreen(wx, wy, wz) {
         const p = M4.transformPoint(lastVP, wx, wy, wz);
@@ -3109,9 +4002,33 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         return tmin > 0 ? tmin : null;
       }
 
+      function raycastSlopedTerrain(ray) {
+        let prevT = 0.2;
+        for (let step = 1; step <= 64; step++) {
+          const t = step * 0.85;
+          const rx = ray.o[0] + ray.d[0] * t, ry = ray.o[1] + ray.d[1] * t, rz = ray.o[2] + ray.d[2] * t;
+          const ty = sampleTerrainY(rx, rz);
+          if (ry <= ty) {
+            let lo = prevT, hi = t;
+            for (let k = 0; k < 5; k++) {
+              const mid = (lo + hi) * 0.5;
+              const mx = ray.o[0] + ray.d[0] * mid, my = ray.o[1] + ray.d[1] * mid, mz = ray.o[2] + ray.d[2] * mid;
+              if (my <= sampleTerrainY(mx, mz)) hi = mid; else lo = mid;
+            }
+            const ft = (lo + hi) * 0.5;
+            return [ray.o[0] + ray.d[0] * ft, ray.o[1] + ray.d[1] * ft, ray.o[2] + ray.d[2] * ft];
+          }
+          prevT = t;
+        }
+        return null;
+      }
+
       function pickAt(clientX, clientY) {
+        if (cameraMode === 'stargaze') return null;
         const ray = screenToRay(clientX, clientY);
-        if (!pendingStructureId && buildModeActive && wallsCutaway && cam.dist < 13.5) {
+        const insideView = (cameraMode === 'interior') || (wallsCutaway && cam.dist < 13.5);
+
+        if (!pendingStructureId && buildModeActive && insideView) {
           let bestB = null, bestT = 1e9;
           for (const bs of CABIN_BUILD_HOTSPOTS) {
             if (hasDecor(bs.catalogId)) continue;
@@ -3120,13 +4037,19 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           }
           if (bestB) return { kind: 'build_slot', slot: bestB, worldPos: [(bestB.min[0]+bestB.max[0])/2, bestB.max[1]+0.15, (bestB.min[2]+bestB.max[2])/2] };
         }
-        if (!pendingStructureId && !buildModeActive && cam.dist < 14.5) {
+        if (!pendingStructureId && !buildModeActive && cam.dist < 16.0) {
+          // Pick 3D Pet Companion
+          const petInCab = Math.abs(petAnim.x) < 1.32 && Math.abs(petAnim.z) < 1.32;
+          const py = petInCab ? 0.38 : sampleTerrainY(petAnim.x, petAnim.z);
+          const tPet = rayAABB(ray, [petAnim.x - 0.28, py, petAnim.z - 0.28], [petAnim.x + 0.28, py + 0.62, petAnim.z + 0.28]);
+          if (tPet !== null) return { kind: 'pet', worldPos: [petAnim.x, py + 0.72, petAnim.z] };
+          // Pick Explorer Character ("Your Sim")
           const inCab = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
-          const by = inCab ? 0.38 : 0.16;
+          const by = inCab ? 0.38 : sampleTerrainY(sim.x, sim.z);
           const tSim = rayAABB(ray, [sim.x - 0.28, by, sim.z - 0.28], [sim.x + 0.28, by + 1.38, sim.z + 0.28]);
           if (tSim !== null) return { kind: 'avatar', worldPos: [sim.x, by + 1.48, sim.z] };
         }
-        if (!pendingStructureId && wallsCutaway && cam.dist < 13.5) {
+        if (!pendingStructureId && insideView) {
           let bestHit = null, bestT = 1e9;
           for (const hs of CABIN_HOTSPOTS) {
             if (hs.requiresDecor && !hasDecor(hs.requiresDecor)) continue;
@@ -3135,20 +4058,45 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           }
           if (bestHit) return { kind: 'furniture', hotspot: bestHit, worldPos: [(bestHit.min[0]+bestHit.max[0])/2, bestHit.max[1]+0.15, (bestHit.min[2]+bestHit.max[2])/2] };
         }
-        if (Math.abs(ray.d[1]) < 1e-5) return null;
-        const t = (0.16 - ray.o[1]) / ray.d[1];
-        if (t <= 0) return null;
-        const tx = Math.round((ray.o[0] + ray.d[0]*t) / TILE_SIZE), ty = Math.round((ray.o[2] + ray.d[2]*t) / TILE_SIZE);
+        // In True Interior mode, clicking cabin plank floor walks Sim around the room!
+        if (cameraMode === 'interior') {
+          if (Math.abs(ray.d[1]) > 1e-4) {
+            const tf = (0.38 - ray.o[1]) / ray.d[1];
+            if (tf > 0.1 && tf < 6.0) {
+              const fx = ray.o[0] + ray.d[0] * tf, fz = ray.o[2] + ray.d[2] * tf;
+              if (Math.abs(fx) < 1.05 && Math.abs(fz) < 0.96) {
+                return { kind: 'cabin_floor', wx: fx, wz: fz, worldPos: [fx, 0.56, fz] };
+              }
+            }
+          }
+          return null;
+        }
+
+        const hitPt = raycastSlopedTerrain(ray);
+        if (!hitPt) return null;
+        const tx = Math.round(hitPt[0] / TILE_SIZE), ty = Math.round(hitPt[2] / TILE_SIZE);
         const tile = state.map[coordKey(tx, ty)];
         const isAdjPlayer = (Math.abs(tx - state.player.pos.x) + Math.abs(ty - state.player.pos.y)) === 1;
         const isFrontier = isAdjPlayer || [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy]) => Boolean(state.map[coordKey(tx+dx, ty+dy)]));
         if (!tile && !isFrontier) return null;
-        return { kind: 'tile', tx, ty, worldPos: [tx * TILE_SIZE, 0.58, ty * TILE_SIZE] };
+        const wy = sampleTerrainY(tx * TILE_SIZE, ty * TILE_SIZE);
+        return { kind: 'tile', tx, ty, worldPos: [tx * TILE_SIZE, wy + 0.55, ty * TILE_SIZE] };
       }
 
       // Multi-touch Orbit + Pinch Zoom + Click
       const activePointers = new Map();
       let isDrag = false, downX = 0, downY = 0, prevX = 0, prevY = 0, prevPinchDist = 0;
+
+      function getDistBounds() {
+        if (cameraMode === 'interior') return [0.65, 2.25];
+        if (cameraMode === 'stargaze') return [1.6, 5.5];
+        return [2.7, 28.0];
+      }
+      function getPitchBounds() {
+        if (cameraMode === 'interior') return [-0.24, 0.48];
+        if (cameraMode === 'stargaze') return [-0.76, 0.12];
+        return [0.16, 1.24];
+      }
 
       canvas.addEventListener('pointerdown', e => {
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -3163,14 +4111,21 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       canvas.addEventListener('pointermove', e => {
         if (activePointers.has(e.pointerId)) {
           activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          const [dMin, dMax] = getDistBounds();
+          const [pMin, pMax] = getPitchBounds();
           if (activePointers.size === 2) {
             const pts = [...activePointers.values()], d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * 0.04, 2.7, 26.0);
+            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * (cameraMode === 'interior' ? 0.008 : 0.04), dMin, dMax);
             prevPinchDist = d; return;
           }
           const dx = e.clientX - prevX, dy = e.clientY - prevY;
           if (!isDrag && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) { isDrag = true; canvas.classList.add('dragging'); tooltipEl.style.display = 'none'; }
-          if (isDrag) { cam.targetYaw -= dx * 0.0075; cam.targetPitch = clamp(cam.targetPitch + dy * 0.006, 0.18, 1.24); }
+          if (isDrag) {
+            const yawDir = (cameraMode === 'interior' || cameraMode === 'stargaze') ? 0.0065 : -0.0075;
+            const pitchDir = (cameraMode === 'stargaze') ? -0.0055 : 0.0055;
+            cam.targetYaw += dx * yawDir;
+            cam.targetPitch = clamp(cam.targetPitch + dy * pitchDir, pMin, pMax);
+          }
           prevX = e.clientX; prevY = e.clientY;
         } else {
           hoveredTarget = pickAt(e.clientX, e.clientY);
@@ -3187,7 +4142,12 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
       canvas.addEventListener('pointerup', onPointerEnd);
       canvas.addEventListener('pointercancel', onPointerEnd);
-      canvas.addEventListener('wheel', e => { e.preventDefault(); cam.targetDist = clamp(cam.targetDist + e.deltaY * 0.012, 2.7, 26.0); }, { passive: false });
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const [dMin, dMax] = getDistBounds();
+        const step = cameraMode === 'interior' ? 0.0025 : 0.012;
+        cam.targetDist = clamp(cam.targetDist + e.deltaY * step, dMin, dMax);
+      }, { passive: false });
 
       function handleWorldClick(hit) {
         hoveredTarget = null; tooltipEl.style.display = 'none';
@@ -3196,7 +4156,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           if (hit.kind === 'tile') buildFrontierStructureOnTile(hit.tx, hit.ty);
           return;
         }
+        if (hit.kind === 'pet') { interactPet('pet'); return; }
         if (hit.kind === 'avatar') { openDrawer('avatar'); return; }
+        if (hit.kind === 'cabin_floor') { walkCharacterInCabin(hit.wx, hit.wz); return; }
         if (hit.kind === 'build_slot') { craftCabinFurniture(hit.slot.catalogId); return; }
         if (hit.kind === 'furniture') {
           const id = hit.hotspot.id;
@@ -3222,14 +4184,20 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
 
       function updateTooltip() {
-        if (!hoveredTarget || isDrag) { tooltipEl.style.display = 'none'; return; }
+        if (!hoveredTarget || isDrag || cameraMode === 'stargaze') { tooltipEl.style.display = 'none'; return; }
         const scr = worldToScreen(...hoveredTarget.worldPos);
         if (!scr) { tooltipEl.style.display = 'none'; return; }
         tooltipEl.style.display = 'block'; tooltipEl.style.left = scr.x + 'px'; tooltipEl.style.top = scr.y + 'px';
 
-        if (hoveredTarget.kind === 'avatar') {
+        if (hoveredTarget.kind === 'pet') {
+          const pet = ensurePet(state);
+          const sp = PET_CATALOG.species.find(s => s.id === pet.species);
+          tooltipEl.innerHTML = `<span class="tt-title">${sp ? sp.icon : '🐾'} ${esc(pet.name)}（親密 ${pet.affection}）</span><span class="tt-sub">點擊直接撫摸互動！</span>`;
+        } else if (hoveredTarget.kind === 'avatar') {
           const av = ensureAvatar(state);
           tooltipEl.innerHTML = `<span class="tt-title">👤 ${esc(av.name)}</span><span class="tt-sub">點擊開啟 3D 性別／髮型／服飾換裝</span>`;
+        } else if (hoveredTarget.kind === 'cabin_floor') {
+          tooltipEl.innerHTML = `<span class="tt-title">🪵 溫馨木屋地板</span><span class="tt-sub">點擊讓角色與寵物走過來</span>`;
         } else if (hoveredTarget.kind === 'build_slot') {
           tooltipEl.innerHTML = `<span class="tt-title">${hoveredTarget.slot.label}</span><span class="tt-sub">${hoveredTarget.slot.sub}</span>`;
         } else if (hoveredTarget.kind === 'furniture') {
@@ -3261,26 +4229,53 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         }
       }
 
+      function syncModeBars() {
+        document.getElementById('btnCamInterior')?.classList.toggle('active', cameraMode === 'interior');
+        document.getElementById('btnCamCabin')?.classList.toggle('active', cameraMode === 'cabin');
+        document.getElementById('btnCamMap')?.classList.toggle('active', cameraMode === 'map');
+        document.getElementById('btnCamStargaze')?.classList.toggle('active', cameraMode === 'stargaze');
+        document.getElementById('interiorBar')?.classList.toggle('active', cameraMode === 'interior');
+        document.getElementById('stargazeBar')?.classList.toggle('active', cameraMode === 'stargaze');
+        starLayerEl.style.display = cameraMode === 'stargaze' ? 'block' : 'none';
+      }
+
       function setCameraPreset(preset) {
-        document.getElementById('btnCamCabin').classList.toggle('active', preset === 'cabin');
-        document.getElementById('btnCamMap').classList.toggle('active', preset === 'map');
-        if (preset === 'avatar') {
+        cameraMode = preset;
+        syncModeBars();
+        if (preset === 'interior') {
+          cam.tx = -0.36; cam.ty = 0.88; cam.tz = -0.22;
+          cam.targetDist = 1.98; cam.targetPitch = 0.22; cam.targetYaw = 0.80;
+          if (state.meta.mode === 'cabin') {
+            sim.targetX = 0.22; sim.targetZ = -0.38;
+            sim.facing = 0.68;
+          }
+        } else if (preset === 'stargaze') {
+          const px = state.player.pos.x * TILE_SIZE, pz = state.player.pos.y * TILE_SIZE;
+          const baseH = (state.player.pos.x === 0 && state.player.pos.y === 0) ? 4.2 : (sampleTerrainY(px, pz) + 3.0);
+          cam.tx = px; cam.ty = baseH; cam.tz = pz;
+          cam.targetDist = 2.3; cam.targetPitch = -0.44; cam.targetYaw = 0.28;
+          triggerMeteorShower();
+        } else if (preset === 'avatar') {
           const inCab = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
-          const by = inCab ? 0.38 : 0.16;
+          const by = inCab ? 0.38 : sampleTerrainY(sim.x, sim.z);
           cam.tx = sim.x + 0.22; cam.ty = by + 0.72; cam.tz = sim.z;
           cam.targetDist = 3.20; cam.targetPitch = 0.25; cam.targetYaw = 0.56;
           sim.facing = cam.targetYaw;
         } else if (preset === 'cabin') {
           cam.tx = 0; cam.ty = 0.72; cam.tz = 0; cam.targetDist = 6.2; cam.targetPitch = 0.56; cam.targetYaw = 0.70;
         } else {
-          cam.tx = state.player.pos.x * TILE_SIZE; cam.ty = 0.25; cam.tz = state.player.pos.y * TILE_SIZE; cam.targetDist = 15.6; cam.targetPitch = 0.75;
+          const px = state.player.pos.x * TILE_SIZE, pz = state.player.pos.y * TILE_SIZE;
+          cam.tx = px; cam.ty = sampleTerrainY(px, pz) + 0.65; cam.tz = pz;
+          cam.targetDist = 16.4; cam.targetPitch = 0.42; cam.targetYaw = 0.62;
         }
       }
       function focusOnTile(tx, ty, closeUp) {
-        cam.tx = tx * TILE_SIZE; cam.ty = closeUp ? 0.72 : 0.35; cam.tz = ty * TILE_SIZE;
-        cam.targetDist = closeUp ? 6.4 : 12.6;
-        document.getElementById('btnCamCabin').classList.toggle('active', closeUp);
-        document.getElementById('btnCamMap').classList.toggle('active', !closeUp);
+        cameraMode = closeUp ? 'cabin' : 'map';
+        syncModeBars();
+        const wx = tx * TILE_SIZE, wz = ty * TILE_SIZE;
+        cam.tx = wx; cam.ty = closeUp ? 0.72 : (sampleTerrainY(wx, wz) + 0.65); cam.tz = wz;
+        cam.targetDist = closeUp ? 6.4 : 13.8;
+        if (!closeUp) cam.targetPitch = 0.46;
       }
       function setWallsCutaway(flag) {
         wallsCutaway = flag;
@@ -3289,19 +4284,30 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
       function walkCharacterTo(tx, ty, insideCabin) { sim.targetX = tx * TILE_SIZE + (insideCabin ? 0.15 : 0.0); sim.targetZ = ty * TILE_SIZE + (insideCabin ? 0.40 : 0.78); }
       function walkCharacterInCabin(ox, oz) { sim.targetX = ox; sim.targetZ = oz; }
-      function snapCharacterTo(tx, ty) { sim.x = sim.targetX = tx * TILE_SIZE; sim.z = sim.targetZ = ty * TILE_SIZE + 0.45; }
+      function snapCharacterTo(tx, ty) {
+        sim.x = sim.targetX = tx * TILE_SIZE + (tx === 0 && ty === 0 ? 0.15 : 0);
+        sim.z = sim.targetZ = ty * TILE_SIZE + 0.45;
+        petAnim.x = sim.x - 0.52;
+        petAnim.z = sim.z + 0.12;
+      }
       function spawnFloatingTextAt(wx, wy, wz, text, kind = 'pos') {
         const scr = worldToScreen(wx, wy, wz); if (!scr) return;
         const el = document.createElement('div'); el.className = `float-popup ${kind}`; el.textContent = text;
         el.style.left = scr.x + 'px'; el.style.top = scr.y + 'px'; overlayEl.appendChild(el);
         setTimeout(() => el.remove(), 1820);
       }
-      function spawnFloatingText(text, kind = 'pos') { spawnFloatingTextAt(sim.x, 1.85, sim.z, text, kind); }
+      function spawnFloatingText(text, kind = 'pos') {
+        const y = (Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35) ? 1.85 : (sampleTerrainY(sim.x, sim.z) + 1.68);
+        spawnFloatingTextAt(sim.x, y, sim.z, text, kind);
+      }
 
       const curLight = deepClone(TIME_PALETTES[0]);
+      let curAurora = 0.0, curStarAlpha = 0.0;
       function lerpArr(dst, src, k) { for (let i = 0; i < dst.length; i++) dst[i] += (src[i] - dst[i]) * k; }
 
       let lastTime = performance.now();
+      let nextAutoMeteor = 2.0;
+
       function renderFrame(now) {
         requestAnimationFrame(renderFrame);
         const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now; const t = now * 0.001;
@@ -3314,6 +4320,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         cam.yaw += (cam.targetYaw - cam.yaw)*k; cam.pitch += (cam.targetPitch - cam.pitch)*k; cam.dist += (cam.targetDist - cam.dist)*k;
         cam.cx += (cam.tx - cam.cx)*k; cam.cy += (cam.ty - cam.cy)*k; cam.cz += (cam.tz - cam.cz)*k;
 
+        // Character movement
         const dx = sim.targetX - sim.x, dz = sim.targetZ - sim.z, distLeft = Math.hypot(dx, dz);
         if (distLeft > 0.04) {
           const step = Math.min(distLeft, 4.6 * dt);
@@ -3321,11 +4328,63 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           sim.facing = Math.atan2(dx, dz); sim.walkPhase += dt * 13; sim.isWalking = true;
         } else sim.isWalking = false;
 
-        const targetPal = TIME_PALETTES[state.meta.phaseIndex % TIME_PALETTES.length], lk = 1 - Math.exp(-3.5 * dt);
-        lerpArr(curLight.skyTop, targetPal.skyTop, lk); lerpArr(curLight.skyHor, targetPal.skyHor, lk);
-        lerpArr(curLight.fog, targetPal.fog, lk); lerpArr(curLight.sunDir, targetPal.sunDir, lk);
-        lerpArr(curLight.sunCol, targetPal.sunCol, lk); lerpArr(curLight.sky, targetPal.sky, lk);
-        lerpArr(curLight.ground, targetPal.ground, lk); curLight.winGlow += (targetPal.winGlow - curLight.winGlow)*lk;
+        // 3D Pet Follower AI
+        const pet = ensurePet(state);
+        let ptx, ptz;
+        if (t < petAnim.playUntil) {
+          const ang = t * 4.4;
+          ptx = sim.x + Math.cos(ang) * 0.65;
+          ptz = sim.z + Math.sin(ang) * 0.65;
+        } else if (pet.following) {
+          ptx = sim.x - Math.cos(sim.facing) * 0.56 - Math.sin(sim.facing) * 0.25;
+          ptz = sim.z + Math.sin(sim.facing) * 0.56 - Math.cos(sim.facing) * 0.25;
+        } else {
+          // Rest cozily by stove or rug inside cabin
+          ptx = hasDecor('iron_stove') ? -0.32 : -0.15;
+          ptz = hasDecor('iron_stove') ? 0.56 : 0.24;
+        }
+        if (Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35) {
+          ptx = clamp(ptx, -0.96, 0.96); ptz = clamp(ptz, -0.82, 0.88);
+        }
+        const pdx = ptx - petAnim.x, pdz = ptz - petAnim.z, pDist = Math.hypot(pdx, pdz);
+        if (pDist > 0.08) {
+          const pStep = Math.min(pDist, (pDist > 2.2 ? 5.2 : 3.2) * dt);
+          petAnim.x += (pdx / pDist) * pStep;
+          petAnim.z += (pdz / pDist) * pStep;
+          petAnim.facing = Math.atan2(pdx, pdz);
+          petAnim.hopPhase += dt * 11;
+          petAnim.isMoving = true;
+        } else {
+          petAnim.isMoving = false;
+        }
+
+        // Dynamic Lighting modulated by Time Phase + Active Weather + Stargaze Mode
+        const wSpec = getWeatherSpec(ensureWeather(state));
+        const effPhase = (cameraMode === 'stargaze' || wSpec.id === 'aurora') ? 3 : (state.meta.phaseIndex % TIME_PALETTES.length);
+        const basePal = TIME_PALETTES[effPhase];
+        const lk = 1 - Math.exp(-3.4 * dt);
+        const tintedFog = [basePal.fog[0]*wSpec.fogTint[0], basePal.fog[1]*wSpec.fogTint[1], basePal.fog[2]*wSpec.fogTint[2]];
+        const tintedHor = [basePal.skyHor[0]*wSpec.fogTint[0], basePal.skyHor[1]*wSpec.fogTint[1], basePal.skyHor[2]*wSpec.fogTint[2]];
+        const tintedSun = [basePal.sunCol[0]*wSpec.sunBoost, basePal.sunCol[1]*wSpec.sunBoost, basePal.sunCol[2]*wSpec.sunBoost];
+        lerpArr(curLight.skyTop, basePal.skyTop, lk);
+        lerpArr(curLight.skyHor, tintedHor, lk);
+        lerpArr(curLight.fog, tintedFog, lk);
+        lerpArr(curLight.sunDir, basePal.sunDir, lk);
+        lerpArr(curLight.sunCol, tintedSun, lk);
+        lerpArr(curLight.sky, basePal.sky, lk);
+        lerpArr(curLight.ground, basePal.ground, lk);
+        curLight.winGlow += (basePal.winGlow - curLight.winGlow) * lk;
+
+        const sg = ensureStargazing(state);
+        const targetAurora = Math.max(wSpec.aurora, cameraMode === 'stargaze' ? (sg.discovered.length >= 5 ? 1.0 : 0.72) : 0.0);
+        const targetStars = (cameraMode === 'stargaze' || effPhase === 3) ? 1.0 : (effPhase === 2 ? 0.38 : 0.0);
+        curAurora += (targetAurora - curAurora) * lk;
+        curStarAlpha += (targetStars - curStarAlpha) * lk;
+
+        if (curStarAlpha > 0.5 && t > nextAutoMeteor) {
+          spawnMeteor(t, cameraMode === 'stargaze');
+          nextAutoMeteor = t + (cameraMode === 'stargaze' ? 2.6 + Math.random() * 2.4 : 6.0 + Math.random() * 5.0);
+        }
 
         // ---- Populate Frame Draw List ----
         drawList = [];
@@ -3333,29 +4392,46 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         let campfireLightPos = [0.8, 1.35, TILE_SIZE - 0.45];
         let campfireLightPower = hasAnyTag('wt_way_lantern') ? 1.15 : 0.0;
 
-        for (const k of Object.keys(state.map)) {
-          const [gx, gy] = k.split(',').map(Number);
+        // 1. Sky-Style Panoramic Horizon (Snow-Capped Mountain Ring + Drifting Cloud Sea + 3 Gliding Luminous Mantas!)
+        queueMesh(MESH.distantMountains, M4.trs(0, 0, 0, 0, 1), wSpec.id === 'rain' ? [0.76, 0.82, 0.90] : [1, 1, 1], 1.0, false);
+        const cloudTint = effPhase === 3 ? [0.42, 0.50, 0.68] : (effPhase === 2 ? [1.14, 0.78, 0.66] : [1.04, 1.0, 0.96]);
+        queueMesh(MESH.cloudSeaRing, M4.trs(0, Math.sin(t * 0.35) * 0.25, 0, t * 0.012, 1), cloudTint, 1.0, false);
+        for (let m = 0; m < 3; m++) {
+          const orbitAng = t * (0.14 + m * 0.03) + m * 2.12;
+          const rad = 8.4 + m * 4.4;
+          const mx = Math.cos(orbitAng) * rad, mz = Math.sin(orbitAng) * rad;
+          const my = 4.4 + m * 1.4 + Math.sin(t * 1.1 + m * 1.9) * 0.55;
+          const heading = Math.atan2(-Math.sin(orbitAng), Math.cos(orbitAng));
+          const bank = Math.sin(t * 2.6 + m) * 0.14;
+          queueMesh(MESH.skyManta, M4.trs(mx, my, mz, heading, 0.92 + m * 0.14, bank), [1, 1, 1], 1.0, false);
+        }
+
+        for (const k2 of Object.keys(state.map)) {
+          const [gx, gy] = k2.split(',').map(Number);
           for (const [dx2, dy2] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]) {
             const nk = coordKey(gx+dx2, gy+dy2); if (!state.map[nk]) fogRing.add(nk);
           }
         }
 
-        for (const [k, tile] of Object.entries(state.map)) {
-          const [gx, gy] = k.split(',').map(Number), wx = gx * TILE_SIZE, wz = gy * TILE_SIZE;
+        // 2. Discovered Sloped Terrain Tiles & Props
+        for (const [k2, tile] of Object.entries(state.map)) {
+          const [gx, gy] = k2.split(',').map(Number), wx = gx * TILE_SIZE, wz = gy * TILE_SIZE;
           let popS = 1.0;
-          if (tilePopTimers.has(k)) {
-            const age = t - tilePopTimers.get(k);
+          if (tilePopTimers.has(k2)) {
+            const age = t - tilePopTimers.get(k2);
             if (age < 0.55) { const p = age / 0.55; popS = 1 - Math.pow(1-p, 3)*Math.cos(p*Math.PI*2.5); }
-            else tilePopTimers.delete(k);
+            else tilePopTimers.delete(k2);
           }
           const isHoverTile = hoveredTarget && hoveredTarget.kind === 'tile' && hoveredTarget.tx === gx && hoveredTarget.ty === gy;
-          const canPlaceHere = Boolean(pendingStructureId && canBuildOnTile(k, tile));
+          const canPlaceHere = Boolean(pendingStructureId && canBuildOnTile(k2, tile));
           const pulseGreen = 1.0 + Math.sin(t * 5) * 0.12;
           const tileTint = isHoverTile ? [1.16, 1.14, 1.04] : (canPlaceHere ? [0.86, 1.18 * pulseGreen, 0.94] : [1, 1, 1]);
           const baseMat = M4.trs(wx, 0, wz, 0, popS);
+          const centerY = sampleTerrainY(wx, wz);
+
+          queueMesh(getSlopedTileMesh(gx, gy, tile.biome, false), baseMat, tileTint);
 
           if (tile.biome === 'cabin') {
-            queueMesh(MESH.plinthCabin, baseMat, tileTint);
             queueMesh(MESH.cabinInteriorBase, baseMat, [1,1,1], curLight.winGlow);
             queueMesh(MESH.flame, M4.trs(wx, 0.42, wz - 0.96, t*2, 0.85 + Math.sin(t*14)*0.16), [1,1,1], 1.0, false);
             for (let i = 0; i < 3; i++) {
@@ -3378,7 +4454,6 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
               const stPop = popFor('iron_stove');
               const stGlow = 0.88 + Math.sin(t * 11) * 0.14;
               queueMesh(MESH.decorIronStove, M4.trs(wx - 0.64, 0.37, wz + 0.92, 0.42, stPop), hId === 'iron_stove' ? [1.22, 1.18, 1.06] : [1, 1, 1], stGlow);
-              // Gentle kettle steam & chimney warmth wisps rising from the stove
               for (let i = 0; i < 2; i++) {
                 const sph = (t * 0.7 + i * 0.5) % 1;
                 queueMesh(MESH.spark, M4.trs(wx - 0.59 + Math.sin(t * 2 + i) * 0.05, 1.15 + sph * 0.42, wz + 0.95, t, 0.55 + sph * 0.65), [0.95, 0.96, 0.98], 0.32 * (1 - sph), false);
@@ -3392,7 +4467,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
             if (hasDecor('brass_astrolabe')) queueMesh(MESH.decorAstrolabe,   M4.trs(wx + 0.68, 0.88, wz - 0.74, t*1.1, popFor('brass_astrolabe')));
             if (hasDecor('belfry_lantern'))  queueMesh(MESH.decorLantern,     M4.trs(wx - 1.16, 0.82, wz + 0.10, 0, popFor('belfry_lantern')), [1,1,1], 1.0);
 
-            if (buildModeActive && wallsCutaway && !pendingStructureId) {
+            if (buildModeActive && (wallsCutaway || cameraMode === 'interior') && !pendingStructureId) {
               const pulse = 0.82 + Math.sin(t*5)*0.18;
               if (!hasDecor('iron_stove'))      queueMesh(MESH.buildPad, M4.trs(wx - 0.64, 0.38, wz + 0.92), [1.0, pulse * 0.78, 0.45], 0.95, false);
               if (!hasDecor('woven_rug'))       queueMesh(MESH.buildPad, M4.trs(wx - 0.05, 0.38, wz + 0.20), [pulse, pulse, 1], 0.9, false);
@@ -3400,117 +4475,203 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
               if (!hasDecor('carto_bookshelf')) queueMesh(MESH.buildPad, M4.trs(wx - 1.08, 0.38, wz + 0.62), [pulse, pulse, 1], 0.9, false);
               if (!hasDecor('tea_table'))       queueMesh(MESH.buildPad, M4.trs(wx - 0.08, 0.38, wz + 0.84), [pulse, pulse, 1], 0.9, false);
             }
-            if (!wallsCutaway) queueMesh(MESH.cabinRoofShell, baseMat, [1,1,1], curLight.winGlow);
-            queueMesh(MESH.pineTree, M4.trs(wx - 1.62, 0.16, wz - 1.55, 0.3, 0.72));
-            queueMesh(MESH.pineTree, M4.trs(wx + 1.64, 0.16, wz - 1.48, 1.1, 0.66));
+            if (cameraMode === 'interior') {
+              queueMesh(MESH.cabinTrueInteriorShell, baseMat, [1, 1, 1], 1.0, false);
+            } else if (!wallsCutaway) {
+              queueMesh(MESH.cabinRoofShell, baseMat, [1,1,1], curLight.winGlow);
+            }
+            queueMesh(MESH.pineTree, M4.trs(wx - 1.62, sampleTerrainY(wx - 1.62, wz - 1.55), wz - 1.55, 0.3, 0.72));
+            queueMesh(MESH.pineTree, M4.trs(wx + 1.64, sampleTerrainY(wx + 1.64, wz - 1.48), wz - 1.48, 1.1, 0.66));
             if (hasAnyTag('wt_white_crow')) {
               queueMesh(MESH.whiteCrow, M4.trs(wx - 0.45, (wallsCutaway ? 1.54 : 2.86) + Math.abs(Math.sin(t*2))*0.05, wallsCutaway ? wz + 1.62 : wz + 0.25, Math.sin(t*0.7)*0.5));
             }
           } else {
-            // Plinth by biome
-            const pMap = { mist_pine: MESH.plinthPine, waterwheel: MESH.plinthWater, bone_marsh: MESH.plinthMarsh, whisper_stones: MESH.plinthStones, starfall_creek: MESH.plinthCreek, ruined_belfry: MESH.plinthBelfry };
-            queueMesh(pMap[tile.biome] || MESH.plinthPine, baseMat, tileTint);
-
-            // If user built a SimCity Frontier Structure on this tile, render it prominently!
+            // Sloped Outdoor Props, Structures & AI 3D Landmarks
             if (tile.structure) {
               if (tile.structure === 'outpost_campfire') {
-                queueMesh(MESH.structCampfire, M4.trs(wx, 0.16, wz, 0, popS));
-                queueMesh(MESH.flame, M4.trs(wx, 0.24, wz, t*3, 1.05 + Math.sin(t*13)*0.16), [1,1,1], 1.0, false);
-                campfireLightPos = [wx, 0.95, wz]; campfireLightPower = 1.35;
-                queueMesh(MESH.pineTree, M4.trs(wx - 1.35, 0.16, wz - 1.25, 0.5, 0.78*popS));
+                queueMesh(MESH.structCampfire, M4.trs(wx, centerY, wz, 0, popS));
+                queueMesh(MESH.flame, M4.trs(wx, centerY + 0.08, wz, t*3, 1.05 + Math.sin(t*13)*0.16), [1,1,1], 1.0, false);
+                campfireLightPos = [wx, centerY + 0.85, wz]; campfireLightPower = 1.35;
+                queueMesh(MESH.pineTree, M4.trs(wx - 1.35, sampleTerrainY(wx - 1.35, wz - 1.25), wz - 1.25, 0.5, 0.78*popS));
               } else if (tile.structure === 'watchtower') {
-                queueMesh(MESH.structWatchtower, M4.trs(wx, 0.16, wz - 0.15, 0, popS));
-                queueMesh(MESH.pineTree, M4.trs(wx + 1.35, 0.16, wz - 1.20, 1.2, 0.72*popS));
+                queueMesh(MESH.structWatchtower, M4.trs(wx, sampleTerrainY(wx, wz - 0.15), wz - 0.15, 0, popS));
+                queueMesh(MESH.pineTree, M4.trs(wx + 1.35, sampleTerrainY(wx + 1.35, wz - 1.20), wz - 1.20, 1.2, 0.72*popS));
               } else if (tile.structure === 'star_farm') {
-                queueMesh(MESH.structStarFarm, M4.trs(wx, 0.16, wz, 0, popS));
+                queueMesh(MESH.structStarFarm, M4.trs(wx, centerY, wz, 0, popS));
               } else if (tile.structure === 'supply_depot') {
-                queueMesh(MESH.structSupplyDepot, M4.trs(wx, 0.16, wz - 0.10, 0, popS));
+                queueMesh(MESH.structSupplyDepot, M4.trs(wx, sampleTerrainY(wx, wz - 0.10), wz - 0.10, 0, popS));
               }
             } else if (tile.landmark3d && tile.landmark3d !== 'none' && MESH['lm_' + tile.landmark3d]) {
-              // AI-Driven Custom 3D Wonder Landmark!
               const tintRgb = hexToRgb(tile.accentColor);
               const lmTint = tintRgb ? [0.55 + tintRgb[0]*0.75, 0.55 + tintRgb[1]*0.75, 0.55 + tintRgb[2]*0.75] : [1,1,1];
               const floatY = tile.landmark3d === 'floating_lanterns' ? Math.sin(t*1.6)*0.10 : 0;
               const rotY = tile.landmark3d === 'obsidian_obelisk' ? t * 0.25 : 0;
-              queueMesh(MESH['lm_' + tile.landmark3d], M4.trs(wx, 0.16 + floatY, wz, rotY, popS), lmTint, 1.0);
-              queueMesh(MESH.pineTree, M4.trs(wx - 1.42, 0.16, wz - 1.32, 0.4, 0.68*popS));
+              queueMesh(MESH['lm_' + tile.landmark3d], M4.trs(wx, centerY + floatY, wz, rotY, popS), lmTint, 1.0);
+              queueMesh(MESH.pineTree, M4.trs(wx - 1.42, sampleTerrainY(wx - 1.42, wz - 1.32), wz - 1.32, 0.4, 0.68*popS));
+            } else if (tile.biome === 'sunlit_meadow') {
+              const sway = Math.sin(t * 1.8 + gx) * 0.03;
+              queueMesh(MESH.meadowFlowers, M4.trs(wx, centerY, wz, 0, popS));
+              queueMesh(MESH.pineTree, M4.trs(wx - 1.32, sampleTerrainY(wx - 1.32, wz - 1.12), wz - 1.12, 0.4, 0.78*popS, sway));
+              queueMesh(MESH.pineTree, M4.trs(wx + 1.35, sampleTerrainY(wx + 1.35, wz - 0.98), wz - 0.98, 1.5, 0.68*popS, -sway));
+            } else if (tile.biome === 'cloud_cliff') {
+              queueMesh(MESH.cliffShrine, M4.trs(wx, centerY, wz, 0, popS), [1, 1, 1], 1.0);
+              queueMesh(MESH.pineTree, M4.trs(wx - 1.36, sampleTerrainY(wx - 1.36, wz - 1.08), wz - 1.08, 0.8, 0.74*popS));
             } else if (tile.biome === 'mist_pine') {
               const sway = Math.sin(t*1.5 + gx)*0.04;
-              queueMesh(MESH.pineTree, M4.trs(wx-0.95, 0.16, wz-0.75, 0.2, 1.05*popS, sway));
-              queueMesh(MESH.pineTree, M4.trs(wx+0.88, 0.16, wz-0.85, 1.4, 0.92*popS, -sway));
-              queueMesh(MESH.pineTree, M4.trs(wx-0.78, 0.16, wz+0.85, 2.1, 0.84*popS, sway));
-              queueMesh(MESH.pineTree, M4.trs(wx+0.95, 0.16, wz+0.72, 0.7, 0.78*popS, -sway));
-              if (!hasAnyTag('wt_white_crow')) queueMesh(MESH.whiteCrow, M4.trs(wx, 0.18 + Math.abs(Math.sin(t*6))*0.08, wz, t*0.8));
+              for (const [ox, oz, ry, sc, sw] of [[-0.95,-0.75,0.2,1.05,sway],[0.88,-0.85,1.4,0.92,-sway],[-0.78,0.85,2.1,0.84,sway],[0.95,0.72,0.7,0.78,-sway]]) {
+                queueMesh(MESH.pineTree, M4.trs(wx+ox, sampleTerrainY(wx+ox, wz+oz), wz+oz, ry, sc*popS, sw));
+              }
+              if (!hasAnyTag('wt_white_crow')) queueMesh(MESH.whiteCrow, M4.trs(wx, centerY + 0.04 + Math.abs(Math.sin(t*6))*0.08, wz, t*0.8));
             } else if (tile.biome === 'waterwheel') {
-              queueMesh(MESH.millHouse, baseMat);
+              const millY = sampleTerrainY(wx + 0.95, wz - 0.35) - 0.16;
+              queueMesh(MESH.millHouse, M4.trs(wx, millY, wz, 0, popS));
               const wr = hasAnyTag('wt_broke_wheel') ? 0.25 : (hasAnyTag('wt_oiled_wheel') ? t*2.4 : t*0.48);
               const c = Math.cos(wr), s = Math.sin(wr);
-              queueMesh(MESH.waterWheel, new Float32Array([popS,0,0,0, 0,c*popS,s*popS,0, 0,-s*popS,c*popS,0, wx+0.22,0.56,wz-0.35,1]));
-              queueMesh(MESH.pineTree, M4.trs(wx-1.28, 0.16, wz-0.95, 0.5, 0.80*popS));
+              const wheelY = sampleTerrainY(wx + 0.22, wz - 0.35) + 0.42;
+              queueMesh(MESH.waterWheel, new Float32Array([popS,0,0,0, 0,c*popS,s*popS,0, 0,-s*popS,c*popS,0, wx+0.22,wheelY,wz-0.35,1]));
+              // Cascading 3D Alpine Waterfall feeding the river & waterwheel!
+              const wfY = sampleTerrainY(wx, wz - 1.48) - 0.14;
+              queueMesh(MESH.waterfall, M4.trs(wx, wfY, wz - 1.48, 0, popS), [1, 1, 1], 0.9 + Math.sin(t * 7) * 0.1);
+              for (let s2 = 0; s2 < 3; s2++) {
+                const sp = (t * 1.4 + s2 / 3) % 1;
+                queueMesh(MESH.spark, M4.trs(wx + Math.sin(t * 4 + s2) * 0.32, wfY + 0.08 + sp * 0.35, wz - 1.18, t, 1.2 + sp), [0.85, 0.97, 1.0], 0.8 * (1 - sp), false);
+              }
+              queueMesh(MESH.pineTree, M4.trs(wx-1.28, sampleTerrainY(wx-1.28, wz-0.95), wz-0.95, 0.5, 0.80*popS));
             } else if (tile.biome === 'bone_marsh') {
-              queueMesh(MESH.marshProps, baseMat);
-              for (let i = 0; i < 3; i++) { const a = t*0.9 + i*2.1; queueMesh(MESH.spark, M4.trs(wx+Math.cos(a)*0.9, 0.55+Math.sin(t*2.2+i)*0.22, wz+Math.sin(a)*0.9, t, 1.3), [0.45, 0.98, 0.82], 1.0, false); }
+              queueMesh(MESH.marshProps, M4.trs(wx, centerY - 0.14, wz, 0, popS));
+              for (let i = 0; i < 3; i++) { const a = t*0.9 + i*2.1; queueMesh(MESH.spark, M4.trs(wx+Math.cos(a)*0.9, centerY + 0.42 + Math.sin(t*2.2+i)*0.22, wz+Math.sin(a)*0.9, t, 1.3), [0.45, 0.98, 0.82], 1.0, false); }
             } else if (tile.biome === 'whisper_stones') {
-              queueMesh(MESH.monolithRing, baseMat);
-              if (!hasDecor('brass_astrolabe')) queueMesh(MESH.decorAstrolabe, M4.trs(wx, 0.68 + Math.sin(t*2.5)*0.08, wz, t*1.6, 1.35*popS));
+              queueMesh(MESH.monolithRing, M4.trs(wx, centerY - 0.14, wz, 0, popS));
+              if (!hasDecor('brass_astrolabe')) queueMesh(MESH.decorAstrolabe, M4.trs(wx, centerY + 0.54 + Math.sin(t*2.5)*0.08, wz, t*1.6, 1.35*popS));
             } else if (tile.biome === 'starfall_creek') {
-              queueMesh(MESH.wayfinderPost, baseMat);
+              const postY = sampleTerrainY(wx + 0.95, wz - 0.45) - 0.14;
+              queueMesh(MESH.wayfinderPost, M4.trs(wx, postY, wz, 0, popS));
               const lit = hasAnyTag('wt_way_lantern');
-              queueMesh(MESH.decorLantern, M4.trs(wx+0.66, 0.96, wz-0.45, 0, popS), lit ? [1.2,1.05,0.8] : [0.45,0.48,0.52], lit ? 1.0 : 0.0);
-              queueMesh(MESH.pineTree, M4.trs(wx-1.25, 0.16, wz-0.90, 0.9, 0.78*popS));
+              queueMesh(MESH.decorLantern, M4.trs(wx+0.66, postY + 0.96, wz-0.45, 0, popS), lit ? [1.2,1.05,0.8] : [0.45,0.48,0.52], lit ? 1.0 : 0.0);
+              queueMesh(MESH.pineTree, M4.trs(wx-1.25, sampleTerrainY(wx-1.25, wz-0.90), wz-0.90, 0.9, 0.78*popS));
             } else if (tile.biome === 'ruined_belfry') {
-              queueMesh(MESH.belfryTower, baseMat);
-              queueMesh(MESH.copperBell, M4.trs(wx, 2.24, wz-0.25, 0, popS, Math.sin(t*2.2)*0.24));
+              const bfY = sampleTerrainY(wx, wz - 0.25) - 0.14;
+              queueMesh(MESH.belfryTower, M4.trs(wx, bfY, wz, 0, popS));
+              queueMesh(MESH.copperBell, M4.trs(wx, bfY + 2.24, wz-0.25, 0, popS, Math.sin(t*2.2)*0.24));
             }
           }
         }
 
-        // Frontier Fog Clouds
+        // 3. Frontier Fog Hills & Mist Clouds
         for (const fk of fogRing) {
           const [fx, fy] = fk.split(',').map(Number), wx = fx * TILE_SIZE, wz = fy * TILE_SIZE;
           const isAdj = (Math.abs(fx - state.player.pos.x) + Math.abs(fy - state.player.pos.y)) === 1;
           const isHover = hoveredTarget && hoveredTarget.kind === 'tile' && hoveredTarget.tx === fx && hoveredTarget.ty === fy;
-          queueMesh(MESH.plinthFog, M4.trs(wx, -0.06, wz), isHover ? [1.25,1.18,1.0] : (isAdj ? [0.95,0.98,1.05] : [0.75,0.78,0.82]), 1.0, false);
-          queueMesh(MESH.fogCloud, M4.trs(wx, 0.20 + Math.sin(t*1.4 + fx*1.7 + fy*2.3)*0.08, wz, (fx+fy)*0.8, isHover ? 0.88 : 1.0), isHover ? [1.15,1.10,0.96] : [1,1,1], 1.0, false);
+          const fyH = sampleTerrainY(wx, wz);
+          queueMesh(getSlopedTileMesh(fx, fy, 'fog', true), M4.trs(wx, -0.02, wz), isHover ? [1.25,1.18,1.0] : (isAdj ? [0.95,0.98,1.05] : [0.75,0.78,0.82]), 1.0, false);
+          queueMesh(MESH.fogCloud, M4.trs(wx, fyH + 0.12 + Math.sin(t*1.4 + fx*1.7 + fy*2.3)*0.08, wz, (fx+fy)*0.8, isHover ? 0.88 : 1.0), isHover ? [1.15,1.10,0.96] : [1,1,1], 1.0, false);
         }
 
         if (hoveredTarget && hoveredTarget.kind === 'tile') {
-          queueMesh(MESH.tileFrame, M4.trs(hoveredTarget.tx * TILE_SIZE, 0.18, hoveredTarget.ty * TILE_SIZE), pendingStructureId ? [0.55, 1.35, 0.85] : [1, 1, 1], 0.95, false);
+          const hwx = hoveredTarget.tx * TILE_SIZE, hwz = hoveredTarget.ty * TILE_SIZE;
+          queueMesh(MESH.tileFrame, M4.trs(hwx, sampleTerrainY(hwx, hwz) + 0.10, hwz), pendingStructureId ? [0.55, 1.35, 0.85] : [1, 1, 1], 0.95, false);
         }
 
-        // Explorer Character ("Your Sim") + Articulated Limbs + Mood Plumbob
+        // ---- Compute Camera Eye Early (for interior room clamping & close-up Sim auto-hide) ----
+        const eye = [
+          cam.cx + Math.cos(cam.pitch) * Math.sin(cam.yaw) * cam.dist,
+          cam.cy + Math.sin(cam.pitch) * cam.dist,
+          cam.cz + Math.cos(cam.pitch) * Math.cos(cam.yaw) * cam.dist
+        ];
+        if (cameraMode === 'interior') {
+          eye[0] = clamp(eye[0], -1.14, 1.14);
+          eye[1] = clamp(eye[1], 0.72, 2.24);
+          eye[2] = clamp(eye[2], -1.06, 1.06);
+        }
+
+        // 4. Explorer Character ("Your Sim") + Articulated Limbs + Mood Plumbob
         const inCabin = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
         const onRug = inCabin && hasDecor('woven_rug') && Math.abs(sim.x + 0.05) < 0.72 && Math.abs(sim.z - 0.20) < 0.56;
-        const floorY = inCabin ? (onRug ? 0.43 : 0.38) : 0.16;
+        const floorY = inCabin ? (onRug ? 0.43 : 0.38) : sampleTerrainY(sim.x, sim.z);
         const popAge = t - avatarPopTime;
         const avPop = (popAge >= 0 && popAge < 0.45) ? Math.sin((popAge / 0.45) * Math.PI) * 0.16 : 0;
         const avScale = (popAge >= 0 && popAge < 0.38) ? 1 + Math.sin((popAge / 0.38) * Math.PI) * 0.09 : 1;
         const bounce = (sim.isWalking ? Math.abs(Math.sin(sim.walkPhase)) * 0.09 : Math.sin(t * 2.6) * 0.015) + avPop;
         const bodyY = floorY + bounce;
         const emLantern = 0.75 + curLight.winGlow * 0.25;
-        queueMesh(MESH.simBody, M4.trs(sim.x, bodyY, sim.z, sim.facing, avScale), [1, 1, 1], emLantern);
+        const simCamDist = Math.hypot(eye[0] - sim.x, eye[2] - sim.z);
+        const hideSimClose = (cameraMode === 'interior' && simCamDist < 0.68);
+        if (!hideSimClose) {
+          queueMesh(MESH.simBody, M4.trs(sim.x, bodyY, sim.z, sim.facing, avScale), [1, 1, 1], emLantern);
+          const legSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.52 : 0;
+          const armSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.42 : Math.sin(t * 2.2) * 0.04;
+          const cosF = Math.cos(sim.facing), sinF = Math.sin(sim.facing);
+          const lx = avatarMetrics.legX * avScale, sx = avatarMetrics.shoulderX * avScale;
+          queueMesh(MESH.simLeg, M4.trsPitch(sim.x + cosF*lx, floorY + 0.27*avScale + avPop, sim.z - sinF*lx, sim.facing, legSwing, avScale));
+          queueMesh(MESH.simLeg, M4.trsPitch(sim.x - cosF*lx, floorY + 0.27*avScale + avPop, sim.z + sinF*lx, sim.facing, -legSwing, avScale));
+          queueMesh(MESH.simArmR, M4.trsPitch(sim.x + cosF*sx, bodyY + 0.65*avScale, sim.z - sinF*sx, sim.facing, -armSwing - 0.14, avScale), [1, 1, 1], emLantern);
+          queueMesh(MESH.simArmL, M4.trsPitch(sim.x - cosF*sx, bodyY + 0.65*avScale, sim.z + sinF*sx, sim.facing, armSwing, avScale));
+        }
 
-        const legSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.52 : 0;
-        const armSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.42 : Math.sin(t * 2.2) * 0.04;
-        const cosF = Math.cos(sim.facing), sinF = Math.sin(sim.facing);
-        const lx = avatarMetrics.legX * avScale, sx = avatarMetrics.shoulderX * avScale;
-        queueMesh(MESH.simLeg, M4.trsPitch(sim.x + cosF*lx, floorY + 0.27*avScale + avPop, sim.z - sinF*lx, sim.facing, legSwing, avScale));
-        queueMesh(MESH.simLeg, M4.trsPitch(sim.x - cosF*lx, floorY + 0.27*avScale + avPop, sim.z + sinF*lx, sim.facing, -legSwing, avScale));
-        queueMesh(MESH.simArmR, M4.trsPitch(sim.x + cosF*sx, bodyY + 0.65*avScale, sim.z - sinF*sx, sim.facing, -armSwing - 0.14, avScale), [1, 1, 1], emLantern);
-        queueMesh(MESH.simArmL, M4.trsPitch(sim.x - cosF*sx, bodyY + 0.65*avScale, sim.z + sinF*sx, sim.facing, armSwing, avScale));
+        if (cameraMode !== 'interior' && cameraMode !== 'stargaze') {
+          const minVital = Math.min(state.player.hp, state.player.stamina, state.player.sanity);
+          const plumbobTint = minVital > 55 ? [0.65, 1.25, 0.78] : (minVital > 28 ? [1.45, 1.05, 0.40] : [1.55, 0.45, 0.40]);
+          queueMesh(MESH.plumbob, M4.trs(sim.x, floorY + avatarMetrics.hatTopY + Math.sin(t*3.4)*0.08 + avPop, sim.z, t*1.8), plumbobTint, 1.0, false);
+        }
 
-        const minVital = Math.min(state.player.hp, state.player.stamina, state.player.sanity);
-        const plumbobTint = minVital > 55 ? [0.65, 1.25, 0.78] : (minVital > 28 ? [1.45, 1.05, 0.40] : [1.55, 0.45, 0.40]);
-        queueMesh(MESH.plumbob, M4.trs(sim.x, floorY + avatarMetrics.hatTopY + Math.sin(t*3.4)*0.08 + avPop, sim.z, t*1.8), plumbobTint, 1.0, false);
+        // 5. 3D Pet Companion (Follows across cabin & sloped hills!)
+        const petInCab = Math.abs(petAnim.x) < 1.32 && Math.abs(petAnim.z) < 1.32;
+        const petOnRug = petInCab && hasDecor('woven_rug') && Math.abs(petAnim.x + 0.05) < 0.72 && Math.abs(petAnim.z - 0.20) < 0.56;
+        const petBaseY = petInCab ? (petOnRug ? 0.42 : 0.38) : sampleTerrainY(petAnim.x, petAnim.z);
+        const petHappyHop = t < petAnim.happyUntil ? Math.abs(Math.sin(t * 13)) * 0.20 : 0;
+        const petMoveHop = petAnim.isMoving ? Math.abs(Math.sin(petAnim.hopPhase)) * 0.08 : 0;
+        const owlFloat = pet.species === 'star_owl' ? (0.28 + Math.sin(t * 3.8) * 0.09) : 0;
+        const petPopAge = t - petPopTime;
+        const petScale = (petPopAge >= 0 && petPopAge < 0.4) ? 1 + Math.sin((petPopAge / 0.4) * Math.PI) * 0.18 : 1;
+        const isHoverPet = hoveredTarget && hoveredTarget.kind === 'pet';
+        queueMesh(MESH.pet, M4.trs(petAnim.x, petBaseY + petHappyHop + petMoveHop + owlFloat, petAnim.z, petAnim.facing, petScale), isHoverPet ? [1.22, 1.18, 1.08] : [1, 1, 1], 1.0);
+
+        // 6. Dynamic 3D Weather Particles (kept outside cabin roof so rain/snow looks cozy through True Interior windows!)
+        const wId = wSpec.id;
+        for (const wp of weatherParticles) {
+          const px = cam.cx + wp.ox, pz = cam.cz + wp.oz;
+          const insideCabinBox = Math.abs(px) < 1.65 && Math.abs(pz) < 1.55;
+          if (insideCabinBox && (wId === 'rain' || wId === 'snow')) continue;
+          if (wId === 'rain') {
+            const ph = (t * 2.4 * wp.speed + wp.phase) % 1;
+            const py = 8.5 * (1 - ph) + 0.2;
+            queueMesh(MESH.rainDrop, M4.trs(px, py, pz, 0, 1.0, 0.14), [0.82, 0.92, 1.0], 0.85, false);
+          } else if (wId === 'snow') {
+            const ph = (t * 0.36 * wp.speed + wp.phase) % 1;
+            const py = 7.8 * (1 - ph) + 0.2;
+            const driftX = Math.sin(t * 1.4 + wp.phase * 12) * 0.55;
+            queueMesh(MESH.snowFlake, M4.trs(px + driftX, py, pz, t + wp.phase * 6, 0.9 + (wp.phase % 0.4)), [1, 1, 1], 0.95, false);
+          } else {
+            // Sky-style warm golden / aurora floating spirit motes!
+            if (insideCabinBox) continue;
+            const ph = (t * 0.14 * wp.speed + wp.phase) % 1;
+            const py = 0.6 + ph * 6.5;
+            const drift = Math.sin(t * 1.2 + wp.phase * 10) * 0.45;
+            const moteTint = wId === 'aurora' ? [0.46, 1.0, 0.84] : [1.0, 0.94, 0.68];
+            queueMesh(MESH.lightMote, M4.trs(px + drift, py, pz, t * 1.8, 0.65 + Math.sin(ph * Math.PI) * 0.6), moteTint, 1.0, false);
+          }
+        }
+
+        // ---- Compute Projection & View Matrices ----
+        const fov = cameraMode === 'interior' ? 0.96 : (cameraMode === 'stargaze' ? 0.82 : 0.68);
+        const nearP = cameraMode === 'interior' ? 0.08 : 0.25;
+        const proj = M4.perspective(fov, cw / Math.max(1, ch), nearP, 155);
+        const view = M4.lookAt(eye, [cam.cx, cam.cy, cam.cz], [0, 1, 0]);
+        lastVP = M4.mul(proj, view); lastInvVP = M4.invert(lastVP);
+
+        const skyView = new Float32Array(view);
+        skyView[12] = 0; skyView[13] = 0; skyView[14] = 0;
+        lastSkyVP = M4.mul(proj, skyView);
 
         // ---- Compute Light Shadow Matrix ----
         const sd = curLight.sunDir;
         const sLen = Math.hypot(sd[0], sd[1], sd[2]) || 1;
         const sunEye = [cam.cx + (sd[0]/sLen)*22, (sd[1]/sLen)*22, cam.cz + (sd[2]/sLen)*22];
         const lightVP = M4.mul(M4.ortho(-18, 18, -18, 18, 2, 54), M4.lookAt(sunEye, [cam.cx, 0, cam.cz], [0, 1, 0]));
+        const useDirShadows = shadowsEnabled && shadowFboReady && cameraMode !== 'stargaze' && cameraMode !== 'interior';
 
         // ==== PASS 1: Real-Time 1024x1024 Shadow Depth Map ====
-        if (shadowsEnabled && shadowFboReady) {
+        if (useDirShadows) {
           gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
           gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
           gl.clearColor(1, 1, 1, 1);
@@ -3519,12 +4680,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           gl.enable(gl.CULL_FACE);
           gl.useProgram(depthProg);
           gl.uniformMatrix4fv(depthLoc.uLightVP, false, lightVP);
-
-          // Disable extra attributes from previous pass cleanly
-          if (loc.aNorm >= 0) gl.disableVertexAttribArray(loc.aNorm);
-          if (loc.aCol >= 0) gl.disableVertexAttribArray(loc.aCol);
-          if (loc.aMat >= 0) gl.disableVertexAttribArray(loc.aMat);
-          gl.enableVertexAttribArray(depthLoc.aPos);
+          useAttribs([depthLoc.aPos]);
 
           for (const item of drawList) {
             if (!item.castShadow) continue;
@@ -3536,29 +4692,108 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         }
 
-        // ==== PASS 2: Sky Gradient Dome ====
+        // ==== PASS 2: Sky Atmospheric Dome + Celestial Halo + Aurora Borealis ====
         gl.viewport(0, 0, cw, ch);
         gl.clear(gl.DEPTH_BUFFER_BIT);
         gl.disable(gl.DEPTH_TEST);
         gl.disable(gl.CULL_FACE);
         gl.useProgram(skyProg);
         gl.bindBuffer(gl.ARRAY_BUFFER, skyVbo);
-        gl.enableVertexAttribArray(skyLoc.aQuad);
+        useAttribs([skyLoc.aQuad]);
         gl.vertexAttribPointer(skyLoc.aQuad, 2, gl.FLOAT, false, 0, 0);
         gl.uniform3fv(skyLoc.uSkyTop, curLight.skyTop);
         gl.uniform3fv(skyLoc.uSkyHor, curLight.skyHor);
         gl.uniform3fv(skyLoc.uSunCol, curLight.sunCol);
+        gl.uniform1f(skyLoc.uTime, t);
+        gl.uniform1f(skyLoc.uAurora, curAurora);
+        gl.uniform1f(skyLoc.uAspect, cw / Math.max(1, ch));
+        const sunProj = M4.transformPoint(lastSkyVP, (sd[0]/sLen)*70, (sd[1]/sLen)*70, (sd[2]/sLen)*70);
+        const sunVis = (sunProj[3] > 0.1 && wId !== 'rain') ? clamp(1.0 - Math.max(0, Math.abs(sunProj[0]) - 1.1), 0, 1) : 0;
+        gl.uniform2f(skyLoc.uSunScreen, sunProj[0]*0.5 + 0.5, sunProj[1]*0.5 + 0.5);
+        gl.uniform1f(skyLoc.uSunVis, sunVis);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        // ==== PASS 2B: Twinkling 3D Starfield, Constellations & Shooting Stars ====
+        if (curStarAlpha > 0.02) {
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+          gl.useProgram(starProg);
+          gl.uniformMatrix4fv(starLoc.uSkyVP, false, lastSkyVP);
+          gl.uniform1f(starLoc.uTime, t);
+          gl.uniform1f(starLoc.uDpr, dpr);
+          useAttribs([starLoc.aPos, starLoc.aCol, starLoc.aSize, starLoc.aPhase]);
+
+          // Stars
+          gl.bindBuffer(gl.ARRAY_BUFFER, starFieldVbo);
+          gl.vertexAttribPointer(starLoc.aPos, 3, gl.FLOAT, false, STAR_STRIDE, 0);
+          gl.vertexAttribPointer(starLoc.aCol, 3, gl.FLOAT, false, STAR_STRIDE, 12);
+          gl.vertexAttribPointer(starLoc.aSize, 1, gl.FLOAT, false, STAR_STRIDE, 24);
+          gl.vertexAttribPointer(starLoc.aPhase, 1, gl.FLOAT, false, STAR_STRIDE, 28);
+          gl.uniform1f(starLoc.uAlpha, curStarAlpha);
+          gl.uniform1f(starLoc.uIsLine, 0.0);
+          gl.drawArrays(gl.POINTS, 0, starFieldCount);
+
+          // Constellation Lines
+          const discSet = new Set(ensureStargazing(state).discovered);
+          gl.uniform1f(starLoc.uIsLine, 1.0);
+          for (const cb of constellationLineBufs) {
+            const isDisc = discSet.has(cb.id);
+            const alpha = cameraMode === 'stargaze' ? (isDisc ? 0.92 : 0.42) : (isDisc ? curStarAlpha * 0.55 : 0.0);
+            if (alpha <= 0.01) continue;
+            gl.bindBuffer(gl.ARRAY_BUFFER, cb.vbo);
+            gl.vertexAttribPointer(starLoc.aPos, 3, gl.FLOAT, false, STAR_STRIDE, 0);
+            gl.vertexAttribPointer(starLoc.aCol, 3, gl.FLOAT, false, STAR_STRIDE, 12);
+            gl.vertexAttribPointer(starLoc.aSize, 1, gl.FLOAT, false, STAR_STRIDE, 24);
+            gl.vertexAttribPointer(starLoc.aPhase, 1, gl.FLOAT, false, STAR_STRIDE, 28);
+            gl.uniform1f(starLoc.uAlpha, alpha);
+            gl.drawArrays(gl.LINES, 0, cb.count);
+          }
+
+          // Animated Shooting Stars (Meteors)
+          const mData = [];
+          for (let i = meteors.length - 1; i >= 0; i--) {
+            const m = meteors[i];
+            const age = t - m.t0;
+            if (age < 0) continue;
+            if (age > m.dur) { meteors.splice(i, 1); continue; }
+            const hx = m.x + m.vx * age, hy = m.y + m.vy * age, hz = m.z + m.vz * age;
+            const tail = 0.22;
+            const tx2 = hx - m.vx * tail, ty2 = hy - m.vy * tail, tz2 = hz - m.vz * tail;
+            mData.push(hx, hy, hz, m.col[0], m.col[1], m.col[2], 1, 0, tx2, ty2, tz2, m.col[0]*0.3, m.col[1]*0.35, m.col[2]*0.5, 1, 0);
+          }
+          if (mData.length > 0) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, meteorVbo);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mData), gl.DYNAMIC_DRAW);
+            gl.vertexAttribPointer(starLoc.aPos, 3, gl.FLOAT, false, STAR_STRIDE, 0);
+            gl.vertexAttribPointer(starLoc.aCol, 3, gl.FLOAT, false, STAR_STRIDE, 12);
+            gl.vertexAttribPointer(starLoc.aSize, 1, gl.FLOAT, false, STAR_STRIDE, 24);
+            gl.vertexAttribPointer(starLoc.aPhase, 1, gl.FLOAT, false, STAR_STRIDE, 28);
+            gl.uniform1f(starLoc.uAlpha, 0.95);
+            gl.drawArrays(gl.LINES, 0, mData.length / 8);
+          }
+          gl.disable(gl.BLEND);
+        }
+
+        // Update clickable HTML Constellation Pins in Stargaze Mode
+        if (cameraMode === 'stargaze') {
+          const discSet = new Set(ensureStargazing(state).discovered);
+          for (const pin of starPinEls) {
+            const sp = M4.transformPoint(lastSkyVP, pin.pos[0], pin.pos[1], pin.pos[2]);
+            if (sp[3] > 0.1 && Math.abs(sp[0]) < 0.94 && Math.abs(sp[1]) < 0.88) {
+              pin.el.style.display = 'inline-flex';
+              pin.el.style.left = ((sp[0]*0.5 + 0.5) * canvas.clientWidth) + 'px';
+              pin.el.style.top = ((-sp[1]*0.5 + 0.5) * canvas.clientHeight) + 'px';
+              pin.el.classList.toggle('discovered', discSet.has(pin.id));
+            } else {
+              pin.el.style.display = 'none';
+            }
+          }
+        }
 
         // ==== PASS 3: Beauty Pass (PCF Soft Shadows + Reflective Water + Point Lights) ====
         gl.enable(gl.DEPTH_TEST);
         gl.enable(gl.CULL_FACE);
         gl.useProgram(mainProg);
-
-        const eye = [cam.cx + Math.cos(cam.pitch)*Math.sin(cam.yaw)*cam.dist, cam.cy + Math.sin(cam.pitch)*cam.dist, cam.cz + Math.cos(cam.pitch)*Math.cos(cam.yaw)*cam.dist];
-        const proj = M4.perspective(0.68, cw / Math.max(1, ch), 0.25, 115);
-        const view = M4.lookAt(eye, [cam.cx, cam.cy, cam.cz], [0, 1, 0]);
-        lastVP = M4.mul(proj, view); lastInvVP = M4.invert(lastVP);
 
         gl.uniformMatrix4fv(loc.uProj, false, proj);
         gl.uniformMatrix4fv(loc.uView, false, view);
@@ -3568,11 +4803,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         gl.uniform3fv(loc.uSkyCol, curLight.sky);
         gl.uniform3fv(loc.uGroundCol, curLight.ground);
         gl.uniform3fv(loc.uFogCol, curLight.fog);
-        gl.uniform1f(loc.uFogNear, 17.0);
-        gl.uniform1f(loc.uFogFar, 50.0);
+        gl.uniform1f(loc.uFogNear, cameraMode === 'interior' ? 30.0 : 24.0);
+        gl.uniform1f(loc.uFogFar, 88.0);
         gl.uniform3fv(loc.uCamPos, eye);
         gl.uniform1f(loc.uTime, t);
-        gl.uniform1f(loc.uUseShadow, (shadowsEnabled && shadowFboReady) ? 1.0 : 0.0);
+        gl.uniform1f(loc.uUseShadow, useDirShadows ? 1.0 : 0.0);
 
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, shadowTex);
@@ -3580,27 +4815,27 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
         const flicker = 0.88 + Math.sin(t*11)*0.08 + Math.cos(t*17)*0.04;
         const stoveBuilt = hasDecor('iron_stove');
-        const hearthPower = (0.75 + (state.cabin.warmth/100)*0.65 + (stoveBuilt ? 0.25 : 0))*flicker;
-        const lanternPower = 0.45 + curLight.winGlow*0.85;
+        const inRoom = cameraMode === 'interior';
+        const hearthPower = (inRoom ? 0.58 : (0.75 + (state.cabin.warmth/100)*0.65 + (stoveBuilt ? 0.25 : 0))) * flicker;
+        const lanternPower = inRoom ? 0.22 : (0.45 + curLight.winGlow*0.85);
         const warmSpotPos = (stoveBuilt && state.meta.mode === 'cabin') ? [-0.64, 0.78, 0.92] : campfireLightPos;
-        const warmSpotPow = (stoveBuilt && state.meta.mode === 'cabin') ? 1.15 : campfireLightPower;
+        const warmSpotPow = (stoveBuilt && state.meta.mode === 'cabin') ? (inRoom ? 0.52 : 1.15) : campfireLightPower;
+        const light4Pos = inRoom ? [0.0, 2.04, 0.08] : [-TILE_SIZE, 1.35, 0];
+        const light4Col = inRoom ? [0.46, 0.34, 0.20] : [0.35, 0.64, 0.88];
         gl.uniform3fv(loc.uLightPos, new Float32Array([
           0, 0.95, -0.82,
-          sim.x + Math.sin(sim.facing)*0.25, 0.85, sim.z + Math.cos(sim.facing)*0.25,
+          sim.x + Math.sin(sim.facing)*0.25, floorY + 0.68, sim.z + Math.cos(sim.facing)*0.25,
           warmSpotPos[0], warmSpotPos[1], warmSpotPos[2],
-          -TILE_SIZE, 1.15, 0
+          light4Pos[0], light4Pos[1], light4Pos[2]
         ]));
         gl.uniform3fv(loc.uLightCol, new Float32Array([
-          1.28*hearthPower, 0.68*hearthPower, 0.26*hearthPower,
-          1.05*lanternPower, 0.72*lanternPower, 0.34*lanternPower,
-          1.28*warmSpotPow*flicker, 0.74*warmSpotPow*flicker, 0.30*warmSpotPow*flicker,
-          0.35, 0.64, 0.88
+          1.12*hearthPower, 0.58*hearthPower, 0.22*hearthPower,
+          0.95*lanternPower, 0.66*lanternPower, 0.32*lanternPower,
+          1.15*warmSpotPow*flicker, 0.62*warmSpotPow*flicker, 0.24*warmSpotPow*flicker,
+          light4Col[0], light4Col[1], light4Col[2]
         ]));
 
-        gl.enableVertexAttribArray(loc.aPos);
-        gl.enableVertexAttribArray(loc.aNorm);
-        gl.enableVertexAttribArray(loc.aCol);
-        gl.enableVertexAttribArray(loc.aMat);
+        useAttribs([loc.aPos, loc.aNorm, loc.aCol, loc.aMat]);
 
         for (const item of drawList) {
           gl.bindBuffer(gl.ARRAY_BUFFER, item.mesh.vbo);
@@ -3624,12 +4859,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       return {
         walkCharacterTo, walkCharacterInCabin, snapCharacterTo, setCameraPreset, focusOnTile, setWallsCutaway,
-        rebuildAvatar,
+        rebuildAvatar, rebuildPet, triggerPetHop, triggerMeteorShower, invalidateTerrainCache,
+        getCameraMode: () => cameraMode,
         spinCharacter: rad => { sim.facing += rad; },
         triggerTilePop: k => tilePopTimers.set(k, performance.now()*0.001),
         triggerDecorPop: id => decorPopTimers.set(id, performance.now()*0.001),
         spawnFloatingText, spawnFloatingTextAt,
-        rotateBy: rad => { cam.targetYaw += rad; }, zoomBy: d => { cam.targetDist = clamp(cam.targetDist + d, 2.7, 26.0); },
+        rotateBy: rad => { cam.targetYaw += rad; },
+        zoomBy: d => { const [lo, hi] = getDistBounds(); cam.targetDist = clamp(cam.targetDist + (cameraMode === 'interior' ? d * 0.14 : d), lo, hi); },
         setBuildHighlight: flag => { buildModeActive = flag; },
         setShadowsEnabled: flag => { shadowsEnabled = flag && shadowFboReady; }
       };
@@ -3648,6 +4885,8 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
     function renderUI() {
       const p = state.player, isCabin = state.meta.mode === 'cabin', buffs = getGlobalBuffs(state);
+      const wSpec = getWeatherSpec(ensureWeather(state));
+      const sg = ensureStargazing(state);
       const chip = document.getElementById('hudModeChip');
       chip.textContent = isCabin ? '🏡 小屋安全區' : `🧭 探險中 (${p.pos.x},${p.pos.y})`;
       chip.className = isCabin ? 'status-chip' : 'status-chip wild';
@@ -3655,7 +4894,24 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       const engChip = document.getElementById('hudEngineChip');
       engChip.textContent = (apiConfig.enabled && apiConfig.apiKey) ? `✨ ${apiConfig.model}` : '本地模擬 DM';
 
-      document.getElementById('hudDayClock').textContent = `第 ${state.meta.day} 天 · ${PHASES[state.meta.phaseIndex]}`;
+      document.getElementById('hudDayClock').textContent = `第 ${state.meta.day} 天 · ${PHASES[state.meta.phaseIndex]} · ${wSpec.icon} ${wSpec.name}`;
+      const wBtn = document.getElementById('btnCycleWeather');
+      if (wBtn) wBtn.textContent = `${wSpec.icon} ${wSpec.name.slice(0, 2)}`;
+
+      // Sync Stargazing Mode Bar & discovered constellation chips
+      const sgSum = document.getElementById('stargazeSummary');
+      const sgChips = document.getElementById('stargazeChips');
+      if (sgSum) sgSum.innerHTML = `🔭 <strong>觀星模式</strong> · 拖曳仰望星空點擊發光星座（已發現 ${sg.discovered.length}/${CONSTELLATIONS.length}）`;
+      if (sgChips) {
+        sgChips.innerHTML = CONSTELLATIONS.map(c => {
+          const found = sg.discovered.includes(c.id);
+          return `<span class="tag-chip ${found ? '' : 'resolved'}" style="cursor:pointer;opacity:${found ? 1 : 0.72};text-decoration:none;" data-sg-chip="${c.id}" title="${esc(c.lore)}">${c.icon} ${esc(c.name)}${found ? ' ✓' : ''}</span>`;
+        }).join('');
+        sgChips.querySelectorAll('[data-sg-chip]').forEach(el => {
+          el.addEventListener('click', () => discoverConstellation(el.dataset.sgChip));
+        });
+      }
+
       document.getElementById('valHp').textContent = `${p.hp}`; document.getElementById('barHp').style.width = `${(p.hp/p.hpMax)*100}%`;
       document.getElementById('valSta').textContent = `${p.stamina}`; document.getElementById('barSta').style.width = `${(p.stamina/p.staminaMax)*100}%`;
       document.getElementById('valSan').textContent = `${p.sanity}`; document.getElementById('barSan').style.width = `${(p.sanity/p.sanityMax)*100}%`;
@@ -3682,8 +4938,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         html += `
           <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;">
             <button id="btnQuickRest" class="btn btn-primary btn-touch" style="flex:1;" type="button">🛏️ 休整過夜（體力+${45 + buffs.restStamina} / 精神+${35 + buffs.restSanity}）</button>
+            <button id="btnQuickInterior" class="btn btn-touch" type="button">🛋️ 真室內</button>
             <button id="btnQuickHearth" class="btn btn-touch" type="button">🔥 烤火</button>
-            <button id="btnQuickExplore" class="btn btn-sage btn-touch" type="button">🧭 出門探險</button>
+            <button id="btnQuickExplore" class="btn btn-sage btn-touch" type="button">🧭 探索山川</button>
           </div>`;
       } else {
         const retCost = Math.max(0, (Math.abs(p.pos.x) + Math.abs(p.pos.y)) * 5 - buffs.moveDiscount - (buffs.campfires > 0 ? 3 : 0));
@@ -3693,7 +4950,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
             <button class="btn btn-primary" ${isAIBusy ? 'disabled' : ''} type="submit">執行</button>
           </form>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink-secondary);">
-            <span>點四周 3D 迷霧移動，或點「🏗️ 荒野建設」蓋聚落</span>
+            <span>點四周 3D 迷霧移動，或點「🏗️ 聚落」蓋建築</span>
             <button id="btnRetHome" class="btn" type="button">🏡 折返小屋（-${retCost}體）</button>
           </div>`;
       }
@@ -3701,8 +4958,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       body.querySelectorAll('[data-cid]').forEach(b => b.addEventListener('click', () => resolveChoice(b.dataset.cid, b.dataset.clabel)));
       const qr = document.getElementById('btnQuickRest'); if (qr) qr.addEventListener('click', restInCabin);
+      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); showToast('🛋️ 已走進「真室內」虛擬房！拖曳 360° 環顧並點擊傢俱、火爐或寵物互動'); });
       const qh = document.getElementById('btnQuickHearth'); if (qh) qh.addEventListener('click', warmByHearth);
-      const qe = document.getElementById('btnQuickExplore'); if (qe) qe.addEventListener('click', () => { World3D.setCameraPreset('map'); showToast('直接點擊小屋四周 3D 迷霧方塊即可出門探險！'); });
+      const qe = document.getElementById('btnQuickExplore'); if (qe) qe.addEventListener('click', () => { World3D.setCameraPreset('map'); showToast('直接點擊山坡花坡、瀑布谷或相鄰 3D 迷霧即可出門探險！'); });
       const rh = document.getElementById('btnRetHome'); if (rh) rh.addEventListener('click', returnToCabin);
       const ff = document.getElementById('freeForm');
       if (ff) ff.addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('freeInput'); if (!inp.value.trim()) return; const v = inp.value; inp.value = ''; resolveFreeText(v); });
@@ -3744,12 +5002,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       document.getElementById('drawerDock').classList.add('open');
       document.querySelectorAll('.drawer-tab[data-dtab]').forEach(t => t.classList.toggle('active', t.dataset.dtab === tab));
       document.getElementById('btnToggleAvatar').classList.toggle('active', tab === 'avatar');
+      document.getElementById('btnTogglePet')?.classList.toggle('active', tab === 'pet');
       document.getElementById('btnToggleCabinBuild').classList.toggle('active', tab === 'cabin_build');
       document.getElementById('btnToggleCityBuild').classList.toggle('active', tab === 'city_build');
       document.getElementById('btnToggleBag').classList.toggle('active', tab === 'bag' || tab === 'world' || tab === 'journal');
       World3D.setBuildHighlight(tab === 'cabin_build');
       if (tab === 'avatar') { World3D.setCameraPreset('avatar'); World3D.setWallsCutaway(true); }
-      else if (tab === 'cabin_build') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); }
+      else if (tab === 'pet') { if (World3D.getCameraMode() !== 'interior') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); } }
+      else if (tab === 'cabin_build') { if (World3D.getCameraMode() !== 'interior') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); } }
       else if (tab === 'city_build') { World3D.setCameraPreset('map'); }
       renderDrawer();
     }
@@ -3757,6 +5017,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       const wasAvatar = activeDrawerTab === 'avatar';
       document.getElementById('drawerDock').classList.remove('open');
       document.getElementById('btnToggleAvatar').classList.remove('active');
+      document.getElementById('btnTogglePet')?.classList.remove('active');
       document.getElementById('btnToggleCabinBuild').classList.remove('active');
       document.getElementById('btnToggleCityBuild').classList.remove('active');
       document.getElementById('btnToggleBag').classList.remove('active');
@@ -3838,9 +5099,85 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
             if (p) updateAvatarPatch(deepClone(p.avatar), `已換上「${p.label}」造型！`);
           });
         });
+      } else if (activeDrawerTab === 'pet') {
+        const pet = ensurePet(state);
+        const curSp = PET_CATALOG.species.find(s => s.id === pet.species) || PET_CATALOG.species[0];
+        const rationQty = hasItem(state, 'ration');
+        box.innerHTML = `
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="inpPetName" class="input-field" style="min-height:36px;padding:5px 10px;" type="text" maxlength="14" value="${esc(pet.name)}" placeholder="替寵物取名字..." />
+            <button id="btnPetFollow" class="btn ${pet.following ? 'btn-sage' : ''}" type="button" title="切換寵物隨行探險或留在小屋">${pet.following ? '🐾 隨行中' : '🏡 顧家中'}</button>
+          </div>
+          <div class="row-card" style="display:flex;flex-direction:column;gap:8px;align-items:stretch;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${curSp.icon} ${esc(pet.name)}（${esc(curSp.name)}）</strong>
+              <span class="delta-badge tag">親密 ≥65 探險機率尋寶！</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-secondary);">${esc(curSp.desc)}</div>
+            <div class="pet-meter">
+              <div class="need-item" style="width:100%;">
+                <div class="need-head"><span>💛 親密度</span><span>${pet.affection}/100</span></div>
+                <div class="need-bar"><div class="need-fill aff" style="width:${pet.affection}%"></div></div>
+              </div>
+              <div class="need-item" style="width:100%;">
+                <div class="need-head"><span>🍖 飽食度</span><span>${pet.hunger}/100</span></div>
+                <div class="need-bar"><div class="need-fill hun" style="width:${pet.hunger}%"></div></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <button id="btnPetTouch" class="btn btn-primary" type="button">✋ 撫摸</button>
+              <button id="btnPetFeed" class="btn btn-sage" type="button">${rationQty > 0 ? `🍖 餵肉乾(${rationQty})` : '🫐 餵山莓'}</button>
+              <button id="btnPetPlay" class="btn" type="button">🎾 玩耍</button>
+            </div>
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">選擇 3D 寵物種類</div>
+            <div class="cas-grid two">${PET_CATALOG.species.map(s => `<button class="cas-pill ${pet.species === s.id ? 'active' : ''}" data-pet-sp="${s.id}" type="button">${s.icon} ${esc(s.name)}</button>`).join('')}</div>
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">毛色／羽色</div>
+            <div class="swatch-row">${PET_CATALOG.colors.map(hex => `<button class="swatch-btn ${pet.color.toLowerCase() === hex.toLowerCase() ? 'active' : ''}" data-pet-col="${hex}" style="background:${hex};" title="${hex}" type="button"></button>`).join('')}</div>
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">🌦️ 即時天氣與氛圍切換</div>
+            <div class="cas-grid two">${WEATHER_CATALOG.map(w => `<button class="cas-pill ${state.weather === w.id ? 'active' : ''}" data-set-weather="${w.id}" type="button">${w.icon} ${esc(w.name)}</button>`).join('')}</div>
+          </div>`;
+
+        document.getElementById('inpPetName')?.addEventListener('change', e => {
+          const v = e.target.value.trim() || DEFAULT_PET.name;
+          updatePetPatch({ name: v.slice(0, 14) }, `寵物名稱已改為「${v.slice(0, 14)}」`);
+        });
+        document.getElementById('btnPetFollow')?.addEventListener('click', () => {
+          const next = !ensurePet(state).following;
+          updatePetPatch({ following: next }, next ? `🐾 ${state.pet.name}開心地跑來跟著你一起探險！` : `🏡 ${state.pet.name}乖乖留在小屋火爐旁休息。`);
+        });
+        document.getElementById('btnPetTouch')?.addEventListener('click', () => interactPet('pet'));
+        document.getElementById('btnPetFeed')?.addEventListener('click', () => interactPet('feed'));
+        document.getElementById('btnPetPlay')?.addEventListener('click', () => interactPet('play'));
+        box.querySelectorAll('[data-pet-sp]').forEach(el => {
+          el.addEventListener('click', () => {
+            const sp = PET_CATALOG.species.find(x => x.id === el.dataset.petSp);
+            updatePetPatch({ species: el.dataset.petSp }, `🐾 已領養 3D「${sp?.name || ''}」！`);
+          });
+        });
+        box.querySelectorAll('[data-pet-col]').forEach(el => {
+          el.addEventListener('click', () => updatePetPatch({ color: el.dataset.petCol }));
+        });
+        box.querySelectorAll('[data-set-weather]').forEach(el => {
+          el.addEventListener('click', () => setWeather(el.dataset.setWeather));
+        });
       } else if (activeDrawerTab === 'cabin_build') {
         const placed = state.cabin.decor || [];
-        let html = `<div style="font-size:12px;color:var(--ink-secondary);">模擬市民模式：小屋 <strong>Lv.${state.cabin.level}</strong> · 爐火 <strong>${state.cabin.warmth}%</strong>。點擊屋內青色發光地板位或下方按鈕即可建造！</div>`;
+        const isInterior = World3D.getCameraMode() === 'interior';
+        let html = `
+          <div class="row-card" style="background:rgba(217,154,67,0.14);border-color:rgba(232,175,92,0.45);">
+            <div>
+              <div class="rc-title">🛋️ 真室內體驗模式</div>
+              <div class="rc-desc">${isInterior ? '你目前正置身溫馨虛擬房內！可 360° 環顧並即時擺放火爐與傢俱。' : '切換走進木屋內部，從窗口遠眺雪峰雲海與天氣，360° 欣賞你的房間！'}</div>
+            </div>
+            <button id="btnDrawerToggleInterior" class="btn btn-primary" type="button">${isInterior ? '🏡 返回剖面' : '🛋️ 進入真室內'}</button>
+          </div>
+          <div style="font-size:12px;color:var(--ink-secondary);">模擬市民模式：小屋 <strong>Lv.${state.cabin.level}</strong> · 爐火 <strong>${state.cabin.warmth}%</strong>。點擊屋內青色發光地板位或下方按鈕即可建造！</div>`;
         for (const item of CABIN_CATALOG) {
           const built = hasDecor(item.id), canAfford = item.cost.every(r => hasItem(state, r.id) >= r.qty);
           const costTxt = item.cost.map(r => `${matName(r.id)} ${hasItem(state, r.id)}/${r.qty}`).join('、');
@@ -3849,6 +5186,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         html += `<div style="font-size:12px;font-weight:700;color:var(--amber-ink);margin-top:4px;">✨ 已安放擺設（${placed.length}）</div>`;
         html += placed.map(d => `<div class="row-card"><div><div class="rc-title">${esc(d.name)}</div><div class="rc-desc">${esc(d.desc)}</div></div><span class="delta-badge pos">生效</span></div>`).join('');
         box.innerHTML = html;
+        document.getElementById('btnDrawerToggleInterior')?.addEventListener('click', () => {
+          if (World3D.getCameraMode() === 'interior') {
+            World3D.setCameraPreset('cabin');
+            World3D.setWallsCutaway(true);
+            showToast('🏡 已返回小屋剖面俯瞰視角。');
+          } else {
+            World3D.setCameraPreset('interior');
+            showToast('🛋️ 已切換為「真室內」漫遊模式！拖曳 360° 環顧房間與窗外風景');
+          }
+          renderDrawer();
+        });
         box.querySelectorAll('[data-cbuild]').forEach(b => b.addEventListener('click', () => craftCabinFurniture(b.dataset.cbuild)));
       } else if (activeDrawerTab === 'city_build') {
         const buffs = getGlobalBuffs(state);
@@ -3868,7 +5216,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         box.querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => useItem(b.dataset.use)));
       } else if (activeDrawerTab === 'world') {
         const tags = state.worldTags || [], npcs = Object.values(state.npcs || {});
-        box.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--amber-ink);">🦋 世界因果標籤</div>${tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">${tags.map(t => `<span class="tag-chip ${t.resolved ? 'resolved' : ''}">${esc(t.tag)} <small>D${t.day}</small></span>`).join('')}</div>` : '<div style="color:var(--ink-muted);font-size:12px;">尚無因果標籤。探索四周松林、水車與溪谷寫下因果吧！</div>'}<div style="font-size:12px;font-weight:700;color:var(--amber-ink);margin-top:6px;">🤝 NPC 關係網</div>${npcs.length ? npcs.map(n => `<div class="row-card"><div><div class="rc-title">${esc(n.name)} <span class="qty-tag">信任 ${n.trust >= 0 ? '+' : ''}${n.trust}</span></div><div class="rc-desc">${esc(n.note)}</div></div></div>`).join('') : '<div style="color:var(--ink-muted);font-size:12px;">尚未結識荒野夥伴。</div>'}`;
+        box.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--amber-ink);">🦋 世界因果標籤</div>${tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">${tags.map(t => `<span class="tag-chip ${t.resolved ? 'resolved' : ''}">${esc(t.tag)} <small>D${t.day}</small></span>`).join('')}</div>` : '<div style="color:var(--ink-muted);font-size:12px;">尚無因果標籤。探索四周山坡、瀑布、觀星星座寫下因果吧！</div>'}<div style="font-size:12px;font-weight:700;color:var(--amber-ink);margin-top:6px;">🤝 NPC 關係網</div>${npcs.length ? npcs.map(n => `<div class="row-card"><div><div class="rc-title">${esc(n.name)} <span class="qty-tag">信任 ${n.trust >= 0 ? '+' : ''}${n.trust}</span></div><div class="rc-desc">${esc(n.note)}</div></div></div>`).join('') : '<div style="color:var(--ink-muted);font-size:12px;">尚未結識荒野夥伴。</div>'}`;
       } else if (activeDrawerTab === 'journal') {
         box.innerHTML = state.journal.map(j => `<div class="row-card" style="display:block;"><div style="font-size:11px;font-family:var(--font-mono);color:var(--ink-muted);">第 ${j.day} 天 · (${esc(j.pos)})</div><div style="font-size:12px;margin-top:2px;">${esc(j.summary)}</div></div>`).join('');
       }
@@ -4009,6 +5357,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (document.getElementById('drawerDock').classList.contains('open') && activeDrawerTab === 'avatar') closeDrawer();
       else openDrawer('avatar');
     });
+    document.getElementById('btnTogglePet').addEventListener('click', () => {
+      cancelFrontierPlacement();
+      if (document.getElementById('drawerDock').classList.contains('open') && activeDrawerTab === 'pet') closeDrawer();
+      else openDrawer('pet');
+    });
     document.getElementById('btnToggleCabinBuild').addEventListener('click', () => {
       cancelFrontierPlacement();
       if (document.getElementById('drawerDock').classList.contains('open') && activeDrawerTab === 'cabin_build') closeDrawer();
@@ -4034,14 +5387,42 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     document.getElementById('hudCloudChip').addEventListener('click', () => openSaveModal('cloud'));
     document.getElementById('btnUndo').addEventListener('click', undoLast);
 
-    document.getElementById('btnCamCabin').addEventListener('click', () => World3D.setCameraPreset('cabin'));
-    document.getElementById('btnCamMap').addEventListener('click', () => World3D.setCameraPreset('map'));
-    document.getElementById('btnCamWalls').addEventListener('click', () => World3D.setWallsCutaway(!document.getElementById('btnCamWalls').classList.contains('active')));
+    document.getElementById('btnCamInterior').addEventListener('click', () => {
+      World3D.setCameraPreset('interior');
+      renderDrawer();
+      showToast('🛋️ 已切換至「真室內」體驗！拖曳 360° 欣賞你的虛擬房間與窗外風景');
+    });
+    document.getElementById('btnCamCabin').addEventListener('click', () => { World3D.setCameraPreset('cabin'); renderDrawer(); });
+    document.getElementById('btnCamMap').addEventListener('click', () => { World3D.setCameraPreset('map'); renderDrawer(); });
+    document.getElementById('btnCamStargaze').addEventListener('click', () => {
+      closeDrawer();
+      World3D.setCameraPreset('stargaze');
+      renderUI();
+      showToast('🔭 觀星模式已展開！拖曳仰望極光星空並點擊發光星座收集祝福');
+    });
+    document.getElementById('btnInteriorBuild').addEventListener('click', () => openDrawer('cabin_build'));
+    document.getElementById('btnExitInterior').addEventListener('click', () => {
+      World3D.setCameraPreset('cabin');
+      World3D.setWallsCutaway(true);
+      renderDrawer();
+      showToast('🏡 已返回小屋剖面俯瞰視角。');
+    });
+    document.getElementById('btnStarWish').addEventListener('click', makeStarWish);
+    document.getElementById('btnExitStargaze').addEventListener('click', () => {
+      if (state.meta.mode === 'cabin') World3D.setCameraPreset('cabin');
+      else World3D.focusOnTile(state.player.pos.x, state.player.pos.y, false);
+      showToast('已結束觀星模式。');
+    });
+    document.getElementById('btnCamWalls').addEventListener('click', () => {
+      if (World3D.getCameraMode() === 'interior') World3D.setCameraPreset('cabin');
+      World3D.setWallsCutaway(!document.getElementById('btnCamWalls').classList.contains('active'));
+    });
     document.getElementById('btnRotL').addEventListener('click', () => World3D.rotateBy(-Math.PI / 4));
     document.getElementById('btnRotR').addEventListener('click', () => World3D.rotateBy(Math.PI / 4));
     document.getElementById('btnZoomIn').addEventListener('click', () => World3D.zoomBy(-2.6));
     document.getElementById('btnZoomOut').addEventListener('click', () => World3D.zoomBy(2.6));
     document.getElementById('btnCycleTime').addEventListener('click', () => { state.meta.phaseIndex = (state.meta.phaseIndex + 1) % PHASES.length; saveState(); renderUI(); showToast(`已切換 3D 光影與陰影至：${PHASES[state.meta.phaseIndex]}`); });
+    document.getElementById('btnCycleWeather').addEventListener('click', cycleWeather);
     document.getElementById('btnToggleShadow').addEventListener('click', e => {
       const next = !e.currentTarget.classList.contains('active');
       e.currentTarget.classList.toggle('active', next);
@@ -4321,8 +5702,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const p = JSON.parse(document.getElementById('saveJsonViewer').value);
         if (!p.meta || !p.player || !p.map || !Array.isArray(p.inventory)) { showToast('存檔格式缺少必要欄位。'); return; }
         pushUndoSnapshot(); state = p;
-        ensureAvatar(state);
+        ensureAllExtras(state);
         World3D.rebuildAvatar(state.player.avatar, false);
+        World3D.rebuildPet(state.pet, false);
+        World3D.invalidateTerrainCache();
         World3D.snapCharacterTo(state.player.pos.x, state.player.pos.y);
         World3D.focusOnTile(state.player.pos.x, state.player.pos.y, state.meta.mode === 'cabin');
         saveState(); renderUI(); document.getElementById('modalSave').classList.remove('open');
@@ -4334,14 +5717,18 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (!confirm('確定要重置整個 3D 聚落與探索世界嗎？')) return;
       cancelFrontierPlacement();
       const keptAvatar = deepClone(ensureAvatar(state));
+      const keptPet = deepClone(ensurePet(state));
       state = createInitialState();
       state.player.avatar = keptAvatar;
+      state.pet = keptPet;
       undoStack = []; try { localStorage.removeItem(UNDO_KEY); } catch {}
-      currentScene = { title: '壁爐微光下的 3D 邊境小屋', subtitle: '全新世界 · 點擊屋內傢俱或門外迷霧互動', narrative: '壁爐重新燃起微光，四周的 3D 迷霧世界等待你親手揭開與建設。', callbackNotice: null, lastDeltaPills: [], choices: [] };
+      currentScene = { title: '山坡晨光中的 3D 邊境小屋', subtitle: '全新世界 · 光遇式山川雲海、真室內與 3D 養寵已就緒', narrative: '壁爐重新燃起微光，窗外的晨曦花坡、瀑布溪谷與遠方雲海正等待你與夥伴再度出發！', callbackNotice: null, lastDeltaPills: [], choices: [] };
       World3D.rebuildAvatar(state.player.avatar, false);
+      World3D.rebuildPet(state.pet, false);
+      World3D.invalidateTerrainCache();
       World3D.snapCharacterTo(0, 0); World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true);
       saveState(); renderUI(); document.getElementById('modalSave').classList.remove('open');
-      showToast('已重置全新 3D 世界（保留你的角色造型）！');
+      showToast('已重置全新 3D 世界（保留你的角色與寵物造型）！');
     });
 
     renderUI();
