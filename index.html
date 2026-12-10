@@ -190,7 +190,7 @@
     .callback-note { padding: 8px 10px; border-radius: 8px; background: var(--amber-soft); border-left: 3px solid var(--amber); color: var(--amber-ink); font-size: 12px; line-height: 1.5; }
     .narrative-prose { font-family: var(--font-serif); font-size: 14px; line-height: 1.75; color: var(--ink-primary); white-space: pre-line; user-select: text; }
     .delta-row { display: flex; flex-wrap: wrap; gap: 5px; }
-    .delta-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; font-family: var(--font-mono); }
+    .delta-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; font-family: var(--font-mono); white-space: nowrap; flex-shrink: 0; }
     .delta-badge.pos { background: var(--sage-soft); color: #9be7b5; }
     .delta-badge.neg { background: var(--crimson-soft); color: #ff9f94; }
     .delta-badge.info { background: var(--slate-soft); color: #a7d1f2; }
@@ -413,19 +413,28 @@
             🔒 API Key 僅存於你裝置本機的 <code>localStorage</code>，絕不上傳第三方伺服器。
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 180px;gap:10px;">
+          <div style="display:grid;grid-template-columns:1fr 240px;gap:10px;align-items:end;">
             <div>
               <label style="font-size:12px;color:var(--amber-ink);font-weight:700;display:block;margin-bottom:4px;">Gemini API Key</label>
               <input id="inpApiKey" class="input-field" type="password" placeholder="AIzaSy..." autocomplete="off" />
             </div>
             <div>
-              <label style="font-size:12px;color:var(--amber-ink);font-weight:700;display:block;margin-bottom:4px;">模型選擇</label>
+              <label style="font-size:12px;color:var(--amber-ink);font-weight:700;display:block;margin-bottom:4px;">模型選擇（支援 Gemini 4 / 3.x）</label>
               <select id="selModel" class="select-field">
-                <option value="gemini-2.5-flash">gemini-2.5-flash（推薦）</option>
-                <option value="gemini-2.5-pro">gemini-2.5-pro（深度敘事）</option>
-                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen（最新推薦）</option>
+                <option value="gemini-4-neon">gemini-4-neon（前沿深度敘事）</option>
+                <option value="gemini-4-carbon">gemini-4-carbon（最強推理）</option>
+                <option value="gemini-3.8-flash">gemini-3.8-flash（長程穩定）</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash（均衡快速）</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（極速省額度）</option>
+                <option value="__custom__">✏️ 手動輸入自訂模型 ID...</option>
               </select>
             </div>
+          </div>
+
+          <div id="customModelRow" style="display:none;">
+            <label style="font-size:12px;color:var(--amber-ink);font-weight:700;display:block;margin-bottom:4px;">自訂模型 ID（例如 gemini-4-hydrogen 或官方最新型號）</label>
+            <input id="inpCustomModel" class="input-field" type="text" placeholder="gemini-4-hydrogen" autocomplete="off" />
           </div>
 
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
@@ -437,7 +446,8 @@
 
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <button id="btnClearApiKey" class="btn" style="color:#ff9f94;" type="button">清除本機 Key</button>
-            <div style="display:flex;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnFetchModels" class="btn" type="button" title="直接從 Google API 抓取你帳號當下所有最新可用模型">🔄 同步最新模型清單</button>
               <button id="btnTestApi" class="btn btn-slate" type="button">🔌 測試 API 連線</button>
               <button id="btnSaveApi" class="btn btn-primary" type="button">儲存設定</button>
             </div>
@@ -692,6 +702,7 @@
 
     // Sims Cabin Interior Furniture
     const CABIN_CATALOG = [
+      { id: 'iron_stove',      name: '🔥 鑄鐵暖心火爐', cost: [{ id: 'pine_wood', qty: 2 }], buff: { restHp: 20, restStamina: 15, warmthBonus: 15 }, desc: '鑄鐵壁爐＋銅茶壺：休息生命 +20、體力 +15，爐火常暖！點擊 3D 火爐可直接取暖煮熱湯' },
       { id: 'woven_rug',       name: '暖絨編織地毯',   cost: [{ id: 'pine_wood', qty: 1 }], buff: { restStamina: 10 }, desc: '鋪於木屋中央地板：休息體力額外 +10' },
       { id: 'herb_rack',       name: '乾燥草藥木架',   cost: [{ id: 'pine_wood', qty: 2 }], buff: { restSanity: 12 },  desc: '立於屋角：散發草木清香，休息精神額外 +12' },
       { id: 'carto_bookshelf', name: '探險家典籍書架', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'bronze_gear', qty: 1 }], buff: { moveDiscount: 1, restSanity: 8 }, desc: '移動體力消耗 -1、休息精神 +8' },
@@ -838,11 +849,25 @@
       try { return JSON.parse(localStorage.getItem(UNDO_KEY) || '[]'); } catch { return []; }
     })();
 
+    const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
+    const LEGACY_MODEL_MAP = {
+      'gemini-2.5-flash': 'gemini-4-hydrogen',
+      'gemini-2.0-flash': 'gemini-4-hydrogen',
+      'gemini-2.5-pro': 'gemini-4-neon',
+      'gemini-3.5-flash': 'gemini-3.6-flash',
+      'gemini-4-argon': 'gemini-4-carbon'
+    };
+
     let apiConfig = (() => {
       try {
         const c = JSON.parse(localStorage.getItem(API_CFG_KEY) || '{}');
-        return { apiKey: c.apiKey || '', model: c.model || 'gemini-2.5-flash', enabled: Boolean(c.enabled && c.apiKey) };
-      } catch { return { apiKey: '', model: 'gemini-2.5-flash', enabled: false }; }
+        let model = String(c.model || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
+        if (LEGACY_MODEL_MAP[model]) {
+          model = LEGACY_MODEL_MAP[model];
+          try { localStorage.setItem(API_CFG_KEY, JSON.stringify({ ...c, model })); } catch {}
+        }
+        return { apiKey: c.apiKey || '', model, enabled: Boolean(c.enabled && c.apiKey) };
+      } catch { return { apiKey: '', model: DEFAULT_GEMINI_MODEL, enabled: false }; }
     })();
 
     let cloudConfig = (() => {
@@ -1112,11 +1137,13 @@
     })();
 
     function getGlobalBuffs(st) {
-      const b = { restStamina: 0, restSanity: 0, moveDiscount: 0, dailyTea: 0, farms: 0, depots: 0, campfires: 0, towers: 0 };
+      const b = { restHp: 0, restStamina: 0, restSanity: 0, warmthBonus: 0, moveDiscount: 0, dailyTea: 0, farms: 0, depots: 0, campfires: 0, towers: 0 };
       for (const d of (st.cabin.decor || [])) {
         if (!d.buff) continue;
+        if (d.buff.restHp) b.restHp += d.buff.restHp;
         if (d.buff.restStamina) b.restStamina += d.buff.restStamina;
         if (d.buff.restSanity) b.restSanity += d.buff.restSanity;
+        if (d.buff.warmthBonus) b.warmthBonus += d.buff.warmthBonus;
         if (d.buff.moveDiscount) b.moveDiscount += d.buff.moveDiscount;
         if (d.buff.dailyTea) b.dailyTea += d.buff.dailyTea;
       }
@@ -1512,15 +1539,24 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 4. 若玩家所在座標不是 (0,0) 且該格尚未有特殊奇觀，可適時在 tileUpdate.landmark3d 選擇最貼合劇情的 3D 模型（giant_mushroom / crystal_spire / obsidian_obelisk / ancient_torii / stone_fountain / floating_lanterns）與 accentColor (#hex)，讓 3D 地圖即時長出奇觀！
 5. 獎勵可包含「乾燥松木 (pine_wood)」或「古青銅齒輪 (bronze_gear)」供玩家擴建 3D 聚落與小屋，choices 須給 2~4 個清楚選項（包含至少一個探索或返回小屋選項）。`;
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(apiConfig.model)}:generateContent?key=${encodeURIComponent(apiConfig.apiKey)}`;
+      const modelId = String(apiConfig.model || DEFAULT_GEMINI_MODEL).trim();
+      const isLegacyV2 = /^gemini-2\./i.test(modelId);
+      const isThinkingGen = /^gemini-(?:3|4)/i.test(modelId);
+      const genConfig = {
+        responseMimeType: 'application/json',
+        responseSchema: GEMINI_RESPONSE_SCHEMA
+      };
+      if (isLegacyV2) {
+        genConfig.temperature = 0.9;
+      } else if (isThinkingGen) {
+        genConfig.thinkingConfig = { thinkingLevel: 'low' };
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiConfig.apiKey)}`;
       const body = {
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: [{ role: 'user', parts: [{ text: JSON.stringify(buildAIContextObject(playerActionText)) }] }],
-        generationConfig: {
-          temperature: 0.9,
-          responseMimeType: 'application/json',
-          responseSchema: GEMINI_RESPONSE_SCHEMA
-        }
+        generationConfig: genConfig
       };
 
       const res = await fetch(endpoint, {
@@ -1533,7 +1569,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         throw new Error(`HTTP ${res.status} ${errText.slice(0, 140)}`);
       }
       const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const rawText = parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim()
+        || parts.map(p => p.text || '').join('').trim();
       if (!rawText) throw new Error('Gemini 回應缺少候選內容');
       const ex = FailsafeEngine.extractJSON(rawText);
       if (!ex.ok) throw new Error(ex.error);
@@ -1898,14 +1936,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (state.meta.mode !== 'cabin') { showToast('請先折返小屋才能在床鋪休整過夜！'); return; }
       pushUndoSnapshot();
       const buffs = getGlobalBuffs(state);
-      const hpG = 20, staG = 45 + buffs.restStamina, sanG = 35 + buffs.restSanity;
+      const hpG = 20 + buffs.restHp, staG = 45 + buffs.restStamina, sanG = 35 + buffs.restSanity;
       state.player.hp = clamp(state.player.hp + hpG, 0, state.player.hpMax);
       state.player.stamina = clamp(state.player.stamina + staG, 0, state.player.staminaMax);
       state.player.sanity = clamp(state.player.sanity + sanG, 0, state.player.sanityMax);
-      state.cabin.warmth = clamp(state.cabin.warmth + 15, 0, 100);
+      state.cabin.warmth = clamp(state.cabin.warmth + 15 + buffs.warmthBonus, 0, 100);
       state.meta.day += 1; state.meta.phaseIndex = 0;
 
-      const pills = [{ text: `進入第 ${state.meta.day} 天`, kind: 'info' }, { text: `體力 +${staG}`, kind: 'pos' }, { text: `精神 +${sanG}`, kind: 'pos' }];
+      const pills = [{ text: `進入第 ${state.meta.day} 天`, kind: 'info' }, { text: `生命 +${hpG}`, kind: 'pos' }, { text: `體力 +${staG}`, kind: 'pos' }, { text: `精神 +${sanG}`, kind: 'pos' }];
       // SimCity Daily Settlement Economy Harvest!
       if (buffs.farms > 0) {
         addInventoryItem('ration', '風乾肉條', buffs.farms, 'food', '可使用：體力 +25、生命 +5');
@@ -1924,6 +1962,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.walkCharacterInCabin(-0.85, -0.55);
       World3D.spawnFloatingText(`第 ${state.meta.day} 天 晨光收成！`, 'pos');
       let cb = null, prose = '一夜好眠。晨光穿透小屋窗櫺，在木地板上拉出細長柔和的陰影。';
+      if (hasDecor('iron_stove')) prose += '\n鑄鐵暖心火爐徹夜散發柔和炭火與銅壺茶香，讓你醒來時渾身暖洋洋的。';
       if (buffs.farms > 0 || buffs.depots > 0) {
         prose += `\n你的邊境聚落（農田 ×${buffs.farms}、驛站 ×${buffs.depots}、瞭望塔 ×${buffs.towers}）已送來今晨的豐碩收成！`;
       }
@@ -1941,6 +1980,25 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.walkCharacterInCabin(0.0, -0.82);
       World3D.spawnFloatingText('爐火暖心 精神+8', 'pos');
       saveState(); renderUI(); showToast('壁爐火光更明亮了（精神 +8）！');
+    }
+
+    function useIronStove() {
+      if (state.meta.mode !== 'cabin') { showToast('回到小屋才能使用鑄鐵暖心火爐喔！'); return; }
+      pushUndoSnapshot();
+      state.cabin.warmth = clamp(state.cabin.warmth + 20, 0, 100);
+      state.player.stamina = clamp(state.player.stamina + 12, 0, state.player.staminaMax);
+      state.player.sanity = clamp(state.player.sanity + 12, 0, state.player.sanityMax);
+      World3D.walkCharacterInCabin(-0.34, 0.72);
+      World3D.spawnFloatingText('🔥 煮茶取暖 體力+12 精神+12', 'pos');
+      currentScene = {
+        title: '🔥 鑄鐵火爐旁的暖心時光',
+        subtitle: '小屋安全區 · 炭火劈啪作響，銅壺冒出清香熱氣',
+        narrative: '你拉開鑄鐵火爐的黃銅爐門添了幾塊松木，爐頂銅壺隨即咕嘟咕嘟滾起熱茶。喝下一杯溫熱山野茶，寒意與疲憊頓時一掃而空。',
+        callbackNotice: null,
+        lastDeltaPills: [{ text: '體力 +12', kind: 'pos' }, { text: '精神 +12', kind: 'pos' }, { text: '爐火 +20%', kind: 'tag' }],
+        choices: []
+      };
+      saveState(); renderUI(); showToast('🔥 在鑄鐵火爐旁煮茶取暖（體力 +12、精神 +12）！');
     }
 
     function craftCabinFurniture(catalogId) {
@@ -2497,6 +2555,35 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         mb.addCylinder( 0.09, 0.38, -0.05, 0.04, 0.04, 0.07, 6, [0.92, 0.88, 0.78]);       // teacup
         return mb.upload();
       })();
+      MESH.decorIronStove = (() => {
+        const mb = new MeshBuilder();
+        // Slate fireproof hearth pad
+        mb.addBox(0, 0.024, 0, 0.52, 0.048, 0.52, [0.42, 0.40, 0.39], 0, 0, 3);
+        // 4 Cast-iron legs
+        for (const [lx, lz] of [[-0.14,-0.14],[0.14,-0.14],[-0.14,0.14],[0.14,0.14]]) {
+          mb.addBox(lx, 0.10, lz, 0.055, 0.12, 0.055, [0.16, 0.17, 0.19], 0, 0, 2);
+        }
+        // Main cast-iron potbelly stove body + decorative brass bands
+        mb.addCylinder(0, 0.36, 0, 0.21, 0.19, 0.42, 8, [0.20, 0.21, 0.24], 0, 2);
+        mb.addCylinder(0, 0.16, 0, 0.225, 0.225, 0.04, 8, [0.76, 0.58, 0.28], 0, 2);
+        mb.addCylinder(0, 0.58, 0, 0.225, 0.205, 0.05, 8, [0.17, 0.18, 0.21], 0, 2);
+        mb.addCylinder(0, 0.54, 0, 0.205, 0.205, 0.026, 8, [0.80, 0.62, 0.30], 0, 2);
+        // Glowing firebox window + brass grate bars on front (+Z)
+        mb.addBox(0, 0.35, 0.185, 0.19, 0.18, 0.045, [1.0, 0.56, 0.16], 1.0);
+        mb.addBox(0, 0.35, 0.205, 0.11, 0.11, 0.022, [1.0, 0.88, 0.44], 1.0);
+        mb.addBox(-0.045, 0.35, 0.212, 0.018, 0.18, 0.018, [0.22, 0.20, 0.19], 0, 0, 2);
+        mb.addBox( 0.045, 0.35, 0.212, 0.018, 0.18, 0.018, [0.22, 0.20, 0.19], 0, 0, 2);
+        mb.addBox(0, 0.445, 0.206, 0.21, 0.024, 0.026, [0.78, 0.60, 0.28], 0, 0, 2);
+        mb.addBox(0, 0.255, 0.206, 0.21, 0.024, 0.026, [0.78, 0.60, 0.28], 0, 0, 2);
+        // Rising cast-iron stovepipe chimney flue
+        mb.addCylinder(0, 0.90, -0.10, 0.062, 0.058, 0.66, 8, [0.18, 0.19, 0.22], 0, 2);
+        mb.addCylinder(0, 1.22, -0.10, 0.088, 0.070, 0.05, 8, [0.28, 0.26, 0.25], 0, 2);
+        // Simmering copper kettle on top
+        mb.addCylinder(0.03, 0.665, 0.045, 0.085, 0.058, 0.11, 8, [0.86, 0.52, 0.28], 0.08, 2);
+        mb.addBox(0.03, 0.745, 0.045, 0.11, 0.018, 0.022, [0.30, 0.22, 0.16], 0, 0, 2);
+        mb.addBox(0.11, 0.68, 0.045, 0.06, 0.024, 0.024, [0.86, 0.52, 0.28], 0, 0.4, 2);
+        return mb.upload();
+      })();
       MESH.decorCrowChime = (() => {
         const mb = new MeshBuilder();
         mb.addCylinder(0, 0, 0, 0.12, 0.12, 0.04, 6, [0.88, 0.70, 0.32], 0, 2);
@@ -2972,12 +3059,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       const tilePopTimers = new Map(), decorPopTimers = new Map();
 
       const CABIN_HOTSPOTS = [
-        { id: 'bed',    label: '🛏️ 松木床鋪', sub: '點擊休整過夜（收成農田與驛站）', min: [-1.25, 0.35, -1.15], max: [-0.35, 1.05, 0.10] },
-        { id: 'hearth', label: '🔥 溫熱壁爐', sub: '點擊添柴烤火（精神 +8）',       min: [-0.55, 0.35, -1.25], max: [0.55, 1.45, -0.75] },
-        { id: 'desk',   label: '✨ 冒險書桌', sub: '點擊設定 Gemini AI 與橋接',     min: [0.38,  0.35, -1.15], max: [1.22, 1.05, -0.35] },
-        { id: 'chest',  label: '🎒 物資木箱', sub: '點擊檢視背包與物資',            min: [0.55,  0.35,  0.22], max: [1.22, 0.90,  0.95] }
+        { id: 'bed',        label: '🛏️ 松木床鋪',     sub: '點擊休整過夜（收成農田與驛站）', min: [-1.25, 0.35, -1.15], max: [-0.35, 1.05, 0.10] },
+        { id: 'hearth',     label: '🔥 溫熱壁爐',     sub: '點擊添柴烤火（精神 +8）',       min: [-0.55, 0.35, -1.25], max: [0.55, 1.45, -0.75] },
+        { id: 'desk',       label: '✨ 冒險書桌',     sub: '點擊設定 Gemini AI 與橋接',     min: [0.38,  0.35, -1.15], max: [1.22, 1.05, -0.35] },
+        { id: 'chest',      label: '🎒 物資木箱',     sub: '點擊檢視背包與物資',            min: [0.55,  0.35,  0.22], max: [1.22, 0.90,  0.95] },
+        { id: 'iron_stove', requiresDecor: 'iron_stove', label: '🔥 鑄鐵暖心火爐', sub: '點擊煮茶取暖（體力 +12 · 精神 +12）', min: [-0.92, 0.35, 0.64], max: [-0.36, 1.42, 1.18] }
       ];
       const CABIN_BUILD_HOTSPOTS = [
+        { catalogId: 'iron_stove',      label: '🔥 建造：鑄鐵暖心火爐', sub: '點擊直接建造（松木 ×2）', min: [-0.94, 0.35, 0.62], max: [-0.34, 0.56, 1.20] },
         { catalogId: 'woven_rug',       label: '🪑 建造：暖絨編織地毯', sub: '點擊直接建造（松木 ×1）', min: [-0.42, 0.35, -0.18], max: [0.32, 0.56, 0.58] },
         { catalogId: 'herb_rack',       label: '🪑 建造：乾燥草藥木架', sub: '點擊直接建造（松木 ×2）', min: [0.60,  0.35, -0.42], max: [1.30, 0.56, 0.32] },
         { catalogId: 'carto_bookshelf', label: '🪑 建造：探險家典籍書架', sub: '點擊建造（松木×2 齒輪×1）', min: [-1.40, 0.35, 0.25], max: [-0.74, 0.56, 0.98] },
@@ -3040,6 +3129,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         if (!pendingStructureId && wallsCutaway && cam.dist < 13.5) {
           let bestHit = null, bestT = 1e9;
           for (const hs of CABIN_HOTSPOTS) {
+            if (hs.requiresDecor && !hasDecor(hs.requiresDecor)) continue;
             const t = rayAABB(ray, hs.min, hs.max);
             if (t !== null && t < bestT) { bestT = t; bestHit = hs; }
           }
@@ -3112,6 +3202,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           const id = hit.hotspot.id;
           if (id === 'bed') restInCabin();
           else if (id === 'hearth') warmByHearth();
+          else if (id === 'iron_stove') useIronStove();
           else if (id === 'desk') openAIModal('live');
           else if (id === 'chest') openDrawer('bag');
           return;
@@ -3283,6 +3374,16 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
               return 0.4 + 0.6*(1 - Math.pow(1 - age/0.5, 3)) + Math.sin((age/0.5)*Math.PI)*0.25;
             };
             if (hasDecor('hearth_stone'))    queueMesh(MESH.decorHearthStone, M4.trs(wx, 0.36, wz - 0.76, 0, popFor('hearth_stone')), [1,1,1], 0.9, false);
+            if (hasDecor('iron_stove')) {
+              const stPop = popFor('iron_stove');
+              const stGlow = 0.88 + Math.sin(t * 11) * 0.14;
+              queueMesh(MESH.decorIronStove, M4.trs(wx - 0.64, 0.37, wz + 0.92, 0.42, stPop), hId === 'iron_stove' ? [1.22, 1.18, 1.06] : [1, 1, 1], stGlow);
+              // Gentle kettle steam & chimney warmth wisps rising from the stove
+              for (let i = 0; i < 2; i++) {
+                const sph = (t * 0.7 + i * 0.5) % 1;
+                queueMesh(MESH.spark, M4.trs(wx - 0.59 + Math.sin(t * 2 + i) * 0.05, 1.15 + sph * 0.42, wz + 0.95, t, 0.55 + sph * 0.65), [0.95, 0.96, 0.98], 0.32 * (1 - sph), false);
+              }
+            }
             if (hasDecor('woven_rug'))       queueMesh(MESH.decorWovenRug,    M4.trs(wx - 0.05, 0.37, wz + 0.20, 0, popFor('woven_rug')), [1,1,1], 1.0, false);
             if (hasDecor('herb_rack'))       queueMesh(MESH.decorHerbRack,    M4.trs(wx + 0.96, 0.37, wz - 0.05, -1.57, popFor('herb_rack')));
             if (hasDecor('carto_bookshelf')) queueMesh(MESH.decorBookshelf,   M4.trs(wx - 1.12, 0.37, wz + 0.62, 0, popFor('carto_bookshelf')));
@@ -3293,6 +3394,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
             if (buildModeActive && wallsCutaway && !pendingStructureId) {
               const pulse = 0.82 + Math.sin(t*5)*0.18;
+              if (!hasDecor('iron_stove'))      queueMesh(MESH.buildPad, M4.trs(wx - 0.64, 0.38, wz + 0.92), [1.0, pulse * 0.78, 0.45], 0.95, false);
               if (!hasDecor('woven_rug'))       queueMesh(MESH.buildPad, M4.trs(wx - 0.05, 0.38, wz + 0.20), [pulse, pulse, 1], 0.9, false);
               if (!hasDecor('herb_rack'))       queueMesh(MESH.buildPad, M4.trs(wx + 0.96, 0.38, wz - 0.05), [pulse, pulse, 1], 0.9, false);
               if (!hasDecor('carto_bookshelf')) queueMesh(MESH.buildPad, M4.trs(wx - 1.08, 0.38, wz + 0.62), [pulse, pulse, 1], 0.9, false);
@@ -3477,18 +3579,21 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         gl.uniform1i(loc.uShadowMap, 0);
 
         const flicker = 0.88 + Math.sin(t*11)*0.08 + Math.cos(t*17)*0.04;
-        const hearthPower = (0.75 + (state.cabin.warmth/100)*0.65)*flicker;
+        const stoveBuilt = hasDecor('iron_stove');
+        const hearthPower = (0.75 + (state.cabin.warmth/100)*0.65 + (stoveBuilt ? 0.25 : 0))*flicker;
         const lanternPower = 0.45 + curLight.winGlow*0.85;
+        const warmSpotPos = (stoveBuilt && state.meta.mode === 'cabin') ? [-0.64, 0.78, 0.92] : campfireLightPos;
+        const warmSpotPow = (stoveBuilt && state.meta.mode === 'cabin') ? 1.15 : campfireLightPower;
         gl.uniform3fv(loc.uLightPos, new Float32Array([
           0, 0.95, -0.82,
           sim.x + Math.sin(sim.facing)*0.25, 0.85, sim.z + Math.cos(sim.facing)*0.25,
-          campfireLightPos[0], campfireLightPos[1], campfireLightPos[2],
+          warmSpotPos[0], warmSpotPos[1], warmSpotPos[2],
           -TILE_SIZE, 1.15, 0
         ]));
         gl.uniform3fv(loc.uLightCol, new Float32Array([
           1.28*hearthPower, 0.68*hearthPower, 0.26*hearthPower,
           1.05*lanternPower, 0.72*lanternPower, 0.34*lanternPower,
-          1.25*campfireLightPower*flicker, 0.78*campfireLightPower*flicker, 0.34*campfireLightPower*flicker,
+          1.28*warmSpotPow*flicker, 0.74*warmSpotPow*flicker, 0.30*warmSpotPow*flicker,
           0.35, 0.64, 0.88
         ]));
 
@@ -3772,9 +3877,32 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     /* =========================================================================
        7. Modals & Event Bindings
        ========================================================================= */
+    function syncModelSelectUI(modelId) {
+      const sel = document.getElementById('selModel');
+      const row = document.getElementById('customModelRow');
+      const inp = document.getElementById('inpCustomModel');
+      const target = String(modelId || DEFAULT_GEMINI_MODEL).trim();
+      const hasOpt = [...sel.options].some(o => o.value === target && o.value !== '__custom__');
+      if (hasOpt) {
+        sel.value = target;
+        row.style.display = 'none';
+      } else {
+        sel.value = '__custom__';
+        inp.value = target;
+        row.style.display = 'block';
+      }
+    }
+    function getSelectedModelId() {
+      const selVal = document.getElementById('selModel').value;
+      if (selVal === '__custom__') {
+        return document.getElementById('inpCustomModel').value.trim() || DEFAULT_GEMINI_MODEL;
+      }
+      return selVal || DEFAULT_GEMINI_MODEL;
+    }
+
     function openAIModal(tab = 'live') {
       document.getElementById('inpApiKey').value = apiConfig.apiKey;
-      document.getElementById('selModel').value = apiConfig.model;
+      syncModelSelectUI(apiConfig.model);
       document.getElementById('chkLiveAI').checked = apiConfig.enabled;
       document.getElementById('bridgePromptOut').value = buildManualPrompt();
       document.getElementById('bridgeAudit').style.display = 'none';
@@ -3925,39 +4053,106 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); }));
 
     // Gemini Live API Settings Buttons
+    document.getElementById('selModel').addEventListener('change', e => {
+      const isCustom = e.target.value === '__custom__';
+      document.getElementById('customModelRow').style.display = isCustom ? 'block' : 'none';
+      if (isCustom) document.getElementById('inpCustomModel').focus();
+    });
+
     document.getElementById('btnSaveApi').addEventListener('click', () => {
       apiConfig.apiKey = document.getElementById('inpApiKey').value.trim();
-      apiConfig.model = document.getElementById('selModel').value;
+      apiConfig.model = getSelectedModelId();
       apiConfig.enabled = document.getElementById('chkLiveAI').checked && Boolean(apiConfig.apiKey);
       saveApiConfig();
       renderUI();
       document.getElementById('modalAI').classList.remove('open');
       showToast(apiConfig.enabled ? `✨ 已啟用 Gemini 即時演算（${apiConfig.model}）！` : '已儲存設定（目前使用本地模擬 DM）。');
     });
+
     document.getElementById('btnClearApiKey').addEventListener('click', () => {
-      apiConfig = { apiKey: '', model: 'gemini-2.5-flash', enabled: false };
+      apiConfig = { apiKey: '', model: DEFAULT_GEMINI_MODEL, enabled: false };
       document.getElementById('inpApiKey').value = '';
+      syncModelSelectUI(DEFAULT_GEMINI_MODEL);
       document.getElementById('chkLiveAI').checked = false;
       saveApiConfig(); renderUI(); showToast('已清除本機儲存的 API Key。');
     });
+
+    document.getElementById('btnFetchModels').addEventListener('click', async () => {
+      const key = document.getElementById('inpApiKey').value.trim();
+      const box = document.getElementById('apiTestStatus');
+      box.style.display = 'block';
+      if (!key) { box.className = 'audit-panel err'; box.textContent = '請先輸入 Gemini API Key，才能查詢你的帳號目前可用的最新模型清單。'; return; }
+      box.className = 'audit-panel warn';
+      box.textContent = '⏳ 正在向 Google API 查詢最新可用模型清單...';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}&pageSize=100`);
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => null);
+          throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const excluded = /(embedding|tts|image|imagen|veo|video|live|transcribe|aqa|bison|gecko|lyria|robotics|omni|decision)/i;
+        const models = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => ({ id: String(m.name || '').replace(/^models\//, ''), display: m.displayName || '' }))
+          .filter(m => /^gemini-/i.test(m.id) && !excluded.test(m.id));
+        if (!models.length) throw new Error('未回傳支援文字生成的 Gemini 模型。');
+
+        const score = id => {
+          if (/^gemini-4-hydrogen/i.test(id)) return 100;
+          if (/^gemini-4-neon/i.test(id)) return 96;
+          if (/^gemini-4-carbon/i.test(id)) return 94;
+          if (/^gemini-4/i.test(id)) return 90;
+          if (/^gemini-3\.8/i.test(id)) return 84;
+          if (/^gemini-3\.6/i.test(id)) return 80;
+          if (/^gemini-3\.5/i.test(id)) return 76;
+          if (/^gemini-3/i.test(id)) return 70;
+          if (/^gemini-2\.5/i.test(id)) return 50;
+          return 30;
+        };
+        models.sort((a, b) => score(b.id) - score(a.id) || b.id.localeCompare(a.id));
+
+        const prevModel = getSelectedModelId();
+        const sel = document.getElementById('selModel');
+        sel.innerHTML = models.map(m => `<option value="${esc(m.id)}">${esc(m.id)}${m.display ? `（${esc(m.display)}）` : ''}</option>`).join('')
+          + '<option value="__custom__">✏️ 手動輸入自訂模型 ID...</option>';
+        syncModelSelectUI(models.some(m => m.id === prevModel) ? prevModel : models[0].id);
+
+        box.className = 'audit-panel ok';
+        box.innerHTML = `<strong>✅ 已同步 ${models.length} 個最新可用模型！</strong> 已自動為你挑選 <code>${esc(getSelectedModelId())}</code>，可按「🔌 測試 API 連線」確認。`;
+      } catch (err) {
+        box.className = 'audit-panel err';
+        box.innerHTML = `<strong>❌ 無法載入模型清單</strong>：${esc(err.message)}`;
+      }
+    });
+
     document.getElementById('btnTestApi').addEventListener('click', async () => {
       const key = document.getElementById('inpApiKey').value.trim();
-      const model = document.getElementById('selModel').value;
+      const model = getSelectedModelId();
       const box = document.getElementById('apiTestStatus');
       box.style.display = 'block';
       if (!key) { box.className = 'audit-panel err'; box.textContent = '請先輸入 Gemini API Key。'; return; }
       box.className = 'audit-panel warn'; box.textContent = `⏳ 正在測試連線至 ${model}...`;
+      const t0 = performance.now();
       try {
+        const reqBody = { contents: [{ role: 'user', parts: [{ text: '回覆 OK 兩字即可' }] }] };
+        if (/^gemini-(?:3|4)/i.test(model)) {
+          reqBody.generationConfig = { thinkingConfig: { thinkingLevel: 'low' } };
+        }
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '回覆 OK 兩字即可' }] }] })
+          body: JSON.stringify(reqBody)
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => null);
+          throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+        }
+        const ms = Math.round(performance.now() - t0);
         box.className = 'audit-panel ok';
-        box.innerHTML = `<strong>✅ 連線成功！</strong> 已確認 <code>${esc(model)}</code> 可正常呼叫，勾選上方「啟用 Gemini 即時演算模式」並儲存即可開玩！`;
+        box.innerHTML = `<strong>✅ 連線成功（${ms} ms）！</strong> 已確認 <code>${esc(model)}</code> 可正常呼叫，勾選上方「啟用 Gemini 即時演算模式」並儲存即可開玩！`;
       } catch (err) {
         box.className = 'audit-panel err';
-        box.innerHTML = `<strong>❌ 連線失敗</strong>：${esc(err.message)}（請確認 Key 權限或所處環境網路設定）`;
+        box.innerHTML = `<strong>❌ 連線失敗</strong>：${esc(err.message)}（建議點「🔄 同步最新模型清單」抓取你帳號當下支援的最新模型）`;
       }
     });
 
