@@ -221,15 +221,36 @@
     /* Bottom-Right Build & Inspector Drawer */
     .drawer-dock {
       position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20;
-      width: min(375px, calc(100vw - 24px)); background: var(--glass-bg); border: 1px solid var(--border-strong);
+      width: min(414px, calc(100vw - 24px)); background: var(--glass-bg); border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-hud); overflow: hidden; display: none; flex-direction: column; max-height: 60vh;
+      box-shadow: var(--shadow-hud); overflow: hidden; display: none; flex-direction: column; max-height: 68vh;
     }
     .drawer-dock.open { display: flex; }
     .drawer-tabs { display: flex; border-bottom: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.04); }
-    .drawer-tab { flex: 1; min-height: 40px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px; }
+    .drawer-tab { flex: 1; min-height: 40px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 4px 2px; white-space: nowrap; }
     .drawer-tab.active { color: var(--amber-ink); border-bottom-color: var(--amber); background: rgba(255, 255, 255, 0.05); }
     .drawer-content { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+
+    /* Create-a-Sim (Avatar Studio) Controls */
+    .cas-section { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-soft); }
+    .cas-label { font-size: 12px; font-weight: 700; color: var(--amber-ink); display: flex; align-items: center; justify-content: space-between; }
+    .cas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .cas-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cas-pill {
+      min-height: 34px; padding: 5px 6px; border-radius: 8px;
+      border: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.045);
+      color: var(--ink-primary); font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: center; transition: all 0.14s ease;
+    }
+    .cas-pill:hover { border-color: var(--amber); background: rgba(223, 142, 59, 0.14); }
+    .cas-pill.active { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-ink); box-shadow: inset 0 0 0 1px rgba(223, 142, 59, 0.35); }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .swatch-btn {
+      width: 24px; height: 24px; border-radius: 999px; cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.22); padding: 0; transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
+    .swatch-btn.active { border-color: #ffffff; transform: scale(1.16); box-shadow: 0 0 0 2px var(--amber); }
 
     .row-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-soft); }
     .row-card .rc-title { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -312,6 +333,7 @@
       </div>
 
       <div class="hud-pill toolbar-group">
+        <button id="btnToggleAvatar" class="btn" type="button" title="模擬市民：自訂角色性別、髮型、服飾與配色">👤 造型</button>
         <button id="btnToggleCabinBuild" class="btn" type="button" title="模擬市民：小屋內部 3D 傢俱佈置">🪑 小屋佈置</button>
         <button id="btnToggleCityBuild" class="btn btn-sage" type="button" title="模擬城市：在荒野地塊蓋營火、瞭望塔、農田與驛站">🏗️ 荒野建設</button>
         <button id="btnToggleBag" class="btn" type="button" title="背包、因果標籤與冒險日誌">🎒 背包/因果</button>
@@ -358,15 +380,16 @@
       <div id="storyBody" class="story-body"></div>
     </section>
 
-    <!-- Bottom-Right Sims & SimCity Build / Bag / World Drawer -->
-    <aside id="drawerDock" class="drawer-dock" aria-label="建造、背包與因果抽屜">
+    <!-- Bottom-Right Sims & SimCity Build / Avatar / Bag / World Drawer -->
+    <aside id="drawerDock" class="drawer-dock" aria-label="角色造型、建造、背包與因果抽屜">
       <div class="drawer-tabs">
+        <button class="drawer-tab" data-dtab="avatar" type="button">👤 造型</button>
         <button class="drawer-tab active" data-dtab="cabin_build" type="button">🪑 小屋</button>
         <button class="drawer-tab" data-dtab="city_build" type="button">🏗️ 聚落</button>
         <button class="drawer-tab" data-dtab="bag" type="button">🎒 背包</button>
         <button class="drawer-tab" data-dtab="world" type="button">🦋 因果</button>
         <button class="drawer-tab" data-dtab="journal" type="button">📖 日誌</button>
-        <button id="btnCloseDrawer" class="drawer-tab" style="flex:0 0 34px;" type="button">✕</button>
+        <button id="btnCloseDrawer" class="drawer-tab" style="flex:0 0 32px;" type="button">✕</button>
       </div>
       <div id="drawerContent" class="drawer-content"></div>
     </aside>
@@ -693,10 +716,94 @@
       floating_lanterns: '荒野漂浮天燈'
     };
 
+    // Sims-Style 3D Character Customization Catalog
+    const AVATAR_CATALOG = {
+      genders: [
+        { id: 'female',  label: '♀ 女性' },
+        { id: 'male',    label: '♂ 男性' },
+        { id: 'neutral', label: '✦ 中性' }
+      ],
+      outfits: [
+        { id: 'ranger_coat',  label: '🧥 遊俠大衣' },
+        { id: 'dress_cloak',  label: '👗 旅人洋裝' },
+        { id: 'tunic_vest',   label: '🦺 森林背心' },
+        { id: 'mage_robe',    label: '🔮 星辰法袍' },
+        { id: 'noble_jacket', label: '🎩 學院外套' }
+      ],
+      hairs: [
+        { id: 'long_wave',  label: '波浪長髮' },
+        { id: 'bob_cut',    label: '氣質鮑伯' },
+        { id: 'ponytail',   label: '活力馬尾' },
+        { id: 'twin_buns',  label: '雙丸子頭' },
+        { id: 'short_crop', label: '俐落短髮' },
+        { id: 'spiky',      label: '率性微翹' }
+      ],
+      hats: [
+        { id: 'none',         label: '無帽露髮' },
+        { id: 'explorer',     label: '🤠 探險帽' },
+        { id: 'beret',        label: '🎨 貝雷帽' },
+        { id: 'wizard',       label: '🧙 法師帽' },
+        { id: 'ribbon',       label: '🎀 蝴蝶結' },
+        { id: 'flower_crown', label: '🌸 花環' }
+      ],
+      accessories: [
+        { id: 'backpack', label: '🎒 旅人背包' },
+        { id: 'cape',     label: '🦸 飄逸披風' },
+        { id: 'satchel',  label: '👜 皮革側包' },
+        { id: 'none',     label: '✨ 輕裝' }
+      ],
+      skins: ['#f8dcc8', '#f2c8a8', '#e2ae86', '#c68b5e', '#9a6340', '#6d452c'],
+      hairColors: ['#2a2320', '#5a3a26', '#9a542f', '#d9b26a', '#cbd3df', '#d9899f', '#354d7c', '#3d6954'],
+      outfitColors: ['#3d756b', '#a84448', '#485b86', '#7b5486', '#c57f3d', '#4c6d45', '#d9ccb8', '#33363e'],
+      accentColors: ['#e0a146', '#d8667a', '#6eb8e5', '#68b684', '#f2e8d8', '#a36841'],
+      presets: [
+        { label: '🌲 女遊俠', avatar: { gender: 'female', outfit: 'ranger_coat', hair: 'ponytail', hat: 'explorer', accessory: 'backpack', skin: '#f2c8a8', hairColor: '#5a3a26', outfitColor: '#3d756b', accentColor: '#e0a146' } },
+        { label: '🌸 花環少女', avatar: { gender: 'female', outfit: 'dress_cloak', hair: 'long_wave', hat: 'flower_crown', accessory: 'satchel', skin: '#f8dcc8', hairColor: '#d9b26a', outfitColor: '#a84448', accentColor: '#f2e8d8' } },
+        { label: '🧙 星辰法師', avatar: { gender: 'male', outfit: 'mage_robe', hair: 'short_crop', hat: 'wizard', accessory: 'cape', skin: '#f2c8a8', hairColor: '#cbd3df', outfitColor: '#485b86', accentColor: '#e0a146' } },
+        { label: '🎩 學院紳士', avatar: { gender: 'male', outfit: 'noble_jacket', hair: 'spiky', hat: 'beret', accessory: 'satchel', skin: '#e2ae86', hairColor: '#2a2320', outfitColor: '#33363e', accentColor: '#d8667a' } }
+      ]
+    };
+
+    const DEFAULT_AVATAR = {
+      name: '邊境旅人',
+      gender: 'female',
+      outfit: 'ranger_coat',
+      hair: 'ponytail',
+      hat: 'explorer',
+      accessory: 'backpack',
+      skin: '#f2c8a8',
+      hairColor: '#5a3a26',
+      outfitColor: '#3d756b',
+      accentColor: '#e0a146'
+    };
+
+    function normalizeAvatar(raw) {
+      const a = (raw && typeof raw === 'object') ? raw : {};
+      const pick = (list, val, fb) => list.some(x => x.id === val) ? val : fb;
+      const pickHex = (val, fb) => (typeof val === 'string' && /^#[0-9a-f]{6}$/i.test(val.trim())) ? val.trim() : fb;
+      return {
+        name: (typeof a.name === 'string' && a.name.trim()) ? a.name.trim().slice(0, 18) : DEFAULT_AVATAR.name,
+        gender: pick(AVATAR_CATALOG.genders, a.gender, DEFAULT_AVATAR.gender),
+        outfit: pick(AVATAR_CATALOG.outfits, a.outfit, DEFAULT_AVATAR.outfit),
+        hair: pick(AVATAR_CATALOG.hairs, a.hair, DEFAULT_AVATAR.hair),
+        hat: pick(AVATAR_CATALOG.hats, a.hat, DEFAULT_AVATAR.hat),
+        accessory: pick(AVATAR_CATALOG.accessories, a.accessory, DEFAULT_AVATAR.accessory),
+        skin: pickHex(a.skin, DEFAULT_AVATAR.skin),
+        hairColor: pickHex(a.hairColor, DEFAULT_AVATAR.hairColor),
+        outfitColor: pickHex(a.outfitColor, DEFAULT_AVATAR.outfitColor),
+        accentColor: pickHex(a.accentColor, DEFAULT_AVATAR.accentColor)
+      };
+    }
+    function ensureAvatar(st) {
+      if (!st.player) return DEFAULT_AVATAR;
+      st.player.avatar = normalizeAvatar(st.player.avatar);
+      return st.player.avatar;
+    }
+
     function createInitialState() {
       return {
         meta: { schemaVersion: SCHEMA_VERSION, saveId: 'frontier3d2-' + Math.random().toString(36).slice(2, 7), updatedAt: new Date().toISOString(), mode: 'cabin', day: 1, phaseIndex: 0 },
-        player: { hp: 100, hpMax: 100, stamina: 100, staminaMax: 100, sanity: 100, sanityMax: 100, pos: { x: 0, y: 0 }, statusEffects: [] },
+        player: { hp: 100, hpMax: 100, stamina: 100, staminaMax: 100, sanity: 100, sanityMax: 100, pos: { x: 0, y: 0 }, statusEffects: [], avatar: deepClone(DEFAULT_AVATAR) },
         inventory: [
           { id: 'torch',     name: '松脂火把', qty: 2, tag: 'light',    desc: '驅散迷霧與寒意，探險時提供關鍵優勢' },
           { id: 'ration',    name: '風乾肉條', qty: 3, tag: 'food',     desc: '可使用：體力 +25、生命 +5' },
@@ -722,7 +829,8 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createInitialState();
         const p = JSON.parse(raw);
-        return (p && p.meta && p.player && p.map) ? p : createInitialState();
+        if (p && p.meta && p.player && p.map) { ensureAvatar(p); return p; }
+        return createInitialState();
       } catch { return createInitialState(); }
     })();
 
@@ -841,6 +949,7 @@
         if (!opts.skipUndo) pushUndoSnapshot();
         cancelFrontierPlacement();
         state = cloudSave;
+        ensureAvatar(state);
         cloudConfig.lastCloudUpdatedAt = cloudUpdatedAt || cloudSave.meta.updatedAt || '';
         saveCloudConfig();
         pendingCloudConflict = null;
@@ -852,6 +961,7 @@
           narrative: `已成功讀取雲端存檔（槽位「${cloudConfig.slotId}」，最後更新：${formatTime(cloudConfig.lastCloudUpdatedAt)}）。你可以直接從這裡接續探險與聚落建設！`,
           callbackNotice: null, lastDeltaPills: [], choices: []
         };
+        World3D.rebuildAvatar(state.player.avatar);
         World3D.snapCharacterTo(p.pos.x, p.pos.y);
         World3D.focusOnTile(p.pos.x, p.pos.y, state.meta.mode === 'cabin');
         saveState({ skipCloud: true, preserveTimestamp: true });
@@ -1367,10 +1477,13 @@
           localMap3x3[k] = { biome: t.biome, name: t.name, structure: t.structure || null, landmark3d: t.landmark3d || 'none', note: t.note };
         }
       }
+      const av = ensureAvatar(state);
+      const findLbl = (list, id) => (list.find(x => x.id === id)?.label || id);
+      const avatarSummary = `${av.name}（${findLbl(AVATAR_CATALOG.genders, av.gender)} · ${findLbl(AVATAR_CATALOG.outfits, av.outfit)} · ${findLbl(AVATAR_CATALOG.hairs, av.hair)} · ${findLbl(AVATAR_CATALOG.hats, av.hat)}）`;
       const activeWorldTags = state.worldTags.filter(t => !t.resolved).sort((a, b) => (b.weight + Math.random()) - (a.weight + Math.random())).slice(0, 3);
       return {
         meta: { day: state.meta.day, phase: PHASES[state.meta.phaseIndex], mode: state.meta.mode },
-        player: state.player,
+        player: { hp: state.player.hp, stamina: state.player.stamina, sanity: state.player.sanity, pos: state.player.pos, appearance: avatarSummary },
         inventory: state.inventory.map(i => ({ id: i.id, name: i.name, qty: i.qty, tag: i.tag })),
         cabinDecor: state.cabin.decor.map(d => d.name),
         settlementSummary: getGlobalBuffs(state),
@@ -1946,7 +2059,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       cancelFrontierPlacement();
       const prev = undoStack.pop();
       state = prev.state; currentScene = prev.scene;
+      ensureAvatar(state);
       try { localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack)); } catch {}
+      World3D.rebuildAvatar(state.player.avatar, false);
       World3D.snapCharacterTo(state.player.pos.x, state.player.pos.y);
       World3D.focusOnTile(state.player.pos.x, state.player.pos.y, state.meta.mode === 'cabin');
       saveState(); renderUI(); showToast('已復原至上一步狀態。');
@@ -2307,10 +2422,6 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         // Cozy Corner Potted Fern inside cabin
         mb.addCylinder(-1.05, 0.48, 0.98, 0.10, 0.13, 0.22, 6, [0.64, 0.36, 0.24]);
         mb.addOcta(-1.05, 0.68, 0.98, 0.18, 0.18, 0.18, [0.24, 0.56, 0.32]);
-        // Porch awning + posts
-        mb.addBox(-0.64, 0.86, 1.78, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
-        mb.addBox( 0.64, 0.86, 1.78, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
-        mb.addBox( 0.0,  1.48, 1.62, 1.56, 0.10, 0.54, [0.50, 0.26, 0.20]);
         return mb.upload();
       })();
 
@@ -2325,6 +2436,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         mb.addBox( 0.82, 1.05, 1.25, 0.42, 0.42, 0.17, [0.98, 0.80, 0.44], 0.95);
         mb.addBox( 1.32, 1.05, 0.0,  0.17, 0.46, 0.56, [0.98, 0.80, 0.44], 0.95);
         mb.addGableRoof(0, 1.70, 0, 3.36, 1.16, 3.00, [0.56, 0.27, 0.21]);
+        // Porch awning + posts (hidden cleanly in cutaway mode)
+        mb.addBox(-0.64, 0.86, 1.78, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
+        mb.addBox( 0.64, 0.86, 1.78, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
+        mb.addBox( 0.0,  1.48, 1.62, 1.56, 0.10, 0.54, [0.50, 0.26, 0.20]);
         return mb.upload();
       })();
 
@@ -2577,17 +2692,268 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         mb.addOcta( 0.74, 0.38, -0.45, 0.78, 0.36, 0.78, [0.68, 0.73, 0.78], 0.10);
         return mb.upload();
       })();
-      MESH.simBody = (() => {
+      // Dynamic Create-a-Sim 3D Character Builder (gender, 5 outfits, 6 hairstyles, 6 hats, 4 accessories, custom colors)
+      function tintCol(rgb, factor) {
+        return [clamp(rgb[0]*factor, 0, 1), clamp(rgb[1]*factor, 0, 1), clamp(rgb[2]*factor, 0, 1)];
+      }
+      function mixCol(a, b, t) {
+        return [a[0]*(1-t)+b[0]*t, a[1]*(1-t)+b[1]*t, a[2]*(1-t)+b[2]*t];
+      }
+      function disposeMesh(m) {
+        if (m && m.vbo) { try { gl.deleteBuffer(m.vbo); } catch {} }
+      }
+
+      let avatarMetrics = { shoulderX: 0.185, legX: 0.088, hatTopY: 1.56 };
+      let avatarPopTime = -9;
+
+      function buildAvatarMeshes(rawAv) {
+        const av = normalizeAvatar(rawAv);
+        const skin = hexToRgb(av.skin) || [0.95, 0.78, 0.66];
+        const hair = hexToRgb(av.hairColor) || [0.35, 0.23, 0.15];
+        const hairDark = tintCol(hair, 0.78);
+        const outfit = hexToRgb(av.outfitColor) || [0.24, 0.46, 0.42];
+        const outfitDark = tintCol(outfit, 0.72);
+        const outfitLight = mixCol(outfit, [1, 1, 1], 0.22);
+        const accent = hexToRgb(av.accentColor) || [0.88, 0.63, 0.27];
+        const accentDark = tintCol(accent, 0.72);
+        const ivory = [0.95, 0.92, 0.85];
+        const leather = [0.42, 0.27, 0.17];
+        const pantsCol = av.outfit === 'dress_cloak' ? [0.22, 0.20, 0.24] : (av.outfit === 'mage_robe' ? outfitDark : tintCol(outfitDark, 0.65));
+        const bootCol = mixCol(leather, accentDark, 0.22);
+
+        const isFemale = av.gender === 'female';
+        const isMale = av.gender === 'male';
+        const wS = isMale ? 1.12 : (isFemale ? 0.90 : 1.00);
+        const shoulderX = isMale ? 0.215 : (isFemale ? 0.172 : 0.192);
+        const legX = isMale ? 0.095 : (isFemale ? 0.078 : 0.086);
+        const legW = isMale ? 0.106 : (isFemale ? 0.086 : 0.095);
+        avatarMetrics = { shoulderX, legX, hatTopY: av.hat === 'wizard' ? 1.82 : (av.hat === 'explorer' ? 1.66 : 1.58) };
+
+        // 1. Main Body + Outfit + Head + Face + Hair + Hat + Back Accessory
         const mb = new MeshBuilder();
-        mb.addCylinder(0, 0.48, 0, 0.24, 0.16, 0.44, 7, [0.24, 0.46, 0.42]);
-        mb.addBox(0, 0.52, -0.18, 0.26, 0.28, 0.14, [0.54, 0.34, 0.20]);
-        mb.addBox(0, 0.84, 0, 0.26, 0.26, 0.26, [0.95, 0.80, 0.66]);
-        mb.addCylinder(0, 1.00, 0, 0.30, 0.28, 0.05, 8, [0.44, 0.30, 0.18]);
-        mb.addCylinder(0, 1.11, 0, 0.18, 0.12, 0.18, 8, [0.48, 0.33, 0.20]);
-        mb.addBox(0.26, 0.46, 0.16, 0.11, 0.15, 0.11, [1.0, 0.82, 0.38], 1.0, 0, 2);
-        return mb.upload();
-      })();
-      MESH.simLeg = (() => { const mb = new MeshBuilder(); mb.addBox(0, -0.14, 0, 0.10, 0.28, 0.11, [0.30, 0.24, 0.20]); return mb.upload(); })();
+
+        // Neck
+        mb.addCylinder(0, 0.73, 0, 0.062, 0.062, 0.08, 6, skin);
+
+        // --- 5 Distinct 3D Outfits ---
+        if (av.outfit === 'dress_cloak') {
+          // Bell skirt + lace hem + fitted bodice + waist sash + shoulder capelet
+          mb.addCylinder(0, 0.37, 0, 0.30*wS, 0.145*wS, 0.30, 10, outfit);
+          mb.addCylinder(0, 0.23, 0, 0.308*wS, 0.295*wS, 0.036, 10, ivory);
+          mb.addCylinder(0, 0.57, 0, 0.145*wS, 0.155*wS, 0.19, 8, outfitLight);
+          mb.addCylinder(0, 0.50, 0, 0.162*wS, 0.162*wS, 0.046, 8, accent);
+          mb.addCylinder(0, 0.65, 0, 0.245*wS, 0.140*wS, 0.11, 10, outfitDark);
+          mb.addBox(0, 0.63, 0.185*wS, 0.085, 0.048, 0.035, accent, 0, 0, 2);
+        } else if (av.outfit === 'tunic_vest') {
+          // Cream shirt + layered vest + utility belt & side pouch
+          mb.addBox(0, 0.50, 0, 0.30*wS, 0.38, 0.20*wS, ivory);
+          mb.addBox(-0.105*wS, 0.51, 0.015, 0.11*wS, 0.35, 0.22*wS, outfit);
+          mb.addBox( 0.105*wS, 0.51, 0.015, 0.11*wS, 0.35, 0.22*wS, outfit);
+          mb.addBox(0, 0.51, -0.055*wS, 0.305*wS, 0.35, 0.11*wS, outfit);
+          mb.addCylinder(0, 0.36, 0, 0.195*wS, 0.195*wS, 0.055, 8, leather);
+          mb.addBox(0, 0.36, 0.192*wS, 0.068, 0.062, 0.028, accent, 0, 0, 2);
+          mb.addBox(-0.175*wS, 0.34, 0.04, 0.075, 0.095, 0.09, leather);
+        } else if (av.outfit === 'mage_robe') {
+          // Sweeping robe + embroidered vertical stole + mystic mantle + glowing star brooch
+          mb.addCylinder(0, 0.44, 0, 0.275*wS, 0.160*wS, 0.50, 10, outfit);
+          mb.addCylinder(0, 0.20, 0, 0.282*wS, 0.272*wS, 0.038, 10, accent, 0.10, 2);
+          mb.addBox(0, 0.45, 0.175*wS, 0.076, 0.44, 0.05, accent, 0.12, 0, 2);
+          mb.addCylinder(0, 0.66, 0, 0.255*wS, 0.145*wS, 0.10, 10, outfitDark);
+          mb.addOcta(0, 0.63, 0.195*wS, 0.042, 0.052, 0.032, accent, 0.85, 2);
+        } else if (av.outfit === 'noble_jacket') {
+          // Double-breasted academy jacket + crisp shirt & cravat + epaulets + brass buttons
+          mb.addBox(0, 0.50, 0, 0.32*wS, 0.41, 0.22*wS, outfit);
+          mb.addBox(0, 0.57, 0.114*wS, 0.095, 0.20, 0.024, ivory);
+          mb.addBox(0, 0.56, 0.128*wS, 0.040, 0.15, 0.022, accent);
+          mb.addBox(-0.072*wS, 0.53, 0.118*wS, 0.026, 0.026, 0.02, accent, 0, 0, 2);
+          mb.addBox( 0.072*wS, 0.53, 0.118*wS, 0.026, 0.026, 0.02, accent, 0, 0, 2);
+          mb.addBox(-0.072*wS, 0.44, 0.118*wS, 0.026, 0.026, 0.02, accent, 0, 0, 2);
+          mb.addBox( 0.072*wS, 0.44, 0.118*wS, 0.026, 0.026, 0.02, accent, 0, 0, 2);
+          mb.addBox(-0.165*wS, 0.695, 0, 0.076, 0.034, 0.14, accent, 0, 0, 2);
+          mb.addBox( 0.165*wS, 0.695, 0, 0.076, 0.034, 0.14, accent, 0, 0, 2);
+        } else {
+          // Default: ranger_coat (long coat + inner lapel + belt + scarf collar)
+          mb.addCylinder(0, 0.48, 0, 0.235*wS, 0.168*wS, 0.44, 8, outfit);
+          mb.addBox(0, 0.55, 0.142*wS, 0.11*wS, 0.22, 0.04, ivory);
+          mb.addCylinder(0, 0.42, 0, 0.212*wS, 0.212*wS, 0.055, 8, leather);
+          mb.addBox(0, 0.42, 0.208*wS, 0.068, 0.060, 0.030, accent, 0, 0, 2);
+          mb.addCylinder(0, 0.685, 0, 0.155*wS, 0.162*wS, 0.068, 8, accent);
+          mb.addBox(0.055, 0.60, 0.168*wS, 0.065, 0.13, 0.035, accentDark);
+        }
+
+        // --- Head & Cute Face (+Z is front) ---
+        const headW = isMale ? 0.272 : (isFemale ? 0.256 : 0.264);
+        const headH = isMale ? 0.264 : 0.256;
+        const headY = 0.875;
+        mb.addBox(0, headY, 0, headW, headH, 0.258, skin);
+        // Subtle ears
+        mb.addBox(-headW*0.52, headY - 0.01, -0.01, 0.038, 0.064, 0.052, tintCol(skin, 0.94));
+        mb.addBox( headW*0.52, headY - 0.01, -0.01, 0.038, 0.064, 0.052, tintCol(skin, 0.94));
+        // Expressive eyes + shine
+        const eyeCol = [0.14, 0.11, 0.10];
+        mb.addBox(-0.060, headY + 0.008, 0.132, 0.034, isFemale ? 0.046 : 0.038, 0.016, eyeCol);
+        mb.addBox( 0.060, headY + 0.008, 0.132, 0.034, isFemale ? 0.046 : 0.038, 0.016, eyeCol);
+        mb.addBox(-0.053, headY + 0.020, 0.141, 0.013, 0.013, 0.008, [0.98, 0.98, 1.0], 0.35);
+        mb.addBox( 0.067, headY + 0.020, 0.141, 0.013, 0.013, 0.008, [0.98, 0.98, 1.0], 0.35);
+        if (isMale) {
+          // Defined brows
+          mb.addBox(-0.060, headY + 0.046, 0.134, 0.048, 0.015, 0.014, hairDark);
+          mb.addBox( 0.060, headY + 0.046, 0.134, 0.048, 0.015, 0.014, hairDark);
+        } else {
+          // Soft rosy cheeks + delicate lashes
+          const blush = mixCol(skin, [0.96, 0.56, 0.56], 0.42);
+          mb.addBox(-0.090, headY - 0.030, 0.132, 0.038, 0.022, 0.012, blush);
+          mb.addBox( 0.090, headY - 0.030, 0.132, 0.038, 0.022, 0.012, blush);
+        }
+
+        // --- 6 Distinct 3D Hairstyles ---
+        const fullHat = (av.hat === 'explorer' || av.hat === 'wizard');
+        // Crown & back hair base
+        mb.addBox(0, headY + (fullHat ? 0.095 : 0.112), -0.010, headW + 0.034, fullHat ? 0.075 : 0.115, 0.290, hair);
+        mb.addBox(0, headY + 0.015, -0.136, headW + 0.030, 0.245, 0.055, hairDark);
+        // Side temples
+        mb.addBox(-headW*0.535, headY + 0.035, -0.02, 0.042, 0.16, 0.22, hair);
+        mb.addBox( headW*0.535, headY + 0.035, -0.02, 0.042, 0.16, 0.22, hair);
+        // Front bangs
+        mb.addBox(0, headY + 0.092, 0.134, headW + 0.018, 0.062, 0.036, hair);
+
+        if (av.hair === 'long_wave') {
+          mb.addBox(0, headY - 0.19, -0.145, headW + 0.036, 0.36, 0.088, hair);
+          mb.addBox(0, headY - 0.34, -0.160, headW + 0.068, 0.16, 0.095, hairDark);
+          mb.addBox(-headW*0.52, headY - 0.11, 0.045, 0.052, 0.24, 0.075, hair);
+          mb.addBox( headW*0.52, headY - 0.11, 0.045, 0.052, 0.24, 0.075, hair);
+        } else if (av.hair === 'bob_cut') {
+          mb.addBox(-headW*0.55, headY - 0.055, 0.005, 0.058, 0.22, 0.245, hair);
+          mb.addBox( headW*0.55, headY - 0.055, 0.005, 0.058, 0.22, 0.245, hair);
+          mb.addBox(0, headY - 0.095, -0.142, headW + 0.052, 0.16, 0.072, hairDark);
+        } else if (av.hair === 'ponytail') {
+          mb.addCylinder(0, headY + 0.065, -0.175, 0.042, 0.042, 0.045, 6, accent, 0, 2);
+          mb.addBox(0, headY - 0.045, -0.228, 0.118, 0.27, 0.105, hair);
+          mb.addOcta(0, headY - 0.205, -0.238, 0.068, 0.095, 0.065, hairDark);
+          mb.addBox(-headW*0.50, headY - 0.05, 0.06, 0.040, 0.13, 0.055, hair);
+          mb.addBox( headW*0.50, headY - 0.05, 0.06, 0.040, 0.13, 0.055, hair);
+        } else if (av.hair === 'twin_buns') {
+          if (av.hat === 'none') {
+            mb.addOcta(-0.185, headY + 0.125, -0.02, 0.086, 0.086, 0.086, hair);
+            mb.addOcta( 0.185, headY + 0.125, -0.02, 0.086, 0.086, 0.086, hair);
+            mb.addCylinder(-0.160, headY + 0.095, -0.02, 0.062, 0.062, 0.028, 8, accent, 0, 2);
+            mb.addCylinder( 0.160, headY + 0.095, -0.02, 0.062, 0.062, 0.028, 8, accent, 0, 2);
+          } else {
+            mb.addOcta(-0.215, headY + 0.045, -0.06, 0.076, 0.076, 0.076, hair);
+            mb.addOcta( 0.215, headY + 0.045, -0.06, 0.076, 0.076, 0.076, hair);
+            mb.addCylinder(-0.188, headY + 0.040, -0.055, 0.052, 0.052, 0.024, 8, accent, 0, 2);
+            mb.addCylinder( 0.188, headY + 0.040, -0.055, 0.052, 0.052, 0.024, 8, accent, 0, 2);
+          }
+          mb.addBox(-headW*0.51, headY - 0.06, 0.05, 0.042, 0.14, 0.06, hair);
+          mb.addBox( headW*0.51, headY - 0.06, 0.05, 0.042, 0.14, 0.06, hair);
+        } else if (av.hair === 'spiky') {
+          if (!fullHat) {
+            mb.addOcta(0, headY + 0.20, 0.05, 0.075, 0.10, 0.08, hair);
+            mb.addOcta(-0.10, headY + 0.18, 0.02, 0.065, 0.085, 0.07, hairDark);
+            mb.addOcta( 0.10, headY + 0.18, -0.02, 0.065, 0.085, 0.07, hairDark);
+            mb.addOcta(0, headY + 0.18, -0.09, 0.08, 0.085, 0.075, hair);
+          }
+          mb.addBox(-0.07, headY + 0.078, 0.140, 0.065, 0.055, 0.032, hairDark);
+          mb.addBox( 0.07, headY + 0.085, 0.140, 0.065, 0.045, 0.032, hair);
+        } else {
+          // short_crop: clean tapered layered bangs
+          mb.addBox(-0.05, headY + 0.082, 0.138, 0.10, 0.048, 0.030, hairDark);
+        }
+
+        // --- 6 Distinct 3D Hats / Headwear ---
+        if (av.hat === 'explorer') {
+          mb.addCylinder(0, headY + 0.145, 0, 0.32, 0.30, 0.046, 10, leather);
+          mb.addCylinder(0, headY + 0.190, 0, 0.195, 0.185, 0.048, 10, accent);
+          mb.addCylinder(0, headY + 0.265, 0, 0.185, 0.125, 0.135, 10, tintCol(leather, 1.12));
+        } else if (av.hat === 'beret') {
+          mb.addCylinder(0.025, headY + 0.175, -0.015, 0.225, 0.195, 0.075, 10, accentDark);
+          mb.addCylinder(0.030, headY + 0.220, -0.015, 0.022, 0.016, 0.048, 6, outfitDark);
+        } else if (av.hat === 'wizard') {
+          mb.addCylinder(0, headY + 0.145, 0, 0.35, 0.32, 0.045, 10, outfitDark);
+          mb.addCylinder(0, headY + 0.190, 0, 0.195, 0.175, 0.052, 10, accent, 0.18, 2);
+          mb.addCylinder(0, headY + 0.295, -0.01, 0.175, 0.082, 0.175, 9, outfit);
+          mb.addCylinder(0, headY + 0.435, -0.035, 0.082, 0.012, 0.14, 8, outfitLight);
+        } else if (av.hat === 'ribbon') {
+          mb.addBox(0, headY + 0.168, 0.02, 0.27, 0.030, 0.045, accent);
+          mb.addBox(-0.085, headY + 0.205, 0.035, 0.095, 0.068, 0.038, accent, 0, 0.22);
+          mb.addBox( 0.085, headY + 0.205, 0.035, 0.095, 0.068, 0.038, accent, 0, -0.22);
+          mb.addBox(0, headY + 0.200, 0.045, 0.048, 0.046, 0.042, ivory);
+        } else if (av.hat === 'flower_crown') {
+          mb.addCylinder(0, headY + 0.152, 0, 0.178, 0.178, 0.038, 10, [0.30, 0.56, 0.32]);
+          const flowerCols = [[0.98, 0.72, 0.78], [0.98, 0.90, 0.52], [0.96, 0.94, 0.90], accent];
+          for (let i = 0; i < 8; i++) {
+            const ang = (i / 8) * Math.PI * 2;
+            mb.addOcta(Math.cos(ang)*0.184, headY + 0.172, Math.sin(ang)*0.184, 0.038, 0.036, 0.038, flowerCols[i % flowerCols.length], 0.15);
+          }
+        }
+
+        // --- 4 Back / Side Accessories ---
+        if (av.accessory === 'backpack') {
+          mb.addBox(0, 0.52, -0.185*wS, 0.25, 0.27, 0.13, leather);
+          mb.addBox(0, 0.55, -0.252*wS, 0.17, 0.11, 0.035, tintCol(leather, 1.18));
+          mb.addBox(0, 0.54, -0.270*wS, 0.045, 0.045, 0.018, accent, 0, 0, 2);
+          mb.addCylinder(0, 0.68, -0.185*wS, 0.055, 0.055, 0.24, 8, accentDark);
+        } else if (av.accessory === 'cape') {
+          mb.addBox(0, 0.51, -0.155*wS, 0.31*wS, 0.34, 0.045, accentDark);
+          mb.addBox(0, 0.29, -0.178*wS, 0.37*wS, 0.22, 0.045, accent);
+          mb.addBox(0, 0.185, -0.184*wS, 0.38*wS, 0.036, 0.048, ivory);
+        } else if (av.accessory === 'satchel') {
+          const flared = (av.outfit === 'dress_cloak' || av.outfit === 'mage_robe');
+          const satX = (flared ? -0.255 : -0.195) * wS;
+          const satY = flared ? 0.43 : 0.37;
+          mb.addBox(satX, satY, 0.03, 0.088, 0.135, 0.135, leather);
+          mb.addBox(satX - 0.044, satY + 0.018, 0.03, 0.020, 0.046, 0.048, accent, 0, 0, 2);
+          if (!flared) {
+            mb.addBox(0.0, 0.55, 0.145*wS, 0.26*wS, 0.030, 0.024, leather, 0, 0.45);
+          }
+        }
+
+        // 2. Articulated Leg (pivoted at hip y = 0.28)
+        const ml = new MeshBuilder();
+        ml.addBox(0, -0.085, 0, legW, 0.17, legW*1.04, pantsCol);
+        ml.addBox(0, -0.215, 0.008, legW*1.08, 0.13, legW*1.22, bootCol);
+        ml.addBox(0, -0.155, 0.005, legW*1.12, 0.028, legW*1.16, accentDark);
+
+        // 3. Articulated Left Arm (pivoted at shoulder y = 0.65)
+        const sleeveCol = av.outfit === 'tunic_vest' ? ivory : outfit;
+        const armW = isMale ? 0.092 : (isFemale ? 0.074 : 0.082);
+        const mal = new MeshBuilder();
+        mal.addBox(0, -0.095, 0, armW, 0.19, armW, sleeveCol);
+        mal.addBox(0, -0.195, 0, armW*1.08, 0.032, armW*1.08, accent);
+        mal.addBox(0, -0.238, 0, armW*0.86, 0.068, armW*0.86, skin);
+
+        // 4. Articulated Right Arm + Warm Glowing Brass Lantern
+        const mar = new MeshBuilder();
+        mar.addBox(0, -0.095, 0, armW, 0.19, armW, sleeveCol);
+        mar.addBox(0, -0.195, 0, armW*1.08, 0.032, armW*1.08, accent);
+        mar.addBox(0, -0.238, 0, armW*0.86, 0.068, armW*0.86, skin);
+        // Hanging Brass Explorer Lantern in hand
+        mar.addBox(0.02, -0.255, 0.085, 0.085, 0.024, 0.085, [0.58, 0.44, 0.22], 0, 0, 2);
+        mar.addBox(0.02, -0.320, 0.085, 0.095, 0.115, 0.095, [1.0, 0.84, 0.42], 1.0, 0, 2);
+        mar.addBox(0.02, -0.382, 0.085, 0.090, 0.022, 0.090, [0.52, 0.38, 0.18], 0, 0, 2);
+
+        return {
+          body: mb.upload(),
+          leg: ml.upload(),
+          armL: mal.upload(),
+          armR: mar.upload()
+        };
+      }
+
+      function rebuildAvatar(rawAv, triggerPop = false) {
+        disposeMesh(MESH.simBody);
+        disposeMesh(MESH.simLeg);
+        disposeMesh(MESH.simArmL);
+        disposeMesh(MESH.simArmR);
+        const built = buildAvatarMeshes(rawAv || state.player.avatar);
+        MESH.simBody = built.body;
+        MESH.simLeg = built.leg;
+        MESH.simArmL = built.armL;
+        MESH.simArmR = built.armR;
+        if (triggerPop) avatarPopTime = performance.now() * 0.001;
+      }
+
+      rebuildAvatar(ensureAvatar(state), false);
       MESH.plumbob = (() => { const mb = new MeshBuilder(); mb.addOcta(0, 0, 0, 0.13, 0.24, 0.13, [0.40, 0.94, 0.56], 0.95, 2); return mb.upload(); })();
       MESH.whiteCrow = (() => { const mb = new MeshBuilder(); mb.addBox(0, 0.14, 0, 0.16, 0.14, 0.28, [0.96, 0.97, 0.98], 0.15); mb.addBox(0, 0.24, 0.14, 0.11, 0.11, 0.12, [0.98, 0.98, 0.99], 0.15); mb.addBox(0, 0.23, 0.22, 0.05, 0.04, 0.09, [0.90, 0.68, 0.22]); return mb.upload(); })();
       MESH.flame = (() => { const mb = new MeshBuilder(); mb.addOcta(0, 0.14, 0, 0.14, 0.22, 0.14, [1.0, 0.62, 0.18], 1.0); mb.addOcta(0, 0.12, 0, 0.08, 0.14, 0.08, [1.0, 0.94, 0.56], 1.0); return mb.upload(); })();
@@ -2602,7 +2968,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       const cam = { yaw: 0.72, targetYaw: 0.72, pitch: 0.56, targetPitch: 0.56, dist: 6.4, targetDist: 6.4, cx: 0, cy: 0.75, cz: 0, tx: 0, ty: 0.75, tz: 0 };
       let wallsCutaway = true, buildModeActive = false, shadowsEnabled = shadowFboReady;
-      const sim = { x: 0.15, z: 0.35, targetX: 0.15, targetZ: 0.35, facing: 0, walkPhase: 0, isWalking: false };
+      const sim = { x: 0.15, z: 0.35, targetX: 0.15, targetZ: 0.35, facing: 0.55, walkPhase: 0, isWalking: false };
       const tilePopTimers = new Map(), decorPopTimers = new Map();
 
       const CABIN_HOTSPOTS = [
@@ -2665,6 +3031,12 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           }
           if (bestB) return { kind: 'build_slot', slot: bestB, worldPos: [(bestB.min[0]+bestB.max[0])/2, bestB.max[1]+0.15, (bestB.min[2]+bestB.max[2])/2] };
         }
+        if (!pendingStructureId && !buildModeActive && cam.dist < 14.5) {
+          const inCab = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
+          const by = inCab ? 0.38 : 0.16;
+          const tSim = rayAABB(ray, [sim.x - 0.28, by, sim.z - 0.28], [sim.x + 0.28, by + 1.38, sim.z + 0.28]);
+          if (tSim !== null) return { kind: 'avatar', worldPos: [sim.x, by + 1.48, sim.z] };
+        }
         if (!pendingStructureId && wallsCutaway && cam.dist < 13.5) {
           let bestHit = null, bestT = 1e9;
           for (const hs of CABIN_HOTSPOTS) {
@@ -2703,12 +3075,12 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (activePointers.size === 2) {
             const pts = [...activePointers.values()], d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * 0.04, 4.4, 26.0);
+            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * 0.04, 2.7, 26.0);
             prevPinchDist = d; return;
           }
           const dx = e.clientX - prevX, dy = e.clientY - prevY;
           if (!isDrag && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) { isDrag = true; canvas.classList.add('dragging'); tooltipEl.style.display = 'none'; }
-          if (isDrag) { cam.targetYaw -= dx * 0.0075; cam.targetPitch = clamp(cam.targetPitch + dy * 0.006, 0.28, 1.24); }
+          if (isDrag) { cam.targetYaw -= dx * 0.0075; cam.targetPitch = clamp(cam.targetPitch + dy * 0.006, 0.18, 1.24); }
           prevX = e.clientX; prevY = e.clientY;
         } else {
           hoveredTarget = pickAt(e.clientX, e.clientY);
@@ -2725,7 +3097,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
       canvas.addEventListener('pointerup', onPointerEnd);
       canvas.addEventListener('pointercancel', onPointerEnd);
-      canvas.addEventListener('wheel', e => { e.preventDefault(); cam.targetDist = clamp(cam.targetDist + e.deltaY * 0.012, 4.4, 26.0); }, { passive: false });
+      canvas.addEventListener('wheel', e => { e.preventDefault(); cam.targetDist = clamp(cam.targetDist + e.deltaY * 0.012, 2.7, 26.0); }, { passive: false });
 
       function handleWorldClick(hit) {
         hoveredTarget = null; tooltipEl.style.display = 'none';
@@ -2734,6 +3106,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           if (hit.kind === 'tile') buildFrontierStructureOnTile(hit.tx, hit.ty);
           return;
         }
+        if (hit.kind === 'avatar') { openDrawer('avatar'); return; }
         if (hit.kind === 'build_slot') { craftCabinFurniture(hit.slot.catalogId); return; }
         if (hit.kind === 'furniture') {
           const id = hit.hotspot.id;
@@ -2763,7 +3136,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         if (!scr) { tooltipEl.style.display = 'none'; return; }
         tooltipEl.style.display = 'block'; tooltipEl.style.left = scr.x + 'px'; tooltipEl.style.top = scr.y + 'px';
 
-        if (hoveredTarget.kind === 'build_slot') {
+        if (hoveredTarget.kind === 'avatar') {
+          const av = ensureAvatar(state);
+          tooltipEl.innerHTML = `<span class="tt-title">👤 ${esc(av.name)}</span><span class="tt-sub">點擊開啟 3D 性別／髮型／服飾換裝</span>`;
+        } else if (hoveredTarget.kind === 'build_slot') {
           tooltipEl.innerHTML = `<span class="tt-title">${hoveredTarget.slot.label}</span><span class="tt-sub">${hoveredTarget.slot.sub}</span>`;
         } else if (hoveredTarget.kind === 'furniture') {
           tooltipEl.innerHTML = `<span class="tt-title">${hoveredTarget.hotspot.label}</span><span class="tt-sub">${hoveredTarget.hotspot.sub}</span>`;
@@ -2797,8 +3173,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       function setCameraPreset(preset) {
         document.getElementById('btnCamCabin').classList.toggle('active', preset === 'cabin');
         document.getElementById('btnCamMap').classList.toggle('active', preset === 'map');
-        if (preset === 'cabin') { cam.tx = 0; cam.ty = 0.72; cam.tz = 0; cam.targetDist = 6.2; cam.targetPitch = 0.56; cam.targetYaw = 0.70; }
-        else { cam.tx = state.player.pos.x * TILE_SIZE; cam.ty = 0.25; cam.tz = state.player.pos.y * TILE_SIZE; cam.targetDist = 15.6; cam.targetPitch = 0.75; }
+        if (preset === 'avatar') {
+          const inCab = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
+          const by = inCab ? 0.38 : 0.16;
+          cam.tx = sim.x + 0.22; cam.ty = by + 0.72; cam.tz = sim.z;
+          cam.targetDist = 3.20; cam.targetPitch = 0.25; cam.targetYaw = 0.56;
+          sim.facing = cam.targetYaw;
+        } else if (preset === 'cabin') {
+          cam.tx = 0; cam.ty = 0.72; cam.tz = 0; cam.targetDist = 6.2; cam.targetPitch = 0.56; cam.targetYaw = 0.70;
+        } else {
+          cam.tx = state.player.pos.x * TILE_SIZE; cam.ty = 0.25; cam.tz = state.player.pos.y * TILE_SIZE; cam.targetDist = 15.6; cam.targetPitch = 0.75;
+        }
       }
       function focusOnTile(tx, ty, closeUp) {
         cam.tx = tx * TILE_SIZE; cam.ty = closeUp ? 0.72 : 0.35; cam.tz = ty * TILE_SIZE;
@@ -2991,21 +3376,30 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           queueMesh(MESH.tileFrame, M4.trs(hoveredTarget.tx * TILE_SIZE, 0.18, hoveredTarget.ty * TILE_SIZE), pendingStructureId ? [0.55, 1.35, 0.85] : [1, 1, 1], 0.95, false);
         }
 
-        // Explorer Character ("Your Sim") + Mood Plumbob
+        // Explorer Character ("Your Sim") + Articulated Limbs + Mood Plumbob
         const inCabin = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
         const onRug = inCabin && hasDecor('woven_rug') && Math.abs(sim.x + 0.05) < 0.72 && Math.abs(sim.z - 0.20) < 0.56;
         const floorY = inCabin ? (onRug ? 0.43 : 0.38) : 0.16;
-        const bounce = sim.isWalking ? Math.abs(Math.sin(sim.walkPhase)) * 0.09 : Math.sin(t * 2.6) * 0.015;
-        queueMesh(MESH.simBody, M4.trs(sim.x, floorY + bounce, sim.z, sim.facing), [1, 1, 1], 0.75 + curLight.winGlow * 0.25);
+        const popAge = t - avatarPopTime;
+        const avPop = (popAge >= 0 && popAge < 0.45) ? Math.sin((popAge / 0.45) * Math.PI) * 0.16 : 0;
+        const avScale = (popAge >= 0 && popAge < 0.38) ? 1 + Math.sin((popAge / 0.38) * Math.PI) * 0.09 : 1;
+        const bounce = (sim.isWalking ? Math.abs(Math.sin(sim.walkPhase)) * 0.09 : Math.sin(t * 2.6) * 0.015) + avPop;
+        const bodyY = floorY + bounce;
+        const emLantern = 0.75 + curLight.winGlow * 0.25;
+        queueMesh(MESH.simBody, M4.trs(sim.x, bodyY, sim.z, sim.facing, avScale), [1, 1, 1], emLantern);
 
         const legSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.52 : 0;
+        const armSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.42 : Math.sin(t * 2.2) * 0.04;
         const cosF = Math.cos(sim.facing), sinF = Math.sin(sim.facing);
-        queueMesh(MESH.simLeg, M4.trsPitch(sim.x + cosF*0.09, floorY + 0.26, sim.z - sinF*0.09, sim.facing, legSwing, 1));
-        queueMesh(MESH.simLeg, M4.trsPitch(sim.x - cosF*0.09, floorY + 0.26, sim.z + sinF*0.09, sim.facing, -legSwing, 1));
+        const lx = avatarMetrics.legX * avScale, sx = avatarMetrics.shoulderX * avScale;
+        queueMesh(MESH.simLeg, M4.trsPitch(sim.x + cosF*lx, floorY + 0.27*avScale + avPop, sim.z - sinF*lx, sim.facing, legSwing, avScale));
+        queueMesh(MESH.simLeg, M4.trsPitch(sim.x - cosF*lx, floorY + 0.27*avScale + avPop, sim.z + sinF*lx, sim.facing, -legSwing, avScale));
+        queueMesh(MESH.simArmR, M4.trsPitch(sim.x + cosF*sx, bodyY + 0.65*avScale, sim.z - sinF*sx, sim.facing, -armSwing - 0.14, avScale), [1, 1, 1], emLantern);
+        queueMesh(MESH.simArmL, M4.trsPitch(sim.x - cosF*sx, bodyY + 0.65*avScale, sim.z + sinF*sx, sim.facing, armSwing, avScale));
 
         const minVital = Math.min(state.player.hp, state.player.stamina, state.player.sanity);
         const plumbobTint = minVital > 55 ? [0.65, 1.25, 0.78] : (minVital > 28 ? [1.45, 1.05, 0.40] : [1.55, 0.45, 0.40]);
-        queueMesh(MESH.plumbob, M4.trs(sim.x, floorY + 1.66 + Math.sin(t*3.4)*0.08, sim.z, t*1.8), plumbobTint, 1.0, false);
+        queueMesh(MESH.plumbob, M4.trs(sim.x, floorY + avatarMetrics.hatTopY + Math.sin(t*3.4)*0.08 + avPop, sim.z, t*1.8), plumbobTint, 1.0, false);
 
         // ---- Compute Light Shadow Matrix ----
         const sd = curLight.sunDir;
@@ -3125,10 +3519,12 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       return {
         walkCharacterTo, walkCharacterInCabin, snapCharacterTo, setCameraPreset, focusOnTile, setWallsCutaway,
+        rebuildAvatar,
+        spinCharacter: rad => { sim.facing += rad; },
         triggerTilePop: k => tilePopTimers.set(k, performance.now()*0.001),
         triggerDecorPop: id => decorPopTimers.set(id, performance.now()*0.001),
         spawnFloatingText, spawnFloatingTextAt,
-        rotateBy: rad => { cam.targetYaw += rad; }, zoomBy: d => { cam.targetDist = clamp(cam.targetDist + d, 4.4, 26.0); },
+        rotateBy: rad => { cam.targetYaw += rad; }, zoomBy: d => { cam.targetDist = clamp(cam.targetDist + d, 2.7, 26.0); },
         setBuildHighlight: flag => { buildModeActive = flag; },
         setShadowsEnabled: flag => { shadowsEnabled = flag && shadowFboReady; }
       };
@@ -3208,24 +3604,62 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       renderDrawer();
     }
 
+    function updateAvatarPatch(patch, toastMsg) {
+      const av = ensureAvatar(state);
+      Object.assign(av, patch);
+      state.player.avatar = normalizeAvatar(av);
+      World3D.rebuildAvatar(state.player.avatar, true);
+      saveState({ source: 'avatar' });
+      const box = document.getElementById('drawerContent');
+      const prevScroll = box ? box.scrollTop : 0;
+      renderDrawer();
+      if (box) box.scrollTop = prevScroll;
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function randomizeAvatar() {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const curName = ensureAvatar(state).name;
+      updateAvatarPatch({
+        name: curName,
+        gender: pick(AVATAR_CATALOG.genders).id,
+        outfit: pick(AVATAR_CATALOG.outfits).id,
+        hair: pick(AVATAR_CATALOG.hairs).id,
+        hat: pick(AVATAR_CATALOG.hats).id,
+        accessory: pick(AVATAR_CATALOG.accessories).id,
+        skin: pick(AVATAR_CATALOG.skins),
+        hairColor: pick(AVATAR_CATALOG.hairColors),
+        outfitColor: pick(AVATAR_CATALOG.outfitColors),
+        accentColor: pick(AVATAR_CATALOG.accentColors)
+      }, '🎲 已隨機生成全新 3D 造型！');
+    }
+
     function openDrawer(tab) {
       activeDrawerTab = tab;
       document.getElementById('drawerDock').classList.add('open');
       document.querySelectorAll('.drawer-tab[data-dtab]').forEach(t => t.classList.toggle('active', t.dataset.dtab === tab));
+      document.getElementById('btnToggleAvatar').classList.toggle('active', tab === 'avatar');
       document.getElementById('btnToggleCabinBuild').classList.toggle('active', tab === 'cabin_build');
       document.getElementById('btnToggleCityBuild').classList.toggle('active', tab === 'city_build');
       document.getElementById('btnToggleBag').classList.toggle('active', tab === 'bag' || tab === 'world' || tab === 'journal');
       World3D.setBuildHighlight(tab === 'cabin_build');
-      if (tab === 'cabin_build') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); }
-      if (tab === 'city_build') { World3D.setCameraPreset('map'); }
+      if (tab === 'avatar') { World3D.setCameraPreset('avatar'); World3D.setWallsCutaway(true); }
+      else if (tab === 'cabin_build') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); }
+      else if (tab === 'city_build') { World3D.setCameraPreset('map'); }
       renderDrawer();
     }
     function closeDrawer() {
+      const wasAvatar = activeDrawerTab === 'avatar';
       document.getElementById('drawerDock').classList.remove('open');
+      document.getElementById('btnToggleAvatar').classList.remove('active');
       document.getElementById('btnToggleCabinBuild').classList.remove('active');
       document.getElementById('btnToggleCityBuild').classList.remove('active');
       document.getElementById('btnToggleBag').classList.remove('active');
       World3D.setBuildHighlight(false);
+      if (wasAvatar) {
+        if (state.meta.mode === 'cabin') World3D.setCameraPreset('cabin');
+        else World3D.focusOnTile(state.player.pos.x, state.player.pos.y, false);
+      }
     }
 
     function renderDrawer() {
@@ -3233,7 +3667,73 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (!document.getElementById('drawerDock').classList.contains('open')) return;
       const matName = id => ({ pine_wood: '乾燥松木', bronze_gear: '古青銅齒輪', silver_shroom: '銀霧菇' }[id] || id);
 
-      if (activeDrawerTab === 'cabin_build') {
+      if (activeDrawerTab === 'avatar') {
+        const av = ensureAvatar(state);
+        const swatchRow = (field, cols) => `<div class="swatch-row">${cols.map(hex => `<button class="swatch-btn ${av[field].toLowerCase() === hex.toLowerCase() ? 'active' : ''}" data-av-field="${field}" data-av-val="${hex}" style="background:${hex};" title="${hex}" type="button"></button>`).join('')}</div>`;
+        const pillGrid = (field, list, extraCls = '') => `<div class="cas-grid ${extraCls}">${list.map(it => `<button class="cas-pill ${av[field] === it.id ? 'active' : ''}" data-av-field="${field}" data-av-val="${it.id}" type="button">${esc(it.label)}</button>`).join('')}</div>`;
+
+        box.innerHTML = `
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="inpAvatarName" class="input-field" style="min-height:36px;padding:5px 10px;" type="text" maxlength="18" value="${esc(av.name)}" placeholder="輸入角色名稱..." />
+            <button id="btnAvSpin" class="btn" type="button" title="旋轉角色欣賞正面與背面">🔄 轉身</button>
+            <button id="btnAvRandom" class="btn btn-primary" type="button" title="隨機搭配造型">🎲 隨機</button>
+          </div>
+          <div class="cas-section">
+            <div class="cas-label"><span>✨ 一鍵套裝靈感</span><span style="font-weight:400;color:var(--ink-muted);">拖曳畫面可 360° 檢視</span></div>
+            <div class="cas-grid two">${AVATAR_CATALOG.presets.map((p, idx) => `<button class="cas-pill" data-av-preset="${idx}" type="button">${esc(p.label)}</button>`).join('')}</div>
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">性別與體型</div>
+            ${pillGrid('gender', AVATAR_CATALOG.genders)}
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">3D 服飾風格</div>
+            ${pillGrid('outfit', AVATAR_CATALOG.outfits)}
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">髮型</div>
+            ${pillGrid('hair', AVATAR_CATALOG.hairs)}
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">帽飾／頭飾</div>
+            ${pillGrid('hat', AVATAR_CATALOG.hats)}
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">背飾與配件</div>
+            ${pillGrid('accessory', AVATAR_CATALOG.accessories, 'two')}
+          </div>
+          <div class="cas-section">
+            <div class="cas-label">膚色</div>
+            ${swatchRow('skin', AVATAR_CATALOG.skins)}
+            <div class="cas-label" style="margin-top:4px;">髮色</div>
+            ${swatchRow('hairColor', AVATAR_CATALOG.hairColors)}
+            <div class="cas-label" style="margin-top:4px;">服飾主色</div>
+            ${swatchRow('outfitColor', AVATAR_CATALOG.outfitColors)}
+            <div class="cas-label" style="margin-top:4px;">領巾／飾邊配色</div>
+            ${swatchRow('accentColor', AVATAR_CATALOG.accentColors)}
+          </div>`;
+
+        const nameInp = document.getElementById('inpAvatarName');
+        if (nameInp) {
+          nameInp.addEventListener('change', () => {
+            const v = nameInp.value.trim() || DEFAULT_AVATAR.name;
+            state.player.avatar.name = v.slice(0, 18);
+            saveState({ source: 'avatar' });
+            showToast(`角色名稱已更新為「${state.player.avatar.name}」`);
+          });
+        }
+        document.getElementById('btnAvSpin')?.addEventListener('click', () => World3D.spinCharacter(Math.PI * 0.5));
+        document.getElementById('btnAvRandom')?.addEventListener('click', randomizeAvatar);
+        box.querySelectorAll('[data-av-field]').forEach(el => {
+          el.addEventListener('click', () => updateAvatarPatch({ [el.dataset.avField]: el.dataset.avVal }));
+        });
+        box.querySelectorAll('[data-av-preset]').forEach(el => {
+          el.addEventListener('click', () => {
+            const p = AVATAR_CATALOG.presets[Number(el.dataset.avPreset)];
+            if (p) updateAvatarPatch(deepClone(p.avatar), `已換上「${p.label}」造型！`);
+          });
+        });
+      } else if (activeDrawerTab === 'cabin_build') {
         const placed = state.cabin.decor || [];
         let html = `<div style="font-size:12px;color:var(--ink-secondary);">模擬市民模式：小屋 <strong>Lv.${state.cabin.level}</strong> · 爐火 <strong>${state.cabin.warmth}%</strong>。點擊屋內青色發光地板位或下方按鈕即可建造！</div>`;
         for (const item of CABIN_CATALOG) {
@@ -3376,6 +3876,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
     }
 
+    document.getElementById('btnToggleAvatar').addEventListener('click', () => {
+      cancelFrontierPlacement();
+      if (document.getElementById('drawerDock').classList.contains('open') && activeDrawerTab === 'avatar') closeDrawer();
+      else openDrawer('avatar');
+    });
     document.getElementById('btnToggleCabinBuild').addEventListener('click', () => {
       cancelFrontierPlacement();
       if (document.getElementById('drawerDock').classList.contains('open') && activeDrawerTab === 'cabin_build') closeDrawer();
@@ -3387,7 +3892,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     });
     document.getElementById('btnToggleBag').addEventListener('click', () => {
       cancelFrontierPlacement();
-      if (document.getElementById('drawerDock').classList.contains('open') && !activeDrawerTab.endsWith('_build')) closeDrawer();
+      if (document.getElementById('drawerDock').classList.contains('open') && ['bag', 'world', 'journal'].includes(activeDrawerTab)) closeDrawer();
       else openDrawer('bag');
     });
     document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
@@ -3621,6 +4126,8 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const p = JSON.parse(document.getElementById('saveJsonViewer').value);
         if (!p.meta || !p.player || !p.map || !Array.isArray(p.inventory)) { showToast('存檔格式缺少必要欄位。'); return; }
         pushUndoSnapshot(); state = p;
+        ensureAvatar(state);
+        World3D.rebuildAvatar(state.player.avatar, false);
         World3D.snapCharacterTo(state.player.pos.x, state.player.pos.y);
         World3D.focusOnTile(state.player.pos.x, state.player.pos.y, state.meta.mode === 'cabin');
         saveState(); renderUI(); document.getElementById('modalSave').classList.remove('open');
@@ -3631,11 +4138,15 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     document.getElementById('btnResetWorld').addEventListener('click', () => {
       if (!confirm('確定要重置整個 3D 聚落與探索世界嗎？')) return;
       cancelFrontierPlacement();
-      state = createInitialState(); undoStack = []; try { localStorage.removeItem(UNDO_KEY); } catch {}
+      const keptAvatar = deepClone(ensureAvatar(state));
+      state = createInitialState();
+      state.player.avatar = keptAvatar;
+      undoStack = []; try { localStorage.removeItem(UNDO_KEY); } catch {}
       currentScene = { title: '壁爐微光下的 3D 邊境小屋', subtitle: '全新世界 · 點擊屋內傢俱或門外迷霧互動', narrative: '壁爐重新燃起微光，四周的 3D 迷霧世界等待你親手揭開與建設。', callbackNotice: null, lastDeltaPills: [], choices: [] };
+      World3D.rebuildAvatar(state.player.avatar, false);
       World3D.snapCharacterTo(0, 0); World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true);
       saveState(); renderUI(); document.getElementById('modalSave').classList.remove('open');
-      showToast('已重置全新 3D 世界！');
+      showToast('已重置全新 3D 世界（保留你的角色造型）！');
     });
 
     renderUI();
