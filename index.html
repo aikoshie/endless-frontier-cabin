@@ -84,7 +84,7 @@
     /* Floating Top HUD */
     .hud-top {
       position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px;
-      z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; pointer-events: none;
     }
 
@@ -271,15 +271,40 @@
     .star-pin.discovered .star-dot, .star-pin.found .star-dot { background: #ffd872; box-shadow: 0 0 10px #ffd872; }
 
     .mode-bar {
-      position: absolute; left: 50%; top: 122px; transform: translateX(-50%); z-index: 24;
-      display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px;
-      max-width: min(680px, calc(100vw - 240px));
-      background: rgba(16, 20, 32, 0.90); border: 1px solid rgba(154, 196, 240, 0.45);
-      border-radius: var(--radius-lg); padding: 7px 13px; backdrop-filter: blur(14px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); font-size: 12px; color: var(--ink-primary);
+      position: absolute; left: 50%; top: 72px; transform: translateX(-50%); z-index: 24;
+      display: none; flex-direction: column; align-items: center; gap: 5px;
+      max-width: min(740px, calc(100vw - 240px));
+      background: rgba(16, 20, 32, 0.88); border: 1px solid rgba(154, 196, 240, 0.42);
+      border-radius: 14px; padding: 6px 12px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); font-size: 12px; color: var(--ink-primary);
     }
     .mode-bar.active { display: flex; }
-    .mode-bar.interior { background: rgba(28, 22, 16, 0.90); border-color: rgba(223, 142, 59, 0.48); }
+    .mode-bar.interior { background: rgba(28, 22, 16, 0.88); border-color: rgba(223, 142, 59, 0.46); }
+    .mode-bar-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap; width: 100%; }
+    .mode-bar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 12px; }
+    .mode-bar-btns { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .mode-bar-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; width: 100%; }
+    .mode-bar-chips .tag-chip { padding: 3px 8px; font-size: 11.5px; white-space: nowrap; flex-shrink: 0; }
+    .room-walk-pad {
+      position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 22;
+      display: none; grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(2, 30px); gap: 4px;
+      padding: 5px; border-radius: 13px;
+      background: rgba(20, 17, 14, 0.52); border: 1px solid rgba(242, 230, 210, 0.20);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      user-select: none; -webkit-user-select: none; touch-action: none;
+    }
+    .room-walk-pad.active { display: grid; }
+    .walk-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08); color: var(--ink-primary);
+      font-size: 12px; font-weight: 700; cursor: pointer; padding: 0;
+      display: grid; place-items: center; touch-action: none; transition: background 0.12s ease;
+    }
+    .walk-btn:active, .walk-btn.pressed { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-ink); }
+    .walk-btn.up { grid-column: 2; grid-row: 1; }
+    .walk-btn.left { grid-column: 1; grid-row: 2; }
+    .walk-btn.down { grid-column: 2; grid-row: 2; }
+    .walk-btn.right { grid-column: 3; grid-row: 2; }
     .pet-meter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .pet-meter { background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 6px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .pet-meter .need-bar { height: 7px; margin-top: 4px; }
@@ -345,6 +370,7 @@
     .app-3d.zen-ui .story-dock,
     .app-3d.zen-ui .drawer-dock,
     .app-3d.zen-ui .mode-bar,
+    .app-3d.zen-ui .room-walk-pad,
     .app-3d.zen-ui .placement-banner {
       display: none !important;
     }
@@ -377,20 +403,20 @@
       #hudDayClock { overflow: hidden; text-overflow: ellipsis; }
       .hud-mini-vitals { display: inline-flex; }
 
-      #hudNeedsPill { width: auto; padding: 5px 10px; border-radius: 11px; }
-      .need-item { width: 68px; }
-      .need-head { font-size: 11px; margin-bottom: 2px; }
+      #hudNeedsPill { display: none !important; }
 
       #hudToolbarPill {
-        width: 100%; padding: 5px 7px; gap: 5px; border-radius: 12px;
+        width: 100%; padding: 4px 6px; gap: 4px; border-radius: 11px;
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
         justify-content: flex-start;
       }
-      #hudToolbarPill .btn { min-height: 32px; padding: 4px 8px; font-size: 11.5px; }
+      #hudToolbarPill::-webkit-scrollbar { display: none; }
+      #hudToolbarPill .btn { min-height: 30px; padding: 3px 8px; font-size: 11.5px; flex-shrink: 0; }
 
       /* Mobile Camera Panel: Collapsed completely off-screen until tapped, expands as compact 2-col grid! */
       .camera-dock {
         top: calc(max(6px, env(safe-area-inset-top)) + 44px);
-        right: 8px; bottom: auto; z-index: 28;
+        right: 8px; bottom: auto; z-index: 31;
       }
       .camera-dock.collapsed { display: none; }
       .camera-dock .cam-card {
@@ -405,18 +431,28 @@
       }
       .camera-dock .cam-row .cam-btn { padding: 3px 2px; }
 
-      /* Compact Mode Bars & Placement Banner */
+      /* Zero-Obstruction Slim Single-Row Mode Bars & Placement Banner on Mobile */
       .mode-bar {
-        top: calc(max(6px, env(safe-area-inset-top)) + 44px);
-        max-width: calc(100vw - 16px); padding: 5px 9px; gap: 5px;
-        font-size: 11px; border-radius: 12px;
+        left: 8px; right: 8px; transform: none; max-width: none; width: auto;
+        top: calc(max(6px, env(safe-area-inset-top)) + 43px);
+        padding: 4px 8px; gap: 5px; font-size: 11px; border-radius: 11px;
       }
+      .mode-bar-row { justify-content: space-between; gap: 5px; }
+      .mode-bar-title { font-size: 11.5px; }
       .mode-bar .mode-desc-long { display: none; }
-      .placement-banner {
-        top: calc(max(6px, env(safe-area-inset-top)) + 44px);
-        max-width: calc(100vw - 16px); padding: 5px 10px; font-size: 11.5px;
+      #stargazeChips {
+        display: none; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+        scrollbar-width: none; padding: 2px 0 1px;
       }
-      .toast-box { top: calc(max(6px, env(safe-area-inset-top)) + 46px); }
+      #stargazeChips::-webkit-scrollbar { display: none; }
+      #stargazeBar.chips-open #stargazeChips { display: flex; }
+
+      .placement-banner {
+        left: 8px; right: 8px; transform: none; max-width: none; width: auto;
+        top: calc(max(6px, env(safe-area-inset-top)) + 43px);
+        padding: 4px 9px; font-size: 11.5px; justify-content: space-between;
+      }
+      .toast-box { top: calc(max(6px, env(safe-area-inset-top)) + 84px); }
       .toast-msg { font-size: 12px; padding: 5px 12px; }
 
       /* Slim Bottom Story Card (auto-minimized to compact caption pill on mobile!) */
@@ -450,10 +486,8 @@
 
     /* Extra Landscape Phone Tuning (e.g. iPhone 844x390 horizontal) */
     @media (max-height: 560px) {
-      #hudToolbarPill {
-        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: auto; max-width: calc(100vw - 16px);
-      }
-      #hudToolbarPill::-webkit-scrollbar { display: none; }
+      #hudToolbarPill { width: auto; max-width: calc(100vw - 16px); }
+      .mode-bar { max-width: min(560px, calc(100vw - 16px)); left: 8px; right: auto; }
       .story-dock { width: min(340px, 56vw); }
       .story-body { max-height: 48dvh; }
       .drawer-dock {
@@ -537,17 +571,35 @@
 
     <!-- True Interior Room Experience Bar -->
     <div id="interiorBar" class="mode-bar interior">
-      <span>🛋️ <strong>真室內漫遊</strong><span class="mode-desc-long"> · 拖曳 360° 環顧你的溫馨虛擬房，點擊傢俱、火爐或寵物即可互動</span></span>
-      <button id="btnInteriorBuild" class="btn btn-primary" style="min-height:30px;padding:3px 10px;" type="button">🪑 佈置傢俱</button>
-      <button id="btnExitInterior" class="btn" style="min-height:30px;padding:3px 10px;" type="button">🏡 返回剖面</button>
+      <div class="mode-bar-row">
+        <span class="mode-bar-title">🛋️ <strong id="interiorSpotLabel">房中環視</strong><span class="mode-desc-long"> · 拖曳 360° 環顧、點地板或方向鍵自由走動、縮放廣角</span></span>
+        <div class="mode-bar-btns">
+          <button id="btnInteriorSpot" class="btn btn-mini" type="button" title="切換室內欣賞視角（房中／窗景／爐火／書桌／全景）">🚶 換位</button>
+          <button id="btnInteriorBuild" class="btn btn-primary btn-mini" type="button">🪑 佈置</button>
+          <button id="btnExitInterior" class="btn btn-mini" type="button">🏡 返回</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- True Interior Bottom-Right Mini Free-Walk Pad -->
+    <div id="roomWalkPad" class="room-walk-pad" aria-label="室內自由走動方向鍵">
+      <button class="walk-btn up" data-walk="w" type="button" title="往前走">▲</button>
+      <button class="walk-btn left" data-walk="a" type="button" title="往左走">◀</button>
+      <button class="walk-btn down" data-walk="s" type="button" title="往後退">▼</button>
+      <button class="walk-btn right" data-walk="d" type="button" title="往右走">▶</button>
     </div>
 
     <!-- Stargazing Constellation Mode Bar -->
     <div id="stargazeBar" class="mode-bar">
-      <span id="stargazeSummary">🔭 <strong>觀星模式</strong><span class="mode-desc-long"> · 拖曳仰望星空並點擊發光星座收集祝福（0/5）</span></span>
-      <div id="stargazeChips" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;"></div>
-      <button id="btnStarWish" class="btn btn-primary" style="min-height:30px;padding:3px 10px;" type="button">🌠 對流星許願</button>
-      <button id="btnExitStargaze" class="btn" style="min-height:30px;padding:3px 10px;" type="button">結束觀星</button>
+      <div class="mode-bar-row">
+        <span id="stargazeSummary" class="mode-bar-title">🔭 <strong>觀星 0/5</strong><span class="mode-desc-long"> · 拖曳仰望星空點擊發光星座收集祝福</span></span>
+        <div class="mode-bar-btns">
+          <button id="btnToggleStarList" class="btn btn-mini mobile-only-btn" type="button" title="展開或收合星座清單">✨ 星座 ▾</button>
+          <button id="btnStarWish" class="btn btn-primary btn-mini" type="button">🌠 許願</button>
+          <button id="btnExitStargaze" class="btn btn-mini" type="button">結束</button>
+        </div>
+      </div>
+      <div id="stargazeChips" class="mode-bar-chips"></div>
     </div>
 
     <!-- Right Camera & Visual Controls -->
@@ -4076,6 +4128,48 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       rebuildPet(ensurePet(state), false);
 
       const cam = { yaw: 0.72, targetYaw: 0.72, pitch: 0.56, targetPitch: 0.56, dist: 6.4, targetDist: 6.4, cx: 0, cy: 0.75, cz: 0, tx: 0, ty: 0.75, tz: 0 };
+      const INTERIOR_SPOTS = [
+        { name: '房中環視', x:  0.82, y: 1.30, z:  0.92, yaw: -2.42, pitch: -0.15, zoom: 1.18, tip: '🛋️ 房中環視：拖曳 360° 環顧全室、點地板或右下方向鍵自由走動' },
+        { name: '窗邊賞景', x: -0.74, y: 1.18, z:  0.14, yaw: -1.58, pitch:  0.03, zoom: 0.98, tip: '🪟 窗邊賞景：透過全景木格大窗遠眺雪峰、雲海與天氣' },
+        { name: '爐火取暖', x:  0.46, y: 1.04, z:  0.04, yaw: -2.56, pitch: -0.20, zoom: 1.06, tip: '🔥 爐火取暖：近距離感受壁爐火光與療癒寵物陪伴' },
+        { name: '書桌窗景', x: -0.36, y: 1.22, z: -0.12, yaw:  1.44, pitch: -0.06, zoom: 1.04, tip: '📖 書桌窗景：越過冒險書桌欣賞右側山谷窗景' },
+        { name: '挑高全景', x: -0.62, y: 1.62, z:  0.92, yaw:  2.52, pitch: -0.22, zoom: 1.20, tip: '✨ 挑高全景：從門邊俯瞰全屋擺設，往上拖可仰望木樑吊燈' }
+      ];
+      let interiorSpotIdx = 0;
+      const roomCam = { x: 0.82, y: 1.30, z: 0.92, tx: 0.82, ty: 1.30, tz: 0.92 };
+      const pressedKeys = new Set();
+      window.addEventListener('keydown', e => {
+        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        pressedKeys.add(e.key.toLowerCase());
+      });
+      window.addEventListener('keyup', e => pressedKeys.delete(e.key.toLowerCase()));
+      window.addEventListener('blur', () => pressedKeys.clear());
+      document.querySelectorAll('.walk-btn[data-walk]').forEach(btn => {
+        const kCode = btn.dataset.walk;
+        const startWalk = e => {
+          e.preventDefault();
+          pressedKeys.add(kCode);
+          btn.classList.add('pressed');
+          if (typeof dismissCompactPopups === 'function') dismissCompactPopups();
+          // Immediate crisp micro-step on tap + smooth continuous walk while held
+          const fx = Math.sin(cam.yaw), fz = Math.cos(cam.yaw);
+          const rx = -Math.cos(cam.yaw), rz = Math.sin(cam.yaw);
+          const step = 0.16;
+          if (kCode === 'w') { roomCam.tx += fx * step; roomCam.tz += fz * step; }
+          else if (kCode === 's') { roomCam.tx -= fx * step; roomCam.tz -= fz * step; }
+          else if (kCode === 'd') { roomCam.tx += rx * step; roomCam.tz += rz * step; }
+          else if (kCode === 'a') { roomCam.tx -= rx * step; roomCam.tz -= rz * step; }
+          roomCam.tx = clamp(roomCam.tx, -1.06, 1.06);
+          roomCam.tz = clamp(roomCam.tz, -0.88, 1.00);
+          const lbl = document.getElementById('interiorSpotLabel');
+          if (lbl) lbl.textContent = '自由漫步';
+        };
+        const stopWalk = () => { pressedKeys.delete(kCode); btn.classList.remove('pressed'); };
+        btn.addEventListener('pointerdown', startWalk);
+        btn.addEventListener('pointerup', stopWalk);
+        btn.addEventListener('pointercancel', stopWalk);
+        btn.addEventListener('pointerleave', stopWalk);
+      });
       let cameraMode = 'cabin'; // 'cabin' | 'interior' | 'map' | 'stargaze' | 'avatar'
       let wallsCutaway = true, buildModeActive = false, shadowsEnabled = shadowFboReady;
       const sim = { x: 0.15, z: 0.35, targetX: 0.15, targetZ: 0.35, facing: 0.55, walkPhase: 0, isWalking: false };
@@ -4244,12 +4338,12 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       let isDrag = false, downX = 0, downY = 0, prevX = 0, prevY = 0, prevPinchDist = 0;
 
       function getDistBounds() {
-        if (cameraMode === 'interior') return [0.65, 2.25];
+        if (cameraMode === 'interior') return [0.62, 1.32];
         if (cameraMode === 'stargaze') return [1.6, 5.5];
         return [2.7, 28.0];
       }
       function getPitchBounds() {
-        if (cameraMode === 'interior') return [-0.24, 0.48];
+        if (cameraMode === 'interior') return [-1.12, 1.12];
         if (cameraMode === 'stargaze') return [-0.76, 0.12];
         return [0.16, 1.24];
       }
@@ -4262,6 +4356,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           isDrag = true; const pts = [...activePointers.values()];
           prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           tooltipEl.style.display = 'none';
+          if (typeof dismissCompactPopups === 'function') dismissCompactPopups();
         }
       });
       canvas.addEventListener('pointermove', e => {
@@ -4271,14 +4366,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           const [pMin, pMax] = getPitchBounds();
           if (activePointers.size === 2) {
             const pts = [...activePointers.values()], d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * (cameraMode === 'interior' ? 0.008 : 0.04), dMin, dMax);
+            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * (cameraMode === 'interior' ? 0.0036 : 0.04), dMin, dMax);
             prevPinchDist = d; return;
           }
           const dx = e.clientX - prevX, dy = e.clientY - prevY;
-          if (!isDrag && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) { isDrag = true; canvas.classList.add('dragging'); tooltipEl.style.display = 'none'; }
+          if (!isDrag && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+            isDrag = true; canvas.classList.add('dragging'); tooltipEl.style.display = 'none';
+            if (typeof dismissCompactPopups === 'function') dismissCompactPopups();
+          }
           if (isDrag) {
-            const yawDir = (cameraMode === 'interior' || cameraMode === 'stargaze') ? 0.0065 : -0.0075;
-            const pitchDir = (cameraMode === 'stargaze') ? -0.0055 : 0.0055;
+            const yawDir = (cameraMode === 'interior') ? 0.0072 : (cameraMode === 'stargaze' ? 0.0065 : -0.0075);
+            const pitchDir = (cameraMode === 'stargaze') ? -0.0055 : (cameraMode === 'interior' ? 0.0062 : 0.0055);
             cam.targetYaw += dx * yawDir;
             cam.targetPitch = clamp(cam.targetPitch + dy * pitchDir, pMin, pMax);
           }
@@ -4301,7 +4399,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       canvas.addEventListener('wheel', e => {
         e.preventDefault();
         const [dMin, dMax] = getDistBounds();
-        const step = cameraMode === 'interior' ? 0.0025 : 0.012;
+        const step = cameraMode === 'interior' ? 0.0014 : 0.012;
         cam.targetDist = clamp(cam.targetDist + e.deltaY * step, dMin, dMax);
       }, { passive: false });
 
@@ -4314,7 +4412,19 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         }
         if (hit.kind === 'pet') { interactPet('pet'); return; }
         if (hit.kind === 'avatar') { openDrawer('avatar'); return; }
-        if (hit.kind === 'cabin_floor') { walkCharacterInCabin(hit.wx, hit.wz); return; }
+        if (hit.kind === 'cabin_floor') {
+          if (cameraMode === 'interior') {
+            roomCam.tx = clamp(hit.wx, -1.04, 1.04);
+            roomCam.tz = clamp(hit.wz, -0.82, 0.98);
+            roomCam.ty = 1.22;
+            const lbl = document.getElementById('interiorSpotLabel');
+            if (lbl) lbl.textContent = '自由漫步';
+            spawnFloatingTextAt(hit.wx, 0.56, hit.wz, '🚶 走過來', 'info');
+          } else {
+            walkCharacterInCabin(hit.wx, hit.wz);
+          }
+          return;
+        }
         if (hit.kind === 'build_slot') { craftCabinFurniture(hit.slot.catalogId); return; }
         if (hit.kind === 'furniture') {
           const id = hit.hotspot.id;
@@ -4391,19 +4501,44 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         document.getElementById('btnCamMap')?.classList.toggle('active', cameraMode === 'map');
         document.getElementById('btnCamStargaze')?.classList.toggle('active', cameraMode === 'stargaze');
         document.getElementById('interiorBar')?.classList.toggle('active', cameraMode === 'interior');
-        document.getElementById('stargazeBar')?.classList.toggle('active', cameraMode === 'stargaze');
+        document.getElementById('roomWalkPad')?.classList.toggle('active', cameraMode === 'interior');
+        const sgBar = document.getElementById('stargazeBar');
+        if (sgBar) {
+          sgBar.classList.toggle('active', cameraMode === 'stargaze');
+          sgBar.classList.remove('chips-open');
+        }
+        const sgBtn = document.getElementById('btnToggleStarList');
+        if (sgBtn) { sgBtn.classList.remove('active'); sgBtn.textContent = '✨ 星座 ▾'; }
         starLayerEl.style.display = cameraMode === 'stargaze' ? 'block' : 'none';
       }
 
+      function applyInteriorSpot(idx, snap = false, announce = false) {
+        interiorSpotIdx = ((idx % INTERIOR_SPOTS.length) + INTERIOR_SPOTS.length) % INTERIOR_SPOTS.length;
+        const sp = INTERIOR_SPOTS[interiorSpotIdx];
+        roomCam.tx = sp.x; roomCam.ty = sp.y; roomCam.tz = sp.z;
+        if (snap) { roomCam.x = sp.x; roomCam.y = sp.y; roomCam.z = sp.z; }
+        cam.tx = 0; cam.ty = 1.0; cam.tz = 0;
+        cam.targetYaw = sp.yaw; cam.targetPitch = sp.pitch; cam.targetDist = sp.zoom;
+        if (snap) { cam.yaw = sp.yaw; cam.pitch = sp.pitch; cam.dist = sp.zoom; cam.cx = 0; cam.cy = 1.0; cam.cz = 0; }
+        const lbl = document.getElementById('interiorSpotLabel');
+        if (lbl) lbl.textContent = sp.name;
+        if (announce) showToast(sp.tip);
+      }
+
+      function cycleInteriorSpot() {
+        if (cameraMode !== 'interior') { setCameraPreset('interior'); return; }
+        applyInteriorSpot(interiorSpotIdx + 1, false, true);
+      }
+
       function setCameraPreset(preset) {
+        const prevMode = cameraMode;
         cameraMode = preset;
         syncModeBars();
         if (preset === 'interior') {
-          cam.tx = -0.36; cam.ty = 0.88; cam.tz = -0.22;
-          cam.targetDist = 1.98; cam.targetPitch = 0.22; cam.targetYaw = 0.80;
+          applyInteriorSpot(0, prevMode !== 'interior', false);
           if (state.meta.mode === 'cabin') {
-            sim.targetX = 0.22; sim.targetZ = -0.38;
-            sim.facing = 0.68;
+            sim.targetX = 0.52; sim.targetZ = -0.46;
+            sim.facing = -0.68;
           }
         } else if (preset === 'stargaze') {
           const px = state.player.pos.x * TILE_SIZE, pz = state.player.pos.y * TILE_SIZE;
@@ -4475,6 +4610,27 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const k = 1 - Math.exp(-8 * dt);
         cam.yaw += (cam.targetYaw - cam.yaw)*k; cam.pitch += (cam.targetPitch - cam.pitch)*k; cam.dist += (cam.targetDist - cam.dist)*k;
         cam.cx += (cam.tx - cam.cx)*k; cam.cy += (cam.ty - cam.cy)*k; cam.cz += (cam.tz - cam.cz)*k;
+
+        if (cameraMode === 'interior') {
+          const spd = 1.55 * dt;
+          const fx = Math.sin(cam.yaw), fz = Math.cos(cam.yaw);
+          const rx = -Math.cos(cam.yaw), rz = Math.sin(cam.yaw);
+          let moved = false;
+          if (pressedKeys.has('w') || pressedKeys.has('arrowup'))    { roomCam.tx += fx * spd; roomCam.tz += fz * spd; moved = true; }
+          if (pressedKeys.has('s') || pressedKeys.has('arrowdown'))  { roomCam.tx -= fx * spd; roomCam.tz -= fz * spd; moved = true; }
+          if (pressedKeys.has('d') || pressedKeys.has('arrowright')) { roomCam.tx += rx * spd; roomCam.tz += rz * spd; moved = true; }
+          if (pressedKeys.has('a') || pressedKeys.has('arrowleft'))  { roomCam.tx -= rx * spd; roomCam.tz -= rz * spd; moved = true; }
+          if (pressedKeys.has('e') || pressedKeys.has('pageup'))     { roomCam.ty += 0.9 * dt; moved = true; }
+          if (pressedKeys.has('q') || pressedKeys.has('pagedown'))   { roomCam.ty -= 0.9 * dt; moved = true; }
+          if (moved) {
+            roomCam.tx = clamp(roomCam.tx, -1.06, 1.06);
+            roomCam.ty = clamp(roomCam.ty, 0.78, 1.88);
+            roomCam.tz = clamp(roomCam.tz, -0.88, 1.00);
+          }
+          roomCam.x += (roomCam.tx - roomCam.x) * k;
+          roomCam.y += (roomCam.ty - roomCam.y) * k;
+          roomCam.z += (roomCam.tz - roomCam.z) * k;
+        }
 
         // Character movement
         const dx = sim.targetX - sim.x, dz = sim.targetZ - sim.z, distLeft = Math.hypot(dx, dz);
@@ -4728,16 +4884,25 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           queueMesh(MESH.tileFrame, M4.trs(hwx, sampleTerrainY(hwx, hwz) + 0.10, hwz), pendingStructureId ? [0.55, 1.35, 0.85] : [1, 1, 1], 0.95, false);
         }
 
-        // ---- Compute Camera Eye Early (for interior room clamping & close-up Sim auto-hide) ----
-        const eye = [
-          cam.cx + Math.cos(cam.pitch) * Math.sin(cam.yaw) * cam.dist,
-          cam.cy + Math.sin(cam.pitch) * cam.dist,
-          cam.cz + Math.cos(cam.pitch) * Math.cos(cam.yaw) * cam.dist
-        ];
+        // ---- Compute Camera Eye & Look Target (True First-Person 360° Free-Look indoors!) ----
+        let eye, lookTarget;
         if (cameraMode === 'interior') {
-          eye[0] = clamp(eye[0], -1.14, 1.14);
-          eye[1] = clamp(eye[1], 0.72, 2.24);
-          eye[2] = clamp(eye[2], -1.06, 1.06);
+          eye = [
+            clamp(roomCam.x, -1.08, 1.08),
+            clamp(roomCam.y, 0.76, 1.90),
+            clamp(roomCam.z, -0.92, 1.02)
+          ];
+          const dirX = Math.cos(cam.pitch) * Math.sin(cam.yaw);
+          const dirY = Math.sin(cam.pitch);
+          const dirZ = Math.cos(cam.pitch) * Math.cos(cam.yaw);
+          lookTarget = [eye[0] + dirX, eye[1] + dirY, eye[2] + dirZ];
+        } else {
+          eye = [
+            cam.cx + Math.cos(cam.pitch) * Math.sin(cam.yaw) * cam.dist,
+            cam.cy + Math.sin(cam.pitch) * cam.dist,
+            cam.cz + Math.cos(cam.pitch) * Math.cos(cam.yaw) * cam.dist
+          ];
+          lookTarget = [cam.cx, cam.cy, cam.cz];
         }
 
         // 4. Explorer Character ("Your Sim") + Articulated Limbs + Mood Plumbob
@@ -4751,7 +4916,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const bodyY = floorY + bounce;
         const emLantern = 0.75 + curLight.winGlow * 0.25;
         const simCamDist = Math.hypot(eye[0] - sim.x, eye[2] - sim.z);
-        const hideSimClose = (cameraMode === 'interior' && simCamDist < 0.68);
+        const hideSimClose = (cameraMode === 'interior' && simCamDist < 0.80);
         if (!hideSimClose) {
           queueMesh(MESH.simBody, M4.trs(sim.x, bodyY, sim.z, sim.facing, avScale), [1, 1, 1], emLantern);
           const legSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.52 : 0;
@@ -4809,10 +4974,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         }
 
         // ---- Compute Projection & View Matrices ----
-        const fov = cameraMode === 'interior' ? 0.96 : (cameraMode === 'stargaze' ? 0.82 : 0.68);
-        const nearP = cameraMode === 'interior' ? 0.08 : 0.25;
-        const proj = M4.perspective(fov, cw / Math.max(1, ch), nearP, 155);
-        const view = M4.lookAt(eye, [cam.cx, cam.cy, cam.cz], [0, 1, 0]);
+        const aspect = cw / Math.max(1, ch);
+        const interiorBaseFov = aspect < 0.85 ? 1.24 : 1.02;
+        const fov = cameraMode === 'interior'
+          ? clamp(interiorBaseFov * cam.dist, 0.56, 1.52)
+          : (cameraMode === 'stargaze' ? 0.82 : 0.68);
+        const nearP = cameraMode === 'interior' ? 0.06 : 0.25;
+        const proj = M4.perspective(fov, aspect, nearP, 155);
+        const view = M4.lookAt(eye, lookTarget, [0, 1, 0]);
         lastVP = M4.mul(proj, view); lastInvVP = M4.invert(lastVP);
 
         const skyView = new Float32Array(view);
@@ -5014,15 +5183,15 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       requestAnimationFrame(renderFrame);
 
       return {
-        walkCharacterTo, walkCharacterInCabin, snapCharacterTo, setCameraPreset, focusOnTile, setWallsCutaway,
+        walkCharacterTo, walkCharacterInCabin, snapCharacterTo, setCameraPreset, cycleInteriorSpot, focusOnTile, setWallsCutaway,
         rebuildAvatar, rebuildPet, triggerPetHop, triggerMeteorShower, invalidateTerrainCache,
         getCameraMode: () => cameraMode,
         spinCharacter: rad => { sim.facing += rad; },
         triggerTilePop: k => tilePopTimers.set(k, performance.now()*0.001),
         triggerDecorPop: id => decorPopTimers.set(id, performance.now()*0.001),
         spawnFloatingText, spawnFloatingTextAt,
-        rotateBy: rad => { cam.targetYaw += rad; },
-        zoomBy: d => { const [lo, hi] = getDistBounds(); cam.targetDist = clamp(cam.targetDist + (cameraMode === 'interior' ? d * 0.14 : d), lo, hi); },
+        rotateBy: rad => { cam.targetYaw += (cameraMode === 'interior' ? -rad : rad); },
+        zoomBy: d => { const [lo, hi] = getDistBounds(); cam.targetDist = clamp(cam.targetDist + (cameraMode === 'interior' ? d * 0.048 : d), lo, hi); },
         setBuildHighlight: flag => { buildModeActive = flag; },
         setShadowsEnabled: flag => { shadowsEnabled = flag && shadowFboReady; }
       };
@@ -5057,14 +5226,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       // Sync Stargazing Mode Bar & discovered constellation chips
       const sgSum = document.getElementById('stargazeSummary');
       const sgChips = document.getElementById('stargazeChips');
-      if (sgSum) sgSum.innerHTML = `🔭 <strong>觀星 (${sg.discovered.length}/${CONSTELLATIONS.length})</strong><span class="mode-desc-long"> · 拖曳仰望星空點擊發光星座收集祝福</span>`;
+      if (sgSum) sgSum.innerHTML = `🔭 <strong>觀星 ${sg.discovered.length}/${CONSTELLATIONS.length}</strong><span class="mode-desc-long"> · 拖曳仰望星空點擊發光星座收集祝福</span>`;
       if (sgChips) {
         sgChips.innerHTML = CONSTELLATIONS.map(c => {
           const found = sg.discovered.includes(c.id);
           return `<span class="tag-chip ${found ? '' : 'resolved'}" style="cursor:pointer;opacity:${found ? 1 : 0.72};text-decoration:none;" data-sg-chip="${c.id}" title="${esc(c.lore)}">${c.icon} ${esc(c.name)}${found ? ' ✓' : ''}</span>`;
         }).join('');
         sgChips.querySelectorAll('[data-sg-chip]').forEach(el => {
-          el.addEventListener('click', () => discoverConstellation(el.dataset.sgChip));
+          el.addEventListener('click', () => {
+            discoverConstellation(el.dataset.sgChip);
+            if (isCompactViewport()) setStarListOpen(false);
+          });
         });
       }
 
@@ -5118,7 +5290,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       body.querySelectorAll('[data-cid]').forEach(b => b.addEventListener('click', () => resolveChoice(b.dataset.cid, b.dataset.clabel)));
       const qr = document.getElementById('btnQuickRest'); if (qr) qr.addEventListener('click', restInCabin);
-      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); if (isCompactViewport()) setStoryMinimized(true); showToast('🛋️ 已走進「真室內」虛擬房！拖曳 360° 環顧並點擊傢俱、火爐或寵物互動'); });
+      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); if (isCompactViewport()) setStoryMinimized(true); showToast('🛋️ 真室內自由漫遊：拖曳 360° 環顧、點地板走動、點「🚶 換位」切換窗景與爐火！'); });
       const qh = document.getElementById('btnQuickHearth'); if (qh) qh.addEventListener('click', warmByHearth);
       const qe = document.getElementById('btnQuickExplore'); if (qe) qe.addEventListener('click', () => { World3D.setCameraPreset('map'); if (isCompactViewport()) setStoryMinimized(true); showToast('直接點擊山坡花坡、瀑布谷或相鄰 3D 迷霧即可出門探險！'); });
       const rh = document.getElementById('btnRetHome'); if (rh) rh.addEventListener('click', returnToCabin);
@@ -5132,6 +5304,21 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     function isCompactViewport() {
       return window.innerWidth <= 920 || window.innerHeight <= 560;
     }
+    function setStarListOpen(open) {
+      const bar = document.getElementById('stargazeBar');
+      const btn = document.getElementById('btnToggleStarList');
+      if (bar) bar.classList.toggle('chips-open', open);
+      if (btn) {
+        btn.classList.toggle('active', open);
+        btn.textContent = open ? '✨ 收起 ▴' : '✨ 星座 ▾';
+      }
+    }
+    function dismissCompactPopups() {
+      if (!isCompactViewport()) return;
+      if (!document.getElementById('hudToolbarPill')?.classList.contains('collapsed')) setMenuOpen(false);
+      if (!document.getElementById('cameraDock')?.classList.contains('collapsed')) setCamDockOpen(false);
+      if (document.getElementById('stargazeBar')?.classList.contains('chips-open')) setStarListOpen(false);
+    }
     function setMenuOpen(open) {
       const tb = document.getElementById('hudToolbarPill');
       const nd = document.getElementById('hudNeedsPill');
@@ -5144,6 +5331,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
       if (open && isCompactViewport()) {
         setCamDockOpen(false);
+        setStarListOpen(false);
         setStoryMinimized(true);
       }
     }
@@ -5156,6 +5344,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (fold) fold.textContent = open ? '▾' : '▴';
       if (open && isCompactViewport()) {
         setMenuOpen(false);
+        setStarListOpen(false);
         setStoryMinimized(true);
       }
     }
@@ -5639,7 +5828,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.setCameraPreset('interior');
       if (isCompactViewport()) setCamDockOpen(false);
       renderDrawer();
-      showToast('🛋️ 已切換至「真室內」體驗！拖曳 360° 欣賞你的虛擬房間與窗外風景');
+      showToast('🛋️ 真室內 360° 自由漫遊：拖曳自由環顧、點地板走動、點「🚶 換位」切換窗景與爐火！');
     });
     document.getElementById('btnCamCabin').addEventListener('click', () => { World3D.setCameraPreset('cabin'); if (isCompactViewport()) setCamDockOpen(false); renderDrawer(); });
     document.getElementById('btnCamMap').addEventListener('click', () => { World3D.setCameraPreset('map'); if (isCompactViewport()) setCamDockOpen(false); renderDrawer(); });
@@ -5650,12 +5839,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       renderUI();
       showToast('🔭 觀星模式已展開！拖曳仰望極光星空並點擊發光星座收集祝福');
     });
+    document.getElementById('btnInteriorSpot')?.addEventListener('click', () => World3D.cycleInteriorSpot());
     document.getElementById('btnInteriorBuild').addEventListener('click', () => openDrawer('cabin_build'));
     document.getElementById('btnExitInterior').addEventListener('click', () => {
       World3D.setCameraPreset('cabin');
       World3D.setWallsCutaway(true);
       renderDrawer();
       showToast('🏡 已返回小屋剖面俯瞰視角。');
+    });
+    document.getElementById('btnToggleStarList')?.addEventListener('click', () => {
+      const isOpen = document.getElementById('stargazeBar')?.classList.contains('chips-open');
+      setStarListOpen(!isOpen);
     });
     document.getElementById('btnStarWish').addEventListener('click', makeStarWish);
     document.getElementById('btnExitStargaze').addEventListener('click', () => {
