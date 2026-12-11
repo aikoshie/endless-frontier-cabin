@@ -554,8 +554,8 @@
       <div id="hudToolbarPill" class="hud-pill toolbar-group">
         <button id="btnToggleAvatar" class="btn" type="button" title="模擬市民：自訂角色性別、髮型、服飾與配色">👤 造型</button>
         <button id="btnTogglePet" class="btn" type="button" title="領養與照顧你的 3D 療癒寵物夥伴">🐾 養寵</button>
-        <button id="btnToggleCabinBuild" class="btn" type="button" title="模擬市民：小屋內部 3D 傢俱佈置與真室內體驗">🪑 佈置</button>
-        <button id="btnToggleCityBuild" class="btn btn-sage" type="button" title="模擬城市：在荒野山坡蓋營火、瞭望塔、農田與驛站">🏗️ 聚落</button>
+        <button id="btnToggleCabinBuild" class="btn" type="button" title="模擬市民：小屋拓寬、二樓地下室擴建、3D 傢俱與室內模式">🪑 佈置</button>
+        <button id="btnToggleCityBuild" class="btn btn-sage" type="button" title="模擬城市：在荒野山坡蓋營火、瞭望塔、農田、鋸木工坊、風車與祭壇">🏗️ 聚落</button>
         <button id="btnToggleBag" class="btn" type="button" title="背包、因果標籤與冒險日誌">🎒 背包</button>
         <button id="btnOpenAI" class="btn btn-slate" type="button" title="設定最新 Gemini 4/3.x API 或防呆橋接">✨ AI</button>
         <button id="btnUndo" class="btn" type="button" title="復原上一步">↩</button>
@@ -569,19 +569,21 @@
       <button id="btnCancelPlace" class="btn" style="min-height:28px;padding:2px 9px;" type="button">取消</button>
     </div>
 
-    <!-- True Interior Room Experience Bar -->
+    <!-- Interior Mode Bar (First-Person 360° + Top-Down Overhead + Multi-Floor Switcher) -->
     <div id="interiorBar" class="mode-bar interior">
       <div class="mode-bar-row">
-        <span class="mode-bar-title">🛋️ <strong id="interiorSpotLabel">房中環視</strong><span class="mode-desc-long"> · 拖曳 360° 環顧、點地板或方向鍵自由走動、縮放廣角</span></span>
+        <span class="mode-bar-title">🛋️ <strong id="interiorSpotLabel">1F 房中環視</strong><span class="mode-desc-long"> · 拖曳 360°、點「🦅 俯瞰」或拉遠從正上方鳥瞰全屋</span></span>
         <div class="mode-bar-btns">
-          <button id="btnInteriorSpot" class="btn btn-mini" type="button" title="切換室內欣賞視角（房中／窗景／爐火／書桌／全景）">🚶 換位</button>
-          <button id="btnInteriorBuild" class="btn btn-primary btn-mini" type="button">🪑 佈置</button>
-          <button id="btnExitInterior" class="btn btn-mini" type="button">🏡 返回</button>
+          <button id="btnInteriorFloor" class="btn btn-mini btn-sage" style="display:none;" type="button" title="切換樓層（B1 地下室／1F 一樓／2F 二樓）">🪜 1F</button>
+          <button id="btnInteriorView" class="btn btn-mini" type="button" title="切換第一人稱 360° 漫遊／正上方鳥瞰俯瞰視角">🦅 俯瞰</button>
+          <button id="btnInteriorSpot" class="btn btn-mini" type="button" title="切換室內欣賞機位或俯瞰角度">🚶<span class="btn-label-wide"> 換位</span></button>
+          <button id="btnInteriorBuild" class="btn btn-primary btn-mini" type="button">🪑<span class="btn-label-wide"> 佈置</span></button>
+          <button id="btnExitInterior" class="btn btn-mini" type="button" title="離開室內模式">🏡<span class="btn-label-wide"> 返回</span></button>
         </div>
       </div>
     </div>
 
-    <!-- True Interior Bottom-Right Mini Free-Walk Pad -->
+    <!-- Interior Mode Bottom-Right Mini Free-Walk Pad -->
     <div id="roomWalkPad" class="room-walk-pad" aria-label="室內自由走動方向鍵">
       <button class="walk-btn up" data-walk="w" type="button" title="往前走">▲</button>
       <button class="walk-btn left" data-walk="a" type="button" title="往左走">◀</button>
@@ -610,7 +612,7 @@
           <button id="btnCamFold" class="cam-fold-btn" type="button" title="收合或展開鏡頭控制列">▾</button>
         </div>
         <div class="cam-body">
-          <button id="btnCamInterior" class="cam-btn" type="button" title="走進小屋內 360° 體驗真實虛擬房間">🛋️ 真室內</button>
+          <button id="btnCamInterior" class="cam-btn" type="button" title="進入室內模式：支援 360° 漫遊、縮小正上方俯瞰與多樓層切換">🛋️ 室內模式</button>
           <button id="btnCamCabin" class="cam-btn active" type="button" title="拉近至模擬市民小屋剖面視角">🏡 小屋</button>
           <button id="btnCamMap" class="cam-btn" type="button" title="拉遠俯瞰光遇式山川坡地與雲海全景">🗺️ 山川</button>
           <button id="btnCamStargaze" class="cam-btn" type="button" title="抬頭仰望繁星、極光、流星與互動星座">🔭 觀星</button>
@@ -621,7 +623,7 @@
           </div>
           <div class="cam-row">
             <button id="btnZoomIn" class="cam-btn" type="button" title="拉近鏡頭">＋</button>
-            <button id="btnZoomOut" class="cam-btn" type="button" title="拉遠鏡頭">－</button>
+            <button id="btnZoomOut" class="cam-btn" type="button" title="拉遠鏡頭（室內模式可拉遠至正上方鳥瞰）">－</button>
           </div>
           <button id="btnCycleTime" class="cam-btn" type="button" title="切換晨／晝／暮／夜 3D 光影與即時陰影">☀️ 光影</button>
           <button id="btnCycleWeather" class="cam-btn" type="button" title="切換雲海霞光／晴朗／細雨／飄雪／極光">🌦️ 天氣</button>
@@ -635,19 +637,20 @@
       <div id="storyHeader" class="story-head">
         <div class="story-title-wrap">
           <h2 id="storyTitle" class="story-title">壁爐微光下的邊境小屋</h2>
-          <div id="storySub" class="story-sub">小屋安全區 · 光遇山川雲海＋真室內漫遊已啟動</div>
+          <div id="storySub" class="story-sub">小屋安全區 · 室內模式＋可擴建多樓層莊園已啟動</div>
         </div>
         <button id="btnMinStory" class="btn" style="min-height:28px;padding:3px 9px;" type="button">收合</button>
       </div>
       <div id="storyBody" class="story-body"></div>
     </section>
 
-    <!-- Bottom-Right Sims & SimCity Build / Avatar / Pet / Bag / World Drawer -->
-    <aside id="drawerDock" class="drawer-dock" aria-label="角色造型、養寵、建造、背包與因果抽屜">
+    <!-- Bottom-Right Sims & SimCity Build / Expansion / Avatar / Pet / Bag / World Drawer -->
+    <aside id="drawerDock" class="drawer-dock" aria-label="角色造型、養寵、建造、擴建、背包與因果抽屜">
       <div class="drawer-tabs">
         <button class="drawer-tab" data-dtab="avatar" type="button">👤 造型</button>
         <button class="drawer-tab" data-dtab="pet" type="button">🐾 寵物</button>
         <button class="drawer-tab active" data-dtab="cabin_build" type="button">🪑 小屋</button>
+        <button class="drawer-tab" data-dtab="cabin_expand" type="button">🏠 擴建</button>
         <button class="drawer-tab" data-dtab="city_build" type="button">🏗️ 聚落</button>
         <button class="drawer-tab" data-dtab="bag" type="button">🎒 背包</button>
         <button class="drawer-tab" data-dtab="world" type="button">🦋 因果</button>
@@ -947,7 +950,7 @@
     ];
 
     const BIOMES = {
-      cabin:          { icon: '🏡', name: '邊境小屋',     top: [0.38, 0.56, 0.31], desc: '座落於晨曦山坡上的 3D 庇護所，可切換「真室內」漫遊佈置並照顧寵物。' },
+      cabin:          { icon: '🏡', name: '邊境小屋',     top: [0.38, 0.56, 0.31], desc: '座落於晨曦山坡上的 3D 庇護所，支援室內模式漫遊／俯瞰，還可拓寬房屋、加蓋二樓與地下室！' },
       mist_pine:      { icon: '🌲', name: '翠霧松林坡',   top: [0.27, 0.46, 0.29], desc: '隨山勢起伏的蒼翠松林緩坡，晨風與光之微粒在林間輕舞。' },
       waterwheel:     { icon: '🌊', name: '水車瀑布谷',   top: [0.33, 0.50, 0.34], desc: '山泉順著青苔石階傾瀉成飛瀑，推動古舊黑木水車與清澈溪流。' },
       sunlit_meadow:  { icon: '🌻', name: '光遇晨曦花坡', top: [0.46, 0.62, 0.32], desc: '宛如雲野般的金色柔光花坡，微風拂過草海與飛舞的光之微粒。' },
@@ -961,7 +964,7 @@
     function smoothstep(e0, e1, x) { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
     function sampleTerrainY(wx, wz) {
       const cabDist = Math.max(Math.abs(wx), Math.abs(wz));
-      const hillBlend = smoothstep(1.52, 2.55, cabDist);
+      const hillBlend = smoothstep(2.45, 3.25, cabDist);
       const macroSlope = (-wz * 0.082 - wx * 0.042);
       const rolling = Math.sin(wx * 0.24 + 0.45) * 0.42 + Math.cos(wz * 0.22 - 0.35) * 0.38
                     + Math.sin((wx + wz) * 0.16) * 0.32;
@@ -974,7 +977,7 @@
     const WEATHER_CATALOG = [
       { id: 'cloud_sea', icon: '🌤️', name: '雲海霞光', desc: '金色流動雲海與飄浮光粒，如光遇晨島般寧靜溫暖。', fogTint: [1.06, 1.00, 0.94], sunBoost: 1.06, aurora: 0.0 },
       { id: 'clear',     icon: '☀️', name: '晴朗微風', desc: '澄澈天穹、遠山雪峰一覽無遺，金色微塵在草坡飄舞。', fogTint: [1.00, 1.04, 1.06], sunBoost: 1.12, aurora: 0.0 },
-      { id: 'rain',      icon: '🌧️', name: '細雨微霧', desc: '溫柔雨絲灑落屋簷與溪谷，在真室內聽雨烤火特別療癒。', fogTint: [0.76, 0.84, 0.92], sunBoost: 0.62, aurora: 0.0 },
+      { id: 'rain',      icon: '🌧️', name: '細雨微霧', desc: '溫柔雨絲灑落屋簷與溪谷，在室內模式聽雨烤火特別療癒。', fogTint: [0.76, 0.84, 0.92], sunBoost: 0.62, aurora: 0.0 },
       { id: 'snow',      icon: '❄️', name: '靜謐飄雪', desc: '銀白雪花緩緩飄落松林山坡，讓屋內鑄鐵火爐更顯溫暖。', fogTint: [0.92, 0.96, 1.04], sunBoost: 0.78, aurora: 0.12 },
       { id: 'aurora',    icon: '🌌', name: '極光星霧', desc: '翡翠與紫羅蘭極光在蒼穹流動，滿天繁星閃爍不息。',     fogTint: [0.78, 0.92, 1.02], sunBoost: 0.75, aurora: 1.0 }
     ];
@@ -1010,13 +1013,44 @@
       bandage:       { stamina: 0,  hp: 30, sanity: 0,  msg: '妥善包紮擦傷，生命恢復！' }
     };
 
-    // Sims Cabin Interior Furniture
+    // Multi-Floor Cabin Expansion & Future Wing Blueprints
+    const DEFAULT_EXPANSION = {
+      widthTier: 0,          // 0: 經典原木小屋 | 1: 寬敞拓寬木屋 | 2: 邊境莊園大宅
+      hasSecondFloor: false, // 2F 星空觀景閣樓
+      hasBasement: false,    // B1 石砌秘境地下室
+      hasSunroom: false,     // 未來開展：南側陽光玻璃花房
+      hasRoofDeck: false     // 未來開展：屋頂觀星露台
+    };
+    function getCabinDims(exp) {
+      const wt = clamp(Number(exp?.widthTier || 0), 0, 2);
+      if (wt === 2) return { halfW: 2.52, halfD: 2.00, wt: 2, label: '邊境莊園大宅' };
+      if (wt === 1) return { halfW: 1.98, halfD: 1.66, wt: 1, label: '寬敞拓寬木屋' };
+      return { halfW: 1.36, halfD: 1.26, wt: 0, label: '經典原木小屋' };
+    }
+
+    const EXPANSION_CATALOG = [
+      { id: 'widen_1',      icon: '🏠', name: '房屋拓寬 I · 寬敞木屋',     cost: [{ id: 'pine_wood', qty: 3 }], buff: { restStamina: 10, hpMaxBonus: 10 }, desc: '將 1F 室內空間大幅拓寬 +80%（3.96×3.32），加大全景木窗並解鎖「暖絨長沙發」與「實木長餐桌」！' },
+      { id: 'widen_2',      icon: '🏰', name: '房屋拓寬 II · 邊境莊園大宅', req: 'widen_1', cost: [{ id: 'pine_wood', qty: 4 }, { id: 'bronze_gear', qty: 1 }], buff: { restHp: 15, restStamina: 15, hpMaxBonus: 20 }, desc: '升級為雙開窗宏偉邊境莊園（5.04×4.00），附實木廊柱與寬敞大廳，解鎖「直立木鋼琴」！' },
+      { id: 'second_floor', icon: '⬆️', name: '增建二樓 · 星空觀景閣樓',   cost: [{ id: 'pine_wood', qty: 3 }, { id: 'bronze_gear', qty: 1 }], buff: { restSanity: 14 }, desc: '架設實木樓梯與完整可漫遊 2F 閣樓！室內模式可隨時切換 1F／2F，解鎖「黃銅望遠鏡」與「雲朵臥榻」！' },
+      { id: 'basement',     icon: '⬇️', name: '開鑿地下室 · 石砌秘境地窖', cost: [{ id: 'pine_wood', qty: 3 }, { id: 'bronze_gear', qty: 1 }], buff: { restHp: 10, dailyWood: 1 }, desc: '於屋底鑿出溫暖火把石砌地下室（B1）與戶外地窖門！可切換至 B1 漫遊或正上方俯瞰，解鎖「煉金台」與「泡湯池」！' },
+      { id: 'sunroom',      icon: '🌿', name: '擴建陽光玻璃花房',           cost: [{ id: 'pine_wood', qty: 3 }, { id: 'silver_shroom', qty: 1 }], buff: { dailyTea: 1, dailyWood: 1, restSanity: 10 }, desc: '於屋側延伸透光木框玻璃花房與微光草藥壇！每日自動收成 +1 安神草茶、+1 松木，莊園外觀更夢幻！' },
+      { id: 'roof_deck',    icon: '🔭', name: '加蓋屋頂觀星露台', req: 'second_floor', cost: [{ id: 'pine_wood', qty: 3 }, { id: 'bronze_gear', qty: 1 }], buff: { restSanity: 18 }, desc: '於二樓屋頂打造挑高木造露台、提燈柱與護欄，大幅強化觀星氛圍與休整精神恢復！' }
+    ];
+
+    // Sims Cabin Interior Furniture across 1F, Widened Wings, 2F Loft & B1 Basement
     const CABIN_CATALOG = [
-      { id: 'iron_stove',      name: '🔥 鑄鐵暖心火爐', cost: [{ id: 'pine_wood', qty: 2 }], buff: { restHp: 20, restStamina: 15, warmthBonus: 15 }, desc: '鑄鐵壁爐＋銅茶壺：休息生命 +20、體力 +15，爐火常暖！點擊 3D 火爐可直接取暖煮熱湯' },
-      { id: 'woven_rug',       name: '暖絨編織地毯',   cost: [{ id: 'pine_wood', qty: 1 }], buff: { restStamina: 10 }, desc: '鋪於木屋中央地板：休息體力額外 +10' },
-      { id: 'herb_rack',       name: '乾燥草藥木架',   cost: [{ id: 'pine_wood', qty: 2 }], buff: { restSanity: 12 },  desc: '立於屋角：散發草木清香，休息精神額外 +12' },
-      { id: 'carto_bookshelf', name: '探險家典籍書架', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'bronze_gear', qty: 1 }], buff: { moveDiscount: 1, restSanity: 8 }, desc: '移動體力消耗 -1、休息精神 +8' },
-      { id: 'tea_table',       name: '手工草藥茶几',   cost: [{ id: 'pine_wood', qty: 1 }, { id: 'silver_shroom', qty: 1 }], buff: { dailyTea: 1 }, desc: '每日晨光自動備好 +1 杯安神草茶！' }
+      { id: 'iron_stove',       floor: '1f', name: '🔥 鑄鐵暖心火爐',   cost: [{ id: 'pine_wood', qty: 2 }], buff: { restHp: 20, restStamina: 15, warmthBonus: 15 }, desc: '鑄鐵壁爐＋銅茶壺：休息生命 +20、體力 +15，爐火常暖！點擊 3D 火爐可直接取暖煮熱湯' },
+      { id: 'woven_rug',        floor: '1f', name: '🧶 暖絨編織地毯',   cost: [{ id: 'pine_wood', qty: 1 }], buff: { restStamina: 10 }, desc: '鋪於 1F 中央地板：休息體力額外 +10' },
+      { id: 'herb_rack',        floor: '1f', name: '🌿 乾燥草藥木架',   cost: [{ id: 'pine_wood', qty: 2 }], buff: { restSanity: 12 },  desc: '立於屋角：散發草木清香，休息精神額外 +12' },
+      { id: 'carto_bookshelf',  floor: '1f', name: '📚 探險家典籍書架', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'bronze_gear', qty: 1 }], buff: { moveDiscount: 1, restSanity: 8 }, desc: '移動體力消耗 -1、休息精神 +8' },
+      { id: 'tea_table',        floor: '1f', name: '🍵 手工草藥茶几',   cost: [{ id: 'pine_wood', qty: 1 }, { id: 'silver_shroom', qty: 1 }], buff: { dailyTea: 1 }, desc: '每日晨光自動備好 +1 杯安神草茶！' },
+      { id: 'lounge_sofa',      floor: '1f', minWidthTier: 1, name: '🛋️ 復古暖絨長沙發', cost: [{ id: 'pine_wood', qty: 2 }], buff: { restSanity: 14, restStamina: 10 }, desc: '【拓寬 I 解鎖】擺於右翼客廳區，點擊小憩立刻恢復精神 +12！' },
+      { id: 'banquet_table',    floor: '1f', minWidthTier: 1, name: '🍽️ 實木長餐桌燭台', cost: [{ id: 'pine_wood', qty: 2 }], buff: { restHp: 14, restStamina: 12 }, desc: '【拓寬 I 解鎖】擺於左翼餐廳區，點擊享用熱食恢復體力 +18！' },
+      { id: 'grand_piano',      floor: '1f', minWidthTier: 2, name: '🎹 邊境直立木鋼琴', cost: [{ id: 'pine_wood', qty: 3 }, { id: 'bronze_gear', qty: 1 }], buff: { restSanity: 20 }, desc: '【拓寬 II 解鎖】莊園大廳奢華擺設！點擊彈奏樂曲，精神 +18 並讓寵物開心跳舞！' },
+      { id: 'loft_telescope',   floor: '2f', reqExp: 'second_floor', name: '🔭 閣樓黃銅望遠鏡', cost: [{ id: 'pine_wood', qty: 1 }, { id: 'bronze_gear', qty: 1 }], buff: { restSanity: 15 }, desc: '【2F 二樓專屬】架於二樓全景窗旁，點擊直接展開觀星並恢復精神 +12！' },
+      { id: 'loft_daybed',      floor: '2f', reqExp: 'second_floor', name: '🌙 雲朵星空臥榻',   cost: [{ id: 'pine_wood', qty: 2 }], buff: { restStamina: 18, restSanity: 16 }, desc: '【2F 二樓專屬】伴隨窗外雲海與極光小睡，休息體力 +18、精神 +16！' },
+      { id: 'cellar_alchemy',   floor: 'b1', reqExp: 'basement',     name: '⚗️ 地底煉金工匠台', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'bronze_gear', qty: 1 }], buff: { dailyGear: 1 }, desc: '【B1 地下室專屬】每日晨光自動鍛造 +1 古青銅齒輪，點擊可提煉安神草茶！' },
+      { id: 'cellar_hotspring', floor: 'b1', reqExp: 'basement',     name: '♨️ 地熱石砌泡湯池', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'silver_shroom', qty: 1 }], buff: { restHp: 25, restStamina: 20 }, desc: '【B1 地下室專屬】熱氣蒸騰的發光地熱溫泉池！點擊泡湯立刻恢復生命 +25、體力 +25！' }
     ];
 
     // SimCity Wilderness Settlement Structures (built on ANY discovered non-cabin tile!)
@@ -1024,7 +1058,10 @@
       { id: 'outpost_campfire', icon: '🔥', name: '前哨營火',     cost: [{ id: 'pine_wood', qty: 1 }], desc: '照亮荒野夜色！經過恢復精神 +6，並減少返程消耗。' },
       { id: 'watchtower',       icon: '🗼', name: '邊境瞭望塔',   cost: [{ id: 'pine_wood', qty: 2 }], desc: '立即驅散四周 4 格 3D 迷霧！一次俯瞰鄰近地形。' },
       { id: 'star_farm',        icon: '🌾', name: '星露農田',     cost: [{ id: 'pine_wood', qty: 2 }], desc: '模擬城市資源產出：每日休整自動收成 +1 肉條與 +1 松木！' },
-      { id: 'supply_depot',     icon: '🛖', name: '荒野補給驛站', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'bronze_gear', qty: 1 }], desc: '全域移動消耗 -1（可疊加），每日額外補充 +1 松木。' }
+      { id: 'supply_depot',     icon: '🛖', name: '荒野補給驛站', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'bronze_gear', qty: 1 }], desc: '全域移動消耗 -1（可疊加），每日額外補充 +1 松木。' },
+      { id: 'lumber_mill',      icon: '🪚', name: '溪畔鋸木工坊', cost: [{ id: 'pine_wood', qty: 2 }], desc: '高效產木建設！每日休整自動產出 +3 乾燥松木，大幅加速拓寬房屋與加蓋二樓地下室！' },
+      { id: 'windmill_bakery',  icon: '🌬️', name: '坡地風車磨坊', cost: [{ id: 'pine_wood', qty: 3 }, { id: 'bronze_gear', qty: 1 }], desc: '會旋轉的 3D 山坡風車地標！每日自動產出 +2 風乾肉條並提升精神恢復！' },
+      { id: 'crystal_shrine',   icon: '⛩️', name: '星輝癒合祭壇', cost: [{ id: 'pine_wood', qty: 2 }, { id: 'silver_shroom', qty: 1 }], desc: '懸浮發光星晶的靜謐祭壇！每日自動凝聚 +1 銀霧菇，休整精神額外 +12！' }
     ];
 
     const VALID_LANDMARKS = ['none', 'giant_mushroom', 'crystal_spire', 'obsidian_obelisk', 'ancient_torii', 'stone_fountain', 'floating_lanterns'];
@@ -1148,11 +1185,24 @@
       };
       return st.stargazing;
     }
+    function ensureExpansion(st) {
+      if (!st.cabin || typeof st.cabin !== 'object') st.cabin = { level: 1, warmth: 75, decor: [] };
+      const raw = (st.cabin.expansion && typeof st.cabin.expansion === 'object') ? st.cabin.expansion : {};
+      st.cabin.expansion = {
+        widthTier: clamp(Math.round(Number(raw.widthTier) || 0), 0, 2),
+        hasSecondFloor: Boolean(raw.hasSecondFloor),
+        hasBasement: Boolean(raw.hasBasement),
+        hasSunroom: Boolean(raw.hasSunroom),
+        hasRoofDeck: Boolean(raw.hasRoofDeck && raw.hasSecondFloor)
+      };
+      return st.cabin.expansion;
+    }
     function ensureAllExtras(st) {
       ensureAvatar(st);
       ensurePet(st);
       ensureWeather(st);
       ensureStargazing(st);
+      ensureExpansion(st);
       return st;
     }
 
@@ -1164,15 +1214,17 @@
         weather: 'cloud_sea',
         stargazing: { discovered: [], wishes: 0 },
         inventory: [
-          { id: 'torch',     name: '松脂火把', qty: 2, tag: 'light',    desc: '驅散迷霧與寒意，探險時提供關鍵優勢' },
-          { id: 'ration',    name: '風乾肉條', qty: 3, tag: 'food',     desc: '可使用：體力 +25、生命 +5（也可餵寵物點心！）' },
-          { id: 'calm_tea',  name: '安神草茶', qty: 1, tag: 'food',     desc: '可使用：精神 +25、體力 +5' },
-          { id: 'rope',      name: '粗麻繩索', qty: 1, tag: 'tool',     desc: '攀爬山崖遺跡或拉起受困者時實用' },
-          { id: 'pine_wood', name: '乾燥松木', qty: 4, tag: 'material', desc: '可建造小屋 3D 火爐／傢俱或荒野聚落建築！' }
+          { id: 'torch',         name: '松脂火把',   qty: 2, tag: 'light',    desc: '驅散迷霧與寒意，探險時提供關鍵優勢' },
+          { id: 'ration',        name: '風乾肉條',   qty: 3, tag: 'food',     desc: '可使用：體力 +25、生命 +5（也可餵寵物點心！）' },
+          { id: 'calm_tea',      name: '安神草茶',   qty: 1, tag: 'food',     desc: '可使用：精神 +25、體力 +5' },
+          { id: 'rope',          name: '粗麻繩索',   qty: 1, tag: 'tool',     desc: '攀爬山崖遺跡或拉起受困者時實用' },
+          { id: 'pine_wood',     name: '乾燥松木',   qty: 6, tag: 'material', desc: '可建造小屋 3D 火爐／傢俱、拓寬房屋、蓋二樓地下室或聚落建築！' },
+          { id: 'bronze_gear',   name: '古青銅齒輪', qty: 2, tag: 'material', desc: '精密結構建材：用於增建二樓、開鑿地下室、莊園大宅與高階建設' },
+          { id: 'silver_shroom', name: '銀霧菇',     qty: 1, tag: 'material', desc: '微光靈菇：可用於建造陽光玻璃花房、地熱泡湯池與星輝祭壇' }
         ],
-        cabin: { level: 1, warmth: 75, decor: [{ id: 'hearth_stone', name: '溫熱壁爐石', buff: { restStamina: 15 }, desc: '鑲嵌於壁爐前：休息體力額外 +15' }] },
+        cabin: { level: 1, warmth: 75, expansion: deepClone(DEFAULT_EXPANSION), decor: [{ id: 'hearth_stone', name: '溫熱壁爐石', buff: { restStamina: 15 }, desc: '鑲嵌於壁爐前：休息體力額外 +15' }] },
         map: {
-          '0,0':  { biome: 'cabin',         name: '邊境小屋',     visited: 1, cleared: true,  note: '座落於山坡晨光中的 3D 庇護所，可切換「真室內」體驗房間。', poi: 'home', structure: null, landmark3d: 'none' },
+          '0,0':  { biome: 'cabin',         name: '邊境小屋',     visited: 1, cleared: true,  note: '座落於山坡晨光中的 3D 庇護所，可切換「室內模式」漫遊／俯瞰並拓寬擴建。', poi: 'home', structure: null, landmark3d: 'none' },
           '0,-1': { biome: 'sunlit_meadow', name: '光遇晨曦花坡', visited: 0, cleared: false, note: '小屋北側起伏的金色花坡，遠眺雪峰與飛翔的雲翼白鰩。', poi: 'sunlit_meadow', structure: null, landmark3d: 'none' },
           '1,0':  { biome: 'waterwheel',    name: '水車瀑布谷',   visited: 0, cleared: false, note: '東側山泉傾瀉成飛瀑，順坡匯入清澈反光溪谷。', poi: 'waterwheel', structure: null, landmark3d: 'none' }
         },
@@ -1249,8 +1301,8 @@
 
     let currentScene = {
       title: '山坡晨光中的 3D 邊境小屋',
-      subtitle: '小屋安全區 · 光遇式山川雲海、真室內漫遊與 3D 養寵已啟動',
-      narrative: '柔金晨光掠過起伏的花坡與飛瀑溪谷，雲翼白鰩在遠方雪峰與雲海間滑翔。你可以：\n• 點右側「🛋️ 真室內」走進木屋 360° 體驗自己的溫馨房間，或開「🪑 佈置」放上鑄鐵火爐與傢俱\n• 點上方「🐾 養寵」摸摸身旁的 3D 夥伴「小雲朵」，切換「🌦️ 天氣」或點「🔭 觀星」仰望極光與星座\n• 點擊門外山坡地塊（花坡、瀑布水車谷）與相鄰迷霧踏上無盡邊境探險！',
+      subtitle: '小屋安全區 · 室內模式、可拓寬多樓層莊園與 3D 養寵已啟動',
+      narrative: '柔金晨光掠過起伏的花坡與飛瀑溪谷，雲翼白鰩在遠方雪峰與雲海間滑翔。你可以：\n• 點「🛋️ 室內模式」在屋內 360° 漫遊，也能拉遠或點「🦅 俯瞰」從正上方鳥瞰全屋\n• 開「🏠 擴建」把木屋拓寬成大莊園、增建二樓閣樓、開鑿石砌地下室、陽光玻璃花房與屋頂觀星露台！\n• 點「🏗️ 聚落」在山坡蓋鋸木工坊、風車磨坊、星輝祭壇，或踏入四周迷霧展開無盡探險！',
       callbackNotice: null, lastDeltaPills: [], choices: []
     };
 
@@ -1338,6 +1390,8 @@
         };
         World3D.rebuildAvatar(state.player.avatar);
         World3D.rebuildPet(state.pet);
+        World3D.rebuildCabin(ensureExpansion(state), false);
+        World3D.setActiveFloor('1f', false);
         World3D.invalidateTerrainCache();
         World3D.snapCharacterTo(p.pos.x, p.pos.y);
         World3D.focusOnTile(p.pos.x, p.pos.y, state.meta.mode === 'cabin');
@@ -1488,22 +1542,48 @@
       return { isConfigured, formatTime, setStatus, ping, push, pull, applyCloudSave, scheduleAutoSync, checkOnStartup };
     })();
 
+    function hasExpansion(expId, st = state) {
+      const ex = ensureExpansion(st);
+      if (expId === 'widen_1') return ex.widthTier >= 1;
+      if (expId === 'widen_2') return ex.widthTier >= 2;
+      if (expId === 'second_floor') return ex.hasSecondFloor;
+      if (expId === 'basement') return ex.hasBasement;
+      if (expId === 'sunroom') return ex.hasSunroom;
+      if (expId === 'roof_deck') return ex.hasRoofDeck;
+      return false;
+    }
+
     function getGlobalBuffs(st) {
-      const b = { restHp: 0, restStamina: 0, restSanity: 0, warmthBonus: 0, moveDiscount: 0, dailyTea: 0, farms: 0, depots: 0, campfires: 0, towers: 0 };
-      for (const d of (st.cabin.decor || [])) {
-        if (!d.buff) continue;
-        if (d.buff.restHp) b.restHp += d.buff.restHp;
-        if (d.buff.restStamina) b.restStamina += d.buff.restStamina;
-        if (d.buff.restSanity) b.restSanity += d.buff.restSanity;
-        if (d.buff.warmthBonus) b.warmthBonus += d.buff.warmthBonus;
-        if (d.buff.moveDiscount) b.moveDiscount += d.buff.moveDiscount;
-        if (d.buff.dailyTea) b.dailyTea += d.buff.dailyTea;
+      const b = {
+        restHp: 0, restStamina: 0, restSanity: 0, warmthBonus: 0, moveDiscount: 0, hpMaxBonus: 0,
+        dailyTea: 0, dailyWood: 0, dailyGear: 0, dailyShroom: 0, dailyRation: 0,
+        farms: 0, depots: 0, campfires: 0, towers: 0, mills: 0, windmills: 0, shrines: 0
+      };
+      const addBuffObj = obj => {
+        if (!obj) return;
+        if (obj.restHp) b.restHp += obj.restHp;
+        if (obj.restStamina) b.restStamina += obj.restStamina;
+        if (obj.restSanity) b.restSanity += obj.restSanity;
+        if (obj.warmthBonus) b.warmthBonus += obj.warmthBonus;
+        if (obj.moveDiscount) b.moveDiscount += obj.moveDiscount;
+        if (obj.hpMaxBonus) b.hpMaxBonus += obj.hpMaxBonus;
+        if (obj.dailyTea) b.dailyTea += obj.dailyTea;
+        if (obj.dailyWood) b.dailyWood += obj.dailyWood;
+        if (obj.dailyGear) b.dailyGear += obj.dailyGear;
+        if (obj.dailyShroom) b.dailyShroom += obj.dailyShroom;
+      };
+      for (const d of (st.cabin?.decor || [])) addBuffObj(d.buff);
+      for (const e of EXPANSION_CATALOG) {
+        if (hasExpansion(e.id, st)) addBuffObj(e.buff);
       }
       for (const tile of Object.values(st.map || {})) {
-        if (tile.structure === 'star_farm') b.farms += 1;
-        else if (tile.structure === 'supply_depot') { b.depots += 1; b.moveDiscount += 1; }
+        if (tile.structure === 'star_farm') { b.farms += 1; b.dailyWood += 1; b.dailyRation += 1; }
+        else if (tile.structure === 'supply_depot') { b.depots += 1; b.moveDiscount += 1; b.dailyWood += 1; }
         else if (tile.structure === 'outpost_campfire') b.campfires += 1;
         else if (tile.structure === 'watchtower') b.towers += 1;
+        else if (tile.structure === 'lumber_mill') { b.mills += 1; b.dailyWood += 3; }
+        else if (tile.structure === 'windmill_bakery') { b.windmills += 1; b.dailyRation += 2; b.restSanity += 8; }
+        else if (tile.structure === 'crystal_shrine') { b.shrines += 1; b.dailyShroom += 1; b.restSanity += 12; }
       }
       b.moveDiscount = Math.min(4, b.moveDiscount);
       return b;
@@ -1874,6 +1954,16 @@
         pet: { name: pet.name, species: petSp, affection: pet.affection, hunger: pet.hunger, following: pet.following },
         stargazingDiscovered: sg.discovered.length,
         inventory: state.inventory.map(i => ({ id: i.id, name: i.name, qty: i.qty, tag: i.tag })),
+        cabinExpansion: (() => {
+          const ex = ensureExpansion(state);
+          return {
+            tier: getCabinDims(ex).label,
+            secondFloor: ex.hasSecondFloor,
+            basement: ex.hasBasement,
+            sunroom: ex.hasSunroom,
+            roofDeck: ex.hasRoofDeck
+          };
+        })(),
         cabinDecor: state.cabin.decor.map(d => d.name),
         settlementSummary: getGlobalBuffs(state),
         localMap3x3,
@@ -2368,8 +2458,8 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (cost > 0) pills.push({ text: `返程體力 -${cost}`, kind: 'neg' });
       pills.push({ text: '安心感 精神 +6', kind: 'pos' });
       currentScene = {
-        title: '推門歸來：3D 邊境小屋', subtitle: '小屋安全區 · 點擊床鋪休整、切換「真室內」或陪寵物玩耍',
-        narrative: '你推開松木門回到溫暖壁爐旁。點床鋪休整一夜即可收成你在荒野建造的星露農田與驛站產出，也能點右側「🛋️ 真室內」走進房間細細欣賞！',
+        title: '推門歸來：3D 邊境小屋', subtitle: '小屋安全區 · 點擊床鋪休整、切換「室內模式」或擴建多樓層莊園',
+        narrative: '你推開松木門回到溫暖壁爐旁。點床鋪休整一夜即可收成你在荒野建造的農田、工坊與祭壇產出，也能點「🛋️ 室內模式」在屋內 360° 漫遊或正上方俯瞰！',
         callbackNotice: null, lastDeltaPills: pills, choices: []
       };
       World3D.walkCharacterTo(0, 0, true);
@@ -2382,6 +2472,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       if (state.meta.mode !== 'cabin') { showToast('請先折返小屋才能在床鋪休整過夜！'); return; }
       pushUndoSnapshot();
       const buffs = getGlobalBuffs(state);
+      state.player.hpMax = 100 + (buffs.hpMaxBonus || 0);
       const hpG = 20 + buffs.restHp, staG = 45 + buffs.restStamina, sanG = 35 + buffs.restSanity;
       state.player.hp = clamp(state.player.hp + hpG, 0, state.player.hpMax);
       state.player.stamina = clamp(state.player.stamina + staG, 0, state.player.staminaMax);
@@ -2391,24 +2482,31 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       const pet = ensurePet(state);
       pet.hunger = clamp(pet.hunger - 12, 15, 100);
-      const cozyPet = hasDecor('iron_stove') || hasDecor('woven_rug');
+      const cozyPet = hasDecor('iron_stove') || hasDecor('woven_rug') || hasDecor('lounge_sofa');
       if (cozyPet) pet.affection = clamp(pet.affection + 5, 0, 100);
 
       const pills = [{ text: `進入第 ${state.meta.day} 天`, kind: 'info' }, { text: `生命 +${hpG}`, kind: 'pos' }, { text: `體力 +${staG}`, kind: 'pos' }, { text: `精神 +${sanG}`, kind: 'pos' }];
       if (cozyPet) pills.push({ text: `🐾 ${pet.name}親密 +5`, kind: 'tag' });
-      // SimCity Daily Settlement Economy Harvest!
-      if (buffs.farms > 0) {
-        addInventoryItem('ration', '風乾肉條', buffs.farms, 'food', '可使用：體力 +25、生命 +5');
-        addInventoryItem('pine_wood', '乾燥松木', buffs.farms, 'material', '建造材料');
-        pills.push({ text: `🌾 農田收成 肉條+${buffs.farms} 松木+${buffs.farms}`, kind: 'tag' });
+      // SimCity Daily Settlement & Cabin Expansion Harvest!
+      if (buffs.dailyWood > 0) {
+        addInventoryItem('pine_wood', '乾燥松木', buffs.dailyWood, 'material', '建造材料');
+        pills.push({ text: `🪵 每日收成 松木+${buffs.dailyWood}`, kind: 'tag' });
       }
-      if (buffs.depots > 0) {
-        addInventoryItem('pine_wood', '乾燥松木', buffs.depots, 'material', '建造材料');
-        pills.push({ text: `🛖 驛站補給 松木+${buffs.depots}`, kind: 'tag' });
+      if (buffs.dailyRation > 0) {
+        addInventoryItem('ration', '風乾肉條', buffs.dailyRation, 'food', '可使用：體力 +25、生命 +5');
+        pills.push({ text: `🌾 每日收成 肉條+${buffs.dailyRation}`, kind: 'tag' });
       }
       if (buffs.dailyTea > 0) {
         addInventoryItem('calm_tea', '安神草茶', buffs.dailyTea, 'food', '可使用：精神 +25、體力 +5');
-        pills.push({ text: `🍵 茶几備妥 草茶+${buffs.dailyTea}`, kind: 'tag' });
+        pills.push({ text: `🍵 草茶備妥 +${buffs.dailyTea}`, kind: 'tag' });
+      }
+      if (buffs.dailyGear > 0) {
+        addInventoryItem('bronze_gear', '古青銅齒輪', buffs.dailyGear, 'material', '精密結構建材');
+        pills.push({ text: `⚙️ 煉金工坊 齒輪+${buffs.dailyGear}`, kind: 'tag' });
+      }
+      if (buffs.dailyShroom > 0) {
+        addInventoryItem('silver_shroom', '銀霧菇', buffs.dailyShroom, 'material', '微光靈菇建材');
+        pills.push({ text: `⛩️ 星輝祭壇 銀霧菇+${buffs.dailyShroom}`, kind: 'tag' });
       }
 
       World3D.walkCharacterInCabin(-0.85, -0.55);
@@ -2416,12 +2514,13 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       let cb = null, prose = '一夜好眠。晨光穿透小屋窗櫺，在木地板上拉出細長柔和的陰影。';
       if (hasDecor('iron_stove')) prose += `\n鑄鐵暖心火爐徹夜散發柔和炭火與銅壺茶香，${pet.name}蜷縮在暖烘烘的爐旁安穩沉睡。`;
       else prose += `\n身旁的「${pet.name}」伸了個懶腰，搖著尾巴期待今天新的山川探險！`;
-      if (buffs.farms > 0 || buffs.depots > 0) {
-        prose += `\n你的邊境聚落（農田 ×${buffs.farms}、驛站 ×${buffs.depots}、瞭望塔 ×${buffs.towers}）已送來今晨的豐碩收成！`;
+      const totalStruct = buffs.farms + buffs.depots + buffs.towers + buffs.mills + buffs.windmills + buffs.shrines;
+      if (totalStruct > 0 || ensureExpansion(state).hasSunroom) {
+        prose += `\n你的邊境莊園與聚落（${totalStruct} 座設施）已送來今晨的豐碩收成！`;
       }
       if (hasAnyTag('wt_white_crow')) cb = '🦋 蝴蝶效應：那隻雪白烏鴉正停在小屋屋脊上迎接晨光！';
-      state.journal.unshift({ day: state.meta.day, pos: '0,0', summary: `休整過夜迎來第 ${state.meta.day} 天（農田收成×${buffs.farms}）。`, tags: [] });
-      currentScene = { title: `第 ${state.meta.day} 天晨光：邊境小屋`, subtitle: '精力充沛 · 聚落每日產出已入庫', narrative: prose, callbackNotice: cb, lastDeltaPills: pills, choices: [] };
+      state.journal.unshift({ day: state.meta.day, pos: '0,0', summary: `休整過夜迎來第 ${state.meta.day} 天（收成松木+${buffs.dailyWood}）。`, tags: [] });
+      currentScene = { title: `第 ${state.meta.day} 天晨光：${getCabinDims(ensureExpansion(state)).label}`, subtitle: '精力充沛 · 聚落與莊園每日產出已入庫', narrative: prose, callbackNotice: cb, lastDeltaPills: pills, choices: [] };
       saveState(); renderUI(); showToast(`休整完成！迎來第 ${state.meta.day} 天`);
     }
 
@@ -2581,23 +2680,141 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       showToast('🌠 流星劃破極光夜空！體力 +10 · 精神 +10！');
     }
 
+    function gatherHomeMaterials() {
+      if (state.meta.mode !== 'cabin') { showToast('請先回到邊境小屋才能在屋旁採伐建材！'); return; }
+      if (state.player.stamina < 12) { showToast('體力不足（需要 12 點體力），先回床鋪休整過夜吧！'); return; }
+      pushUndoSnapshot();
+      state.player.stamina = clamp(state.player.stamina - 12, 0, state.player.staminaMax);
+      addInventoryItem('pine_wood', '乾燥松木', 3, 'material', '建造材料');
+      const bonusGear = Math.random() < 0.65 ? 1 : 0;
+      const bonusShroom = Math.random() < 0.35 ? 1 : 0;
+      if (bonusGear) addInventoryItem('bronze_gear', '古青銅齒輪', 1, 'material', '精密結構建材');
+      if (bonusShroom) addInventoryItem('silver_shroom', '銀霧菇', 1, 'material', '微光靈菇建材');
+      const got = ['乾燥松木 ×3', ...(bonusGear ? ['古青銅齒輪 ×1'] : []), ...(bonusShroom ? ['銀霧菇 ×1'] : [])].join('、');
+      World3D.spawnFloatingText(`採集 ${got}`, 'pos');
+      saveState(); renderUI();
+      showToast(`🪓 屋旁伐木整料完成！獲得 ${got}`);
+    }
+
+    function buildCabinExpansion(expId) {
+      const spec = EXPANSION_CATALOG.find(e => e.id === expId);
+      if (!spec || hasExpansion(expId)) return;
+      if (spec.req && !hasExpansion(spec.req)) {
+        const reqSpec = EXPANSION_CATALOG.find(e => e.id === spec.req);
+        showToast(`請先完成前置擴建：「${reqSpec?.name || spec.req}」！`);
+        return;
+      }
+      for (const req of spec.cost) {
+        if (hasItem(state, req.id) < req.qty) {
+          showToast('材料不足！可點上方「🪓 屋旁採伐整料」或蓋「🪚 溪畔鋸木工坊」快速收集建材。');
+          return;
+        }
+      }
+      pushUndoSnapshot();
+      for (const req of spec.cost) state.inventory.find(i => i.id === req.id).qty -= req.qty;
+      state.inventory = state.inventory.filter(i => i.qty > 0);
+
+      const ex = ensureExpansion(state);
+      let targetFloor = World3D.getActiveFloor();
+      if (expId === 'widen_1') ex.widthTier = Math.max(ex.widthTier, 1);
+      else if (expId === 'widen_2') ex.widthTier = Math.max(ex.widthTier, 2);
+      else if (expId === 'second_floor') { ex.hasSecondFloor = true; targetFloor = '2f'; }
+      else if (expId === 'basement') { ex.hasBasement = true; targetFloor = 'b1'; }
+      else if (expId === 'sunroom') ex.hasSunroom = true;
+      else if (expId === 'roof_deck') ex.hasRoofDeck = true;
+
+      const buffs = getGlobalBuffs(state);
+      state.player.hpMax = 100 + (buffs.hpMaxBonus || 0);
+      if (spec.buff?.hpMaxBonus) state.player.hp = clamp(state.player.hp + spec.buff.hpMaxBonus, 0, state.player.hpMax);
+      state.cabin.level = 1 + Math.floor(state.cabin.decor.length / 2) + ex.widthTier + (ex.hasSecondFloor ? 1 : 0) + (ex.hasBasement ? 1 : 0) + (ex.hasSunroom ? 1 : 0) + (ex.hasRoofDeck ? 1 : 0);
+      state.journal.unshift({ day: state.meta.day, pos: '0,0', summary: `完成家園擴建「${spec.name}」！`, tags: [] });
+
+      World3D.rebuildCabin(ex, true);
+      if (expId === 'second_floor' || expId === 'basement') {
+        if (World3D.getCameraMode() !== 'interior') {
+          World3D.setCameraPreset('cabin');
+          World3D.setWallsCutaway(true);
+        }
+        World3D.setActiveFloor(targetFloor, true);
+      } else if (expId === 'sunroom' || expId === 'roof_deck') {
+        World3D.setCameraPreset('cabin');
+        World3D.setWallsCutaway(false);
+      }
+      World3D.spawnFloatingText(`🎉 落成：${spec.name}！`, 'tag');
+      saveState({ source: 'expand' });
+      renderUI();
+      showToast(`🎉 擴建完成「${spec.name}」！在室內模式可自由切換樓層與正上方俯瞰欣賞！`);
+    }
+
+    function interactExtraFurniture(id) {
+      if (state.meta.mode !== 'cabin') { showToast('請先回到邊境小屋再互動！'); return; }
+      pushUndoSnapshot();
+      if (id === 'lounge_sofa') {
+        state.player.sanity = clamp(state.player.sanity + 12, 0, state.player.sanityMax);
+        World3D.spawnFloatingText('🛋️ 沙發小憩 精神+12', 'pos');
+        showToast('🛋️ 窩在復古暖絨長沙發裡歇息片刻，精神 +12！');
+      } else if (id === 'banquet_table') {
+        state.player.stamina = clamp(state.player.stamina + 18, 0, state.player.staminaMax);
+        World3D.spawnFloatingText('🍽️ 豐盛熱餐 體力+18', 'pos');
+        showToast('🍽️ 在實木長餐桌享用熱騰騰的燉肉濃湯，體力 +18！');
+      } else if (id === 'grand_piano') {
+        state.player.sanity = clamp(state.player.sanity + 18, 0, state.player.sanityMax);
+        const pet = ensurePet(state);
+        pet.affection = clamp(pet.affection + 5, 0, 100);
+        World3D.triggerPetHop(true);
+        World3D.spawnFloatingText('🎹 琴聲療癒 精神+18', 'tag');
+        showToast(`🎹 彈奏一曲溫暖的邊境圓舞曲！精神 +18，${pet.name}開心地跟著節奏轉圈！`);
+      } else if (id === 'loft_telescope') {
+        state.player.sanity = clamp(state.player.sanity + 12, 0, state.player.sanityMax);
+        World3D.setCameraPreset('stargaze');
+        World3D.spawnFloatingText('🔭 二樓觀星 精神+12', 'tag');
+        showToast('🔭 透過二樓閣樓黃銅望遠鏡仰望蒼穹，精神 +12！');
+      } else if (id === 'loft_daybed') {
+        state.player.stamina = clamp(state.player.stamina + 20, 0, state.player.staminaMax);
+        state.player.sanity = clamp(state.player.sanity + 16, 0, state.player.sanityMax);
+        World3D.spawnFloatingText('🌙 雲端小睡 體+20 精+16', 'pos');
+        showToast('🌙 在二樓雲朵臥榻上看著雲海小憩片刻，體力 +20、精神 +16！');
+      } else if (id === 'cellar_alchemy') {
+        addInventoryItem('calm_tea', '安神草茶', 1, 'food', '可使用：精神 +25、體力 +5');
+        World3D.spawnFloatingText('⚗️ 提煉安神草茶 ×1', 'tag');
+        showToast('⚗️ 在地底煉金工匠台調配出 1 杯溫熱「安神草茶」！');
+      } else if (id === 'cellar_hotspring') {
+        state.player.hp = clamp(state.player.hp + 25, 0, state.player.hpMax);
+        state.player.stamina = clamp(state.player.stamina + 25, 0, state.player.staminaMax);
+        World3D.spawnFloatingText('♨️ 地熱泡湯 血+25 體+25', 'pos');
+        showToast('♨️ 浸入地下室氤氳暖泉，旅途疲憊一掃而空（生命 +25 · 體力 +25）！');
+      }
+      saveState(); renderUI();
+    }
+
     function craftCabinFurniture(catalogId) {
       const spec = CABIN_CATALOG.find(c => c.id === catalogId);
       if (!spec || hasDecor(spec.id)) return;
+      const ex = ensureExpansion(state);
+      if (spec.minWidthTier && ex.widthTier < spec.minWidthTier) {
+        showToast(`需先在「🏠 擴建」完成房屋拓寬 ${spec.minWidthTier === 1 ? 'I' : 'II'} 才有空間擺放！`);
+        return;
+      }
+      if (spec.reqExp && !hasExpansion(spec.reqExp)) {
+        showToast(`需先在「🏠 擴建」完成對應樓層擴建才可佈置此傢俱！`);
+        return;
+      }
       for (const req of spec.cost) {
-        if (hasItem(state, req.id) < req.qty) { showToast('材料不足！到荒野收集松木、銀霧菇或青銅齒輪吧。'); return; }
+        if (hasItem(state, req.id) < req.qty) { showToast('材料不足！可點「🪓 屋旁採伐」或到荒野收集建材。'); return; }
       }
       pushUndoSnapshot();
       for (const req of spec.cost) state.inventory.find(i => i.id === req.id).qty -= req.qty;
       state.inventory = state.inventory.filter(i => i.qty > 0);
       state.cabin.decor.push({ id: spec.id, name: spec.name, buff: deepClone(spec.buff), desc: spec.desc });
-      state.cabin.level = 1 + Math.floor(state.cabin.decor.length / 2);
+      state.cabin.level = 1 + Math.floor(state.cabin.decor.length / 2) + ex.widthTier + (ex.hasSecondFloor ? 1 : 0) + (ex.hasBasement ? 1 : 0);
+      const targetFloor = spec.floor || '1f';
+      World3D.setActiveFloor(targetFloor, false);
       if (World3D.getCameraMode() !== 'interior') {
         World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true);
       }
       World3D.triggerDecorPop(spec.id);
       World3D.spawnFloatingText(`已建造 ${spec.name}！`, 'tag');
-      saveState(); renderUI(); showToast(`已於 3D 小屋內擺放「${spec.name}」！`);
+      saveState(); renderUI(); showToast(`已於 ${targetFloor.toUpperCase()} 擺放「${spec.name}」！`);
     }
 
     // SimCity Wilderness Settlement Construction!
@@ -2704,6 +2921,12 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       try { localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack)); } catch {}
       World3D.rebuildAvatar(state.player.avatar, false);
       World3D.rebuildPet(state.pet, false);
+      const exUndo = ensureExpansion(state);
+      World3D.rebuildCabin(exUndo, false);
+      const curFl = World3D.getActiveFloor();
+      if ((curFl === '2f' && !exUndo.hasSecondFloor) || (curFl === 'b1' && !exUndo.hasBasement)) {
+        World3D.setActiveFloor('1f', false);
+      }
       World3D.invalidateTerrainCache();
       World3D.snapCharacterTo(state.player.pos.x, state.player.pos.y);
       World3D.focusOnTile(state.player.pos.x, state.player.pos.y, state.meta.mode === 'cabin');
@@ -3265,118 +3488,322 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       const MESH = {};
 
-      // Richer Sims Cutaway Cabin Interior (plank floor, stone hearth w/ chimney cap, mullion window, potted fern, porch steps)
-      MESH.cabinInteriorBase = (() => {
-        const mb = new MeshBuilder();
-        mb.addBox(0, 0.24, 0, 2.98, 0.18, 2.78, [0.46, 0.44, 0.41], 0, 0, 3);
-        mb.addBox(0, 0.35, 0, 2.72, 0.06, 2.52, [0.65, 0.48, 0.31], 0, 0, 3);
-        mb.addBox(0, 0.20, 1.62, 1.50, 0.12, 0.58, [0.56, 0.41, 0.26], 0, 0, 3);
-        mb.addBox(0, 0.17, 2.04, 0.92, 0.04, 0.32, [0.52, 0.50, 0.47], 0, 0, 3);
-        // Back Wall + Left Wall with REAL open panoramic scenic window cutout (z in [-0.42,+0.58], y in [0.80,1.48])
-        const lWall = [0.51, 0.37, 0.25];
-        mb.addBox(0, 1.05, -1.24, 2.74, 1.38, 0.14, [0.55, 0.40, 0.27], 0, 0, 3);
-        mb.addBox(-1.32, 0.58, 0,     0.14, 0.44, 2.60, lWall, 0, 0, 3); // lower sill wall
-        mb.addBox(-1.32, 1.61, 0,     0.14, 0.26, 2.60, lWall, 0, 0, 3); // upper header wall
-        mb.addBox(-1.32, 1.14, -0.86, 0.14, 0.68, 0.88, lWall, 0, 0, 3); // back pillar
-        mb.addBox(-1.32, 1.14,  0.94, 0.14, 0.68, 0.72, lWall, 0, 0, 3); // front pillar
-        // Left scenic window sill & walnut mullion crossbars (transparent view outside!)
-        mb.addBox(-1.26, 0.80, 0.08, 0.22, 0.045, 1.06, [0.36, 0.24, 0.15], 0, 0, 3);
-        mb.addBox(-1.32, 1.14, 0.08, 0.05, 0.68,  0.04, [0.36, 0.24, 0.15]);
-        mb.addBox(-1.32, 1.14, 0.08, 0.05, 0.04,  1.02, [0.36, 0.24, 0.15]);
-        for (const [bx, bz] of [[-1.32,-1.24],[1.32,-1.24],[-1.32,1.24],[1.32,1.24]]) mb.addBox(bx, 1.05, bz, 0.18, 1.44, 0.18, [0.35, 0.24, 0.15], 0, 0, 3);
-        // Detailed Fireplace + Iron Grate + Chimney Cap
-        mb.addBox(0, 0.86, -1.04, 0.94, 0.98, 0.34, [0.49, 0.47, 0.45], 0, 0, 3);
-        mb.addBox(0, 0.58, -0.96, 0.52, 0.44, 0.24, [0.13, 0.11, 0.10]);
-        mb.addBox(0, 0.42, -0.94, 0.38, 0.08, 0.14, [0.34, 0.20, 0.12]); // firewood logs
-        mb.addBox(0, 1.38, -1.02, 1.06, 0.10, 0.44, [0.38, 0.26, 0.17], 0, 0, 3);
-        mb.addBox(0, 1.94, -1.08, 0.46, 1.18, 0.44, [0.44, 0.42, 0.40], 0, 0, 3);
-        mb.addBox(0, 2.55, -1.08, 0.58, 0.08, 0.56, [0.36, 0.34, 0.33]); // chimney crown
-        // Cozy Corner Potted Fern inside cabin
-        mb.addCylinder(-1.05, 0.48, 0.98, 0.10, 0.13, 0.22, 6, [0.64, 0.36, 0.24]);
-        mb.addOcta(-1.05, 0.68, 0.98, 0.18, 0.18, 0.18, [0.24, 0.56, 0.32]);
-        return mb.upload();
-      })();
+      let cabinPopTime = -9;
 
-      // True Interior Virtual Room Shell: Real open scenic picture windows, warm cedar ceiling rafters, pendant lamp & painting!
-      MESH.cabinTrueInteriorShell = (() => {
-        const mb = new MeshBuilder();
-        const wallCol = [0.56, 0.42, 0.29];
-        const trimCol = [0.36, 0.25, 0.16];
-        const ceilA = [0.60, 0.45, 0.30];
-        const ceilB = [0.54, 0.40, 0.27];
+      // Dynamic Multi-Story Cabin Architecture Generator (Width Tiers 0/1/2 + 2F Loft + B1 Basement + Sunroom + Roof Deck!)
+      function buildCabinArchitecture(expRaw) {
+        const exp = expRaw || ensureExpansion(state);
+        const dims = getCabinDims(exp);
+        const W = dims.halfW, D = dims.halfD;
+        const wL = -W + 0.04, wR = W - 0.04, wB = -D + 0.02, wF = D - 0.02;
+        const wallCol = [0.56, 0.42, 0.29], lWall = [0.51, 0.37, 0.25], trimCol = [0.36, 0.25, 0.16];
+        const ceilA = [0.60, 0.45, 0.30], ceilB = [0.54, 0.40, 0.27];
+        const winSpanZ = clamp(D * 0.82, 0.96, 1.56);
+        const pillSpanZ = Math.max(0.24, (D * 2 - winSpanZ) * 0.5);
+        const pillZ = (winSpanZ * 0.5) + (pillSpanZ * 0.5);
 
-        // Right Wall (x = +1.32) with LARGE panoramic open window cutout (z in [-0.58, +0.58], y in [0.78, 1.48])
-        mb.addBox(1.32, 0.57, 0,    0.14, 0.42, 2.58, wallCol, 0, 0, 3); // lower sill wall
-        mb.addBox(1.32, 1.61, 0,    0.14, 0.26, 2.58, wallCol, 0, 0, 3); // upper header wall
-        mb.addBox(1.32, 1.13, -0.93, 0.14, 0.70, 0.72, wallCol, 0, 0, 3); // back pillar
-        mb.addBox(1.32, 1.13,  0.93, 0.14, 0.70, 0.72, wallCol, 0, 0, 3); // front pillar
-        // Right picture window wooden sill & delicate mullions
-        mb.addBox(1.26, 0.78, 0, 0.22, 0.05, 1.24, trimCol, 0, 0, 3);
-        mb.addBox(1.32, 1.13, 0, 0.05, 0.70, 0.04, trimCol);
-        mb.addBox(1.32, 1.13, 0, 0.05, 0.04, 1.18, trimCol);
+        // ---- 1. 1F Cutaway Base (Plank floor, back wall, open-window left wall, hearth, stairs, cellar hatch, sunroom) ----
+        const mbBase = new MeshBuilder();
+        mbBase.addBox(0, 0.24, 0, W * 2 + 0.26, 0.18, D * 2 + 0.26, [0.46, 0.44, 0.41], 0, 0, 3);
+        mbBase.addBox(0, 0.35, 0, W * 2,        0.06, D * 2,        [0.65, 0.48, 0.31], 0, 0, 3);
+        mbBase.addBox(0, 0.20, D + 0.36, Math.min(2.2, W * 1.15), 0.12, 0.58, [0.56, 0.41, 0.26], 0, 0, 3);
+        mbBase.addBox(0, 0.17, D + 0.78, Math.min(1.4, W * 0.72), 0.04, 0.32, [0.52, 0.50, 0.47], 0, 0, 3);
+        // Back wall + Left wall with real open scenic window cutout
+        mbBase.addBox(0, 1.05, wB, W * 2 + 0.02, 1.38, 0.14, [0.55, 0.40, 0.27], 0, 0, 3);
+        mbBase.addBox(wL, 0.58, 0,      0.14, 0.44, D * 2 + 0.08, lWall, 0, 0, 3);
+        mbBase.addBox(wL, 1.61, 0,      0.14, 0.26, D * 2 + 0.08, lWall, 0, 0, 3);
+        mbBase.addBox(wL, 1.14, -pillZ, 0.14, 0.68, pillSpanZ + 0.06, lWall, 0, 0, 3);
+        mbBase.addBox(wL, 1.14,  pillZ, 0.14, 0.68, pillSpanZ + 0.06, lWall, 0, 0, 3);
+        mbBase.addBox(wL + 0.06, 0.80, 0, 0.22, 0.045, winSpanZ + 0.08, trimCol, 0, 0, 3);
+        mbBase.addBox(wL, 1.14, 0, 0.05, 0.68, 0.04, trimCol);
+        mbBase.addBox(wL, 1.14, 0, 0.05, 0.04, winSpanZ, trimCol);
+        if (dims.wt >= 2) {
+          mbBase.addBox(wL, 1.14, -winSpanZ * 0.25, 0.05, 0.68, 0.035, trimCol);
+          mbBase.addBox(wL, 1.14,  winSpanZ * 0.25, 0.05, 0.68, 0.035, trimCol);
+        }
+        for (const [bx, bz] of [[wL, wB], [wR, wB], [wL, wF], [wR, wF]]) {
+          mbBase.addBox(bx, 1.05, bz, 0.18, 1.44, 0.18, [0.35, 0.24, 0.15], 0, 0, 3);
+        }
+        // Detailed Stone Fireplace + Chimney (rises higher if 2F exists!)
+        const hz = wB + 0.20;
+        const chimH = exp.hasSecondFloor ? 2.68 : 1.18;
+        const chimTop = 1.38 + chimH;
+        mbBase.addBox(0, 0.86, hz,        0.94, 0.98, 0.34, [0.49, 0.47, 0.45], 0, 0, 3);
+        mbBase.addBox(0, 0.58, hz + 0.08, 0.52, 0.44, 0.24, [0.13, 0.11, 0.10]);
+        mbBase.addBox(0, 0.42, hz + 0.10, 0.38, 0.08, 0.14, [0.34, 0.20, 0.12]);
+        mbBase.addBox(0, 1.38, hz + 0.02, 1.06, 0.10, 0.44, [0.38, 0.26, 0.17], 0, 0, 3);
+        mbBase.addBox(0, 1.38 + chimH * 0.5, hz - 0.04, 0.46, chimH, 0.44, [0.44, 0.42, 0.40], 0, 0, 3);
+        mbBase.addBox(0, chimTop + 0.04, hz - 0.04, 0.58, 0.08, 0.56, [0.36, 0.34, 0.33]);
+        // Cozy Potted Fern in front-left corner
+        mbBase.addCylinder(wL + 0.27, 0.48, wF - 0.26, 0.10, 0.13, 0.22, 6, [0.64, 0.36, 0.24]);
+        mbBase.addOcta(wL + 0.27, 0.68, wF - 0.26, 0.18, 0.18, 0.18, [0.24, 0.56, 0.32]);
+        // Indoor Wooden Staircase to 2F if built
+        if (exp.hasSecondFloor) {
+          const sx = wR - 0.26;
+          for (let s = 0; s < 7; s++) {
+            const sy = 0.46 + s * 0.20, sz = wB + 0.36 + s * 0.17;
+            mbBase.addBox(sx, sy, sz, 0.38, 0.08, 0.20, [0.48, 0.33, 0.20], 0, 0, 3);
+          }
+          mbBase.addBox(sx - 0.18, 1.12, wB + 0.86, 0.05, 1.46, 0.05, trimCol);
+        }
+        // Basement Trapdoor + Outside Yard Cellar Hatch if built
+        if (exp.hasBasement) {
+          mbBase.addBox(wL + 0.44, 0.39, wB + 0.46, 0.52, 0.03, 0.44, [0.34, 0.22, 0.13], 0, 0, 3);
+          mbBase.addBox(wL + 0.58, 0.41, wB + 0.46, 0.08, 0.03, 0.08, [0.88, 0.72, 0.32], 0.15, 0, 2);
+          // Exterior sloped cellar doors on left yard
+          mbBase.addBox(wL - 0.36, 0.24, wF - 0.40, 0.56, 0.18, 0.72, [0.44, 0.42, 0.40], 0, 0, 3);
+          mbBase.addBox(wL - 0.36, 0.35, wF - 0.40, 0.52, 0.06, 0.66, [0.38, 0.25, 0.15], 0, 0, 3);
+        }
+        // Glass Sunroom / Botanical Conservatory Wing if built!
+        if (exp.hasSunroom) {
+          const sW = clamp(W * 0.74, 0.92, 1.44), sD = 0.92;
+          const sx = Math.min(W - sW * 0.45, 0.92), sz = D + sD * 0.48;
+          mbBase.addBox(sx, 0.22, sz, sW + 0.14, 0.14, sD + 0.14, [0.48, 0.46, 0.43], 0, 0, 3);
+          mbBase.addBox(sx, 0.31, sz, sW,        0.04, sD,        [0.64, 0.56, 0.44], 0, 0, 3);
+          // Timber greenhouse mullions (open transparent glass feel!)
+          for (const px of [sx - sW * 0.48, sx, sx + sW * 0.48]) {
+            mbBase.addBox(px, 0.86, sz + sD * 0.48, 0.06, 1.08, 0.06, trimCol);
+          }
+          mbBase.addBox(sx - sW * 0.48, 0.86, sz, 0.06, 1.08, 0.06, trimCol);
+          mbBase.addBox(sx + sW * 0.48, 0.86, sz, 0.06, 1.08, 0.06, trimCol);
+          mbBase.addBox(sx, 1.38, sz + sD * 0.48, sW + 0.06, 0.06, 0.06, trimCol);
+          mbBase.addBox(sx - sW * 0.48, 1.38, sz, 0.06, 0.06, sD + 0.04, trimCol);
+          mbBase.addBox(sx + sW * 0.48, 1.38, sz, 0.06, 0.06, sD + 0.04, trimCol);
+          // Blooming glowing herb planters inside sunroom
+          mbBase.addBox(sx, 0.44, sz + 0.18, sW * 0.78, 0.18, 0.34, [0.58, 0.36, 0.22], 0, 0, 3);
+          for (let i = -1; i <= 1; i++) {
+            const fx = sx + i * (sW * 0.24);
+            mbBase.addOcta(fx, 0.64, sz + 0.18, 0.14, 0.16, 0.14, [0.28, 0.68, 0.40]);
+            mbBase.addOcta(fx, 0.76, sz + 0.18, 0.07, 0.07, 0.07, i === 0 ? [0.64, 0.96, 1.0] : [1.0, 0.86, 0.44], 0.92);
+          }
+        }
+        const cabinInteriorBase = mbBase.upload();
 
-        // Front Wall (z = +1.24) with front door + TWO open scenic window cutouts!
-        mb.addBox(0, 0.86, 1.25, 0.56, 0.98, 0.11, [0.38, 0.24, 0.15], 0, 0, 3); // wooden front door
-        mb.addBox(0.18, 0.84, 1.18, 0.05, 0.05, 0.05, [0.90, 0.74, 0.34], 0.1, 0, 2); // brass handle
-        mb.addBox(0, 1.54, 1.24, 0.66, 0.40, 0.14, wallCol, 0, 0, 3); // door lintel
-        // Left & Right lower sills and headers around front windows (x in [-1.06,-0.50] & [0.50,1.06], y in [0.84,1.44])
+        // ---- 2. 1F Interior Mode Full Shell (Open Right & Front Scenic Windows, Ceiling / Rafters, Pendant Lamp, Painting) ----
+        const mbShell = new MeshBuilder();
+        // Right Wall with panoramic open window
+        mbShell.addBox(wR, 0.57, 0,      0.14, 0.42, D * 2 + 0.06, wallCol, 0, 0, 3);
+        mbShell.addBox(wR, 1.61, 0,      0.14, 0.26, D * 2 + 0.06, wallCol, 0, 0, 3);
+        mbShell.addBox(wR, 1.13, -pillZ, 0.14, 0.70, pillSpanZ + 0.06, wallCol, 0, 0, 3);
+        mbShell.addBox(wR, 1.13,  pillZ, 0.14, 0.70, pillSpanZ + 0.06, wallCol, 0, 0, 3);
+        mbShell.addBox(wR - 0.06, 0.78, 0, 0.22, 0.05, winSpanZ + 0.08, trimCol, 0, 0, 3);
+        mbShell.addBox(wR, 1.13, 0, 0.05, 0.70, 0.04, trimCol);
+        mbShell.addBox(wR, 1.13, 0, 0.05, 0.04, winSpanZ, trimCol);
+        // Front Wall with door + TWO open scenic windows
+        mbShell.addBox(0, 0.86, wF + 0.01, 0.56, 0.98, 0.11, [0.38, 0.24, 0.15], 0, 0, 3);
+        mbShell.addBox(0.18, 0.84, wF - 0.06, 0.05, 0.05, 0.05, [0.90, 0.74, 0.34], 0.1, 0, 2);
+        mbShell.addBox(0, 1.54, wF, 0.68, 0.40, 0.14, wallCol, 0, 0, 3);
+        const sideW = W - 0.34;
+        const winW = clamp(sideW * 0.56, 0.52, 1.18);
+        const winCX = 0.34 + sideW * 0.50;
+        const innerPillarW = Math.max(0.16, (winCX - winW * 0.5) - 0.28);
+        const outerPillarW = Math.max(0.18, W - (winCX + winW * 0.5));
         for (const sx of [-1, 1]) {
-          mb.addBox(sx * 0.80, 0.60, 1.24, 1.04, 0.48, 0.14, wallCol, 0, 0, 3);
-          mb.addBox(sx * 0.80, 1.59, 1.24, 1.04, 0.30, 0.14, wallCol, 0, 0, 3);
-          mb.addBox(sx * 0.40, 1.14, 1.24, 0.22, 0.60, 0.14, wallCol, 0, 0, 3);
-          mb.addBox(sx * 1.18, 1.14, 1.24, 0.26, 0.60, 0.14, wallCol, 0, 0, 3);
-          mb.addBox(sx * 0.78, 0.84, 1.18, 0.62, 0.045, 0.20, trimCol, 0, 0, 3);
-          mb.addBox(sx * 0.78, 1.14, 1.24, 0.04, 0.60, 0.05, trimCol);
-          mb.addBox(sx * 0.78, 1.14, 1.24, 0.56, 0.04, 0.05, trimCol);
+          mbShell.addBox(sx * (0.30 + sideW * 0.5), 0.60, wF, sideW + 0.06, 0.48, 0.14, wallCol, 0, 0, 3);
+          mbShell.addBox(sx * (0.30 + sideW * 0.5), 1.59, wF, sideW + 0.06, 0.30, 0.14, wallCol, 0, 0, 3);
+          mbShell.addBox(sx * (0.28 + innerPillarW * 0.5), 1.14, wF, innerPillarW + 0.04, 0.60, 0.14, wallCol, 0, 0, 3);
+          mbShell.addBox(sx * (W - outerPillarW * 0.5),    1.14, wF, outerPillarW + 0.04, 0.60, 0.14, wallCol, 0, 0, 3);
+          mbShell.addBox(sx * winCX, 0.84, wF - 0.06, winW + 0.08, 0.045, 0.20, trimCol, 0, 0, 3);
+          mbShell.addBox(sx * winCX, 1.14, wF, 0.04, 0.60, 0.05, trimCol);
+          mbShell.addBox(sx * winCX, 1.14, wF, winW, 0.04, 0.05, trimCol);
         }
-
-        // Inward-facing warm cedar pitched ceiling & gable triangles (normals verified pointing INWARD)
-        const fl = [-1.40, 1.72,  1.28], bl = [-1.40, 1.72, -1.28];
-        const fr = [ 1.40, 1.72,  1.28], br = [ 1.40, 1.72, -1.28];
-        const tf = [ 0.00, 2.78,  1.28], tb = [ 0.00, 2.78, -1.28];
-        mb.addQuad(fl, bl, tb, tf, ceilA, 0, 3);
-        mb.addQuad(tf, tb, br, fr, ceilB, 0, 3);
-        mb.pushTri([-1.34, 1.72, -1.20], [1.34, 1.72, -1.20], [0, 2.76, -1.20], [0.58, 0.43, 0.29], 0, 3);
-        mb.pushTri([1.34, 1.72,  1.20], [-1.34, 1.72, 1.20], [0, 2.76,  1.20], [0.58, 0.43, 0.29], 0, 3);
-
-        // Exposed walnut ridge beam & 3 cross ceiling rafters
-        mb.addBox(0, 2.70, 0, 0.14, 0.14, 2.58, trimCol, 0, 0, 3);
-        for (const rz of [-0.72, 0.0, 0.72]) {
-          mb.addBox(0, 1.88, rz, 2.56, 0.10, 0.10, trimCol, 0, 0, 3);
+        // Ceiling: Flat warm timber ceiling w/ joists if 2F exists, OR pitched vaulted rafters if 1-story!
+        if (exp.hasSecondFloor) {
+          mbShell.addBox(0, 1.82, 0, W * 2 + 0.08, 0.12, D * 2 + 0.08, ceilA, 0, 0, 3);
+          for (let rz = -D * 0.65; rz <= D * 0.66; rz += Math.max(0.66, D * 0.65)) {
+            mbShell.addBox(0, 1.72, rz, W * 2 - 0.12, 0.09, 0.10, trimCol, 0, 0, 3);
+          }
+          mbShell.addCylinder(0, 1.66, 0.06, 0.022, 0.022, 0.16, 6, [0.24, 0.22, 0.20], 0, 2);
+          mbShell.addCylinder(0, 1.56, 0.06, 0.20, 0.08, 0.09, 8, [0.76, 0.56, 0.26], 0.15, 2);
+          mbShell.addOcta(0, 1.48, 0.06, 0.09, 0.10, 0.09, [1.0, 0.88, 0.56], 1.0);
+        } else {
+          const peakY = 2.66 + dims.wt * 0.24;
+          const fl = [-W - 0.04, 1.72, D + 0.02], bl = [-W - 0.04, 1.72, -D - 0.02];
+          const fr = [ W + 0.04, 1.72, D + 0.02], br = [ W + 0.04, 1.72, -D - 0.02];
+          const tf = [0, peakY, D + 0.02], tb = [0, peakY, -D - 0.02];
+          mbShell.addQuad(fl, bl, tb, tf, ceilA, 0, 3);
+          mbShell.addQuad(tf, tb, br, fr, ceilB, 0, 3);
+          mbShell.pushTri([-W, 1.72, wB + 0.04], [W, 1.72, wB + 0.04], [0, peakY - 0.02, wB + 0.04], [0.58, 0.43, 0.29], 0, 3);
+          mbShell.pushTri([W, 1.72, wF - 0.04], [-W, 1.72, wF - 0.04], [0, peakY - 0.02, wF - 0.04], [0.58, 0.43, 0.29], 0, 3);
+          mbShell.addBox(0, peakY - 0.08, 0, 0.14, 0.14, D * 2 + 0.04, trimCol, 0, 0, 3);
+          for (let rz = -D * 0.60; rz <= D * 0.62; rz += Math.max(0.68, D * 0.60)) {
+            mbShell.addBox(0, 1.88, rz, W * 2 - 0.14, 0.10, 0.10, trimCol, 0, 0, 3);
+          }
+          mbShell.addCylinder(0, peakY - 0.30, 0.06, 0.022, 0.022, 0.46, 6, [0.24, 0.22, 0.20], 0, 2);
+          mbShell.addCylinder(0, peakY - 0.52, 0.06, 0.22, 0.08, 0.11, 8, [0.76, 0.56, 0.26], 0.15, 2);
+          mbShell.addOcta(0, peakY - 0.63, 0.06, 0.11, 0.12, 0.11, [1.0, 0.88, 0.56], 1.0);
         }
+        // Framed Mountain Sunrise Painting + Left Wall Shelf
+        mbShell.addBox(Math.min(0.86, W * 0.58), 1.24, wB + 0.08, 0.56, 0.38, 0.04, trimCol);
+        mbShell.addBox(Math.min(0.86, W * 0.58), 1.24, wB + 0.10, 0.46, 0.28, 0.03, [0.88, 0.66, 0.46], 0.12);
+        mbShell.addBox(Math.min(0.86, W * 0.58), 1.18, wB + 0.11, 0.44, 0.12, 0.03, [0.34, 0.48, 0.58]);
+        mbShell.addBox(wL + 0.10, 1.28, wB + 0.56, 0.16, 0.04, 0.54, trimCol, 0, 0, 3);
+        mbShell.addCylinder(wL + 0.12, 1.36, wB + 0.46, 0.04, 0.04, 0.12, 6, [0.96, 0.86, 0.62], 0.4);
+        mbShell.addCylinder(wL + 0.12, 1.35, wB + 0.68, 0.05, 0.03, 0.10, 6, [0.36, 0.64, 0.44]);
+        const cabinTrueInteriorShell = mbShell.upload();
 
-        // Hanging warm brass ceiling pendant lamp right above the cozy center
-        mb.addCylinder(0, 2.48, 0.06, 0.022, 0.022, 0.46, 6, [0.24, 0.22, 0.20], 0, 2);
-        mb.addCylinder(0, 2.26, 0.06, 0.22, 0.08, 0.11, 8, [0.76, 0.56, 0.26], 0.15, 2);
-        mb.addOcta(0, 2.15, 0.06, 0.11, 0.12, 0.11, [1.0, 0.88, 0.56], 1.0);
+        // ---- 3. Full Exterior Roof Shell (Dynamic Width + Optional Full 2F Exterior + Roof Stargazing Deck!) ----
+        const mbRoof = new MeshBuilder();
+        // 1F Exterior Right + Front walls + glowing warm windows
+        mbRoof.addBox(wR, 1.05, 0, 0.14, 1.38, D * 2 + 0.08, [0.50, 0.36, 0.24], 0, 0, 3);
+        mbRoof.addBox(-0.30 - sideW * 0.5, 1.05, wF, sideW + 0.06, 1.38, 0.14, [0.54, 0.39, 0.26], 0, 0, 3);
+        mbRoof.addBox( 0.30 + sideW * 0.5, 1.05, wF, sideW + 0.06, 1.38, 0.14, [0.54, 0.39, 0.26], 0, 0, 3);
+        mbRoof.addBox(0, 1.52, wF, 0.66, 0.44, 0.14, [0.54, 0.39, 0.26], 0, 0, 3);
+        mbRoof.addBox(0, 0.86, wF + 0.01, 0.56, 0.96, 0.12, [0.36, 0.22, 0.13]);
+        mbRoof.addBox(-winCX, 1.05, wF + 0.02, Math.min(0.70, winW * 0.82), 0.44, 0.16, [0.98, 0.80, 0.44], 0.95);
+        mbRoof.addBox( winCX, 1.05, wF + 0.02, Math.min(0.70, winW * 0.82), 0.44, 0.16, [0.98, 0.80, 0.44], 0.95);
+        mbRoof.addBox(wR, 1.05, 0, 0.17, 0.48, Math.min(0.88, winSpanZ * 0.68), [0.98, 0.80, 0.44], 0.95);
+        // Porch awning + posts
+        const porchW = Math.min(2.2, W * 1.15);
+        mbRoof.addBox(-porchW * 0.44, 0.86, D + 0.52, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
+        mbRoof.addBox( porchW * 0.44, 0.86, D + 0.52, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
+        mbRoof.addBox(0, 1.48, D + 0.36, porchW + 0.12, 0.10, 0.54, [0.50, 0.26, 0.20]);
 
-        // Framed Mountain Sunrise Painting on back wall (right of hearth) & cozy left wall shelf
-        mb.addBox(0.84, 1.24, -1.16, 0.56, 0.38, 0.04, trimCol);
-        mb.addBox(0.84, 1.24, -1.14, 0.46, 0.28, 0.03, [0.88, 0.66, 0.46], 0.12);
-        mb.addBox(0.84, 1.18, -1.13, 0.44, 0.12, 0.03, [0.34, 0.48, 0.58]);
-        mb.addBox(-1.22, 1.28, -0.68, 0.16, 0.04, 0.54, trimCol, 0, 0, 3);
-        mb.addCylinder(-1.20, 1.36, -0.78, 0.04, 0.04, 0.12, 6, [0.96, 0.86, 0.62], 0.4);
-        mb.addCylinder(-1.20, 1.35, -0.56, 0.05, 0.03, 0.10, 6, [0.36, 0.64, 0.44]);
-        return mb.upload();
-      })();
+        if (exp.hasSecondFloor) {
+          // 2nd Floor Exterior Story + Glowing Loft Windows + Trim Belt!
+          mbRoof.addBox(0, 1.78, 0, W * 2 + 0.22, 0.12, D * 2 + 0.22, trimCol, 0, 0, 3);
+          mbRoof.addBox(0, 2.50, wB, W * 2, 1.32, 0.14, [0.57, 0.43, 0.29], 0, 0, 3);
+          mbRoof.addBox(0, 2.50, wF, W * 2, 1.32, 0.14, [0.55, 0.41, 0.28], 0, 0, 3);
+          mbRoof.addBox(wL, 2.50, 0, 0.14, 1.32, D * 2, [0.52, 0.38, 0.26], 0, 0, 3);
+          mbRoof.addBox(wR, 2.50, 0, 0.14, 1.32, D * 2, [0.52, 0.38, 0.26], 0, 0, 3);
+          for (const [bx, bz] of [[wL, wB], [wR, wB], [wL, wF], [wR, wF]]) {
+            mbRoof.addBox(bx, 2.50, bz, 0.18, 1.38, 0.18, trimCol, 0, 0, 3);
+          }
+          // Glowing 2F Scenic Windows
+          mbRoof.addBox(0, 2.54, wF + 0.02, Math.min(1.36, W * 0.92), 0.56, 0.16, [0.98, 0.84, 0.50], 0.95);
+          mbRoof.addBox(wL - 0.01, 2.54, 0, 0.16, 0.54, Math.min(1.05, D * 0.78), [0.98, 0.84, 0.50], 0.95);
+          mbRoof.addBox(wR + 0.01, 2.54, 0, 0.16, 0.54, Math.min(1.05, D * 0.78), [0.98, 0.84, 0.50], 0.95);
+          if (exp.hasRoofDeck) {
+            // Flat Timber Stargazing Rooftop Terrace + Railings + Glowing Lantern Posts + Brass Telescope!
+            mbRoof.addBox(0, 3.22, 0, W * 2 + 0.30, 0.14, D * 2 + 0.30, [0.52, 0.36, 0.22], 0, 0, 3);
+            mbRoof.addBox(0, 3.31, 0, W * 2 + 0.08, 0.05, D * 2 + 0.08, [0.64, 0.48, 0.32], 0, 0, 3);
+            for (const [px, pz] of [[-W, -D], [W, -D], [-W, D], [W, D], [0, D], [0, -D]]) {
+              mbRoof.addBox(px, 3.56, pz, 0.08, 0.52, 0.08, trimCol);
+            }
+            mbRoof.addBox(0, 3.74,  D, W * 2 + 0.06, 0.06, 0.06, trimCol);
+            mbRoof.addBox(0, 3.74, -D, W * 2 + 0.06, 0.06, 0.06, trimCol);
+            mbRoof.addBox(-W, 3.74, 0, 0.06, 0.06, D * 2 + 0.06, trimCol);
+            mbRoof.addBox( W, 3.74, 0, 0.06, 0.06, D * 2 + 0.06, trimCol);
+            // Glowing rooftop corner lanterns + brass stargazing telescope!
+            for (const [lx, lz] of [[-W, D], [W, D]]) {
+              mbRoof.addOcta(lx, 3.92, lz, 0.11, 0.14, 0.11, [1.0, 0.88, 0.48], 1.0);
+            }
+            mbRoof.addCylinder(0.28, 3.60, 0.30, 0.04, 0.08, 0.56, 6, [0.36, 0.26, 0.16]);
+            mbRoof.addCylinder(0.28, 3.92, 0.36, 0.06, 0.08, 0.52, 8, [0.88, 0.70, 0.30], 0.2, 2);
+          } else {
+            mbRoof.addGableRoof(0, 3.16, 0, W * 2 + 0.64, 1.12 + dims.wt * 0.16, D * 2 + 0.48, [0.56, 0.27, 0.21]);
+          }
+        } else {
+          mbRoof.addGableRoof(0, 1.70, 0, W * 2 + 0.64, 1.16 + dims.wt * 0.18, D * 2 + 0.48, [0.56, 0.27, 0.21]);
+        }
+        const cabinRoofShell = mbRoof.upload();
 
-      MESH.cabinRoofShell = (() => {
-        const mb = new MeshBuilder();
-        mb.addBox(1.32, 1.05, 0, 0.14, 1.38, 2.60, [0.50, 0.36, 0.24], 0, 0, 3);
-        mb.addBox(-0.76, 1.05, 1.24, 1.12, 1.38, 0.14, [0.54, 0.39, 0.26], 0, 0, 3);
-        mb.addBox( 0.76, 1.05, 1.24, 1.12, 1.38, 0.14, [0.54, 0.39, 0.26], 0, 0, 3);
-        mb.addBox( 0.0,  1.52, 1.24, 0.64, 0.44, 0.14, [0.54, 0.39, 0.26], 0, 0, 3);
-        mb.addBox(0, 0.86, 1.25, 0.56, 0.96, 0.12, [0.36, 0.22, 0.13]);
-        mb.addBox(-0.82, 1.05, 1.25, 0.42, 0.42, 0.17, [0.98, 0.80, 0.44], 0.95);
-        mb.addBox( 0.82, 1.05, 1.25, 0.42, 0.42, 0.17, [0.98, 0.80, 0.44], 0.95);
-        mb.addBox( 1.32, 1.05, 0.0,  0.17, 0.46, 0.56, [0.98, 0.80, 0.44], 0.95);
-        mb.addGableRoof(0, 1.70, 0, 3.36, 1.16, 3.00, [0.56, 0.27, 0.21]);
-        // Porch awning + posts (hidden cleanly in cutaway mode)
-        mb.addBox(-0.64, 0.86, 1.78, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
-        mb.addBox( 0.64, 0.86, 1.78, 0.10, 1.24, 0.10, [0.38, 0.27, 0.18]);
-        mb.addBox( 0.0,  1.48, 1.62, 1.56, 0.10, 0.54, [0.50, 0.26, 0.20]);
-        return mb.upload();
-      })();
+        // ---- 4. 2F Walkable Loft Base & Full Interior Shell (y floor = 1.88) ----
+        const y2 = 1.84;
+        const mb2B = new MeshBuilder();
+        mb2B.addBox(0, y2, 0, W * 2 + 0.14, 0.10, D * 2 + 0.14, [0.68, 0.52, 0.34], 0, 0, 3);
+        // Back wall + Left panoramic sky-view window wall
+        mb2B.addBox(0, y2 + 0.70, wB, W * 2, 1.32, 0.14, [0.58, 0.44, 0.30], 0, 0, 3);
+        mb2B.addBox(wL, y2 + 0.24, 0,      0.14, 0.40, D * 2, lWall, 0, 0, 3);
+        mb2B.addBox(wL, y2 + 1.24, 0,      0.14, 0.24, D * 2, lWall, 0, 0, 3);
+        mb2B.addBox(wL, y2 + 0.76, -pillZ, 0.14, 0.72, pillSpanZ + 0.04, lWall, 0, 0, 3);
+        mb2B.addBox(wL, y2 + 0.76,  pillZ, 0.14, 0.72, pillSpanZ + 0.04, lWall, 0, 0, 3);
+        mb2B.addBox(wL + 0.06, y2 + 0.44, 0, 0.20, 0.045, winSpanZ + 0.06, trimCol, 0, 0, 3);
+        mb2B.addBox(wL, y2 + 0.76, 0, 0.05, 0.72, 0.04, trimCol);
+        // Stairwell safety balustrade on right-back
+        mb2B.addBox(wR - 0.50, y2 + 0.34, wB + 0.78, 0.06, 0.62, 1.05, trimCol);
+        // Chimney passing warmly through 2F back wall + glowing loft star tapestry
+        mb2B.addBox(0, y2 + 0.70, hz - 0.02, 0.50, 1.34, 0.44, [0.46, 0.44, 0.42], 0, 0, 3);
+        mb2B.addBox(-W * 0.52, y2 + 0.84, wB + 0.09, 0.62, 0.42, 0.03, [0.16, 0.24, 0.42], 0.22);
+        mb2B.addOcta(-W * 0.52, y2 + 0.88, wB + 0.12, 0.08, 0.08, 0.03, [1.0, 0.90, 0.56], 0.95);
+        for (const [bx, bz] of [[wL, wB], [wR, wB], [wL, wF], [wR, wF]]) mb2B.addBox(bx, y2 + 0.70, bz, 0.18, 1.38, 0.18, trimCol, 0, 0, 3);
+        const cabinSecondFloorBase = mb2B.upload();
+
+        const mb2S = new MeshBuilder();
+        // 2F Right & Front huge panoramic open sky windows + vaulted ceiling + pendant lamp
+        mb2S.addBox(wR, y2 + 0.24, 0,      0.14, 0.40, D * 2, wallCol, 0, 0, 3);
+        mb2S.addBox(wR, y2 + 1.24, 0,      0.14, 0.24, D * 2, wallCol, 0, 0, 3);
+        mb2S.addBox(wR, y2 + 0.76, -pillZ, 0.14, 0.72, pillSpanZ + 0.04, wallCol, 0, 0, 3);
+        mb2S.addBox(wR, y2 + 0.76,  pillZ, 0.14, 0.72, pillSpanZ + 0.04, wallCol, 0, 0, 3);
+        mb2S.addBox(wR - 0.06, y2 + 0.44, 0, 0.20, 0.045, winSpanZ + 0.06, trimCol, 0, 0, 3);
+        // Front panoramic sky window
+        const fWinW = clamp(W * 1.18, 1.20, 2.50);
+        const fPillW = Math.max(0.24, (W * 2 - fWinW) * 0.5);
+        const fPillX = fWinW * 0.5 + fPillW * 0.5;
+        mb2S.addBox(0, y2 + 0.24, wF, W * 2, 0.40, 0.14, wallCol, 0, 0, 3);
+        mb2S.addBox(0, y2 + 1.24, wF, W * 2, 0.24, 0.14, wallCol, 0, 0, 3);
+        mb2S.addBox(-fPillX, y2 + 0.76, wF, fPillW + 0.04, 0.72, 0.14, wallCol, 0, 0, 3);
+        mb2S.addBox( fPillX, y2 + 0.76, wF, fPillW + 0.04, 0.72, 0.14, wallCol, 0, 0, 3);
+        mb2S.addBox(0, y2 + 0.44, wF - 0.06, fWinW + 0.08, 0.045, 0.20, trimCol, 0, 0, 3);
+        mb2S.addBox(0, y2 + 0.76, wF, 0.04, 0.72, 0.05, trimCol);
+        // 2F Ceiling & Pendant Lantern
+        if (exp.hasRoofDeck) {
+          mb2S.addBox(0, y2 + 1.38, 0, W * 2 + 0.08, 0.12, D * 2 + 0.08, ceilA, 0, 0, 3);
+          mb2S.addOcta(0, y2 + 1.18, 0, 0.11, 0.12, 0.11, [1.0, 0.88, 0.58], 1.0);
+        } else {
+          const p2 = y2 + 2.38;
+          mb2S.addQuad([-W, y2 + 1.34, D], [-W, y2 + 1.34, -D], [0, p2, -D], [0, p2, D], ceilA, 0, 3);
+          mb2S.addQuad([0, p2, D], [0, p2, -D], [W, y2 + 1.34, -D], [W, y2 + 1.34, D], ceilB, 0, 3);
+          mb2S.pushTri([-W, y2 + 1.34, wB + 0.04], [W, y2 + 1.34, wB + 0.04], [0, p2 - 0.02, wB + 0.04], ceilA, 0, 3);
+          mb2S.pushTri([W, y2 + 1.34, wF - 0.04], [-W, y2 + 1.34, wF - 0.04], [0, p2 - 0.02, wF - 0.04], ceilA, 0, 3);
+          mb2S.addBox(0, p2 - 0.08, 0, 0.12, 0.12, D * 2, trimCol, 0, 0, 3);
+          mb2S.addCylinder(0, p2 - 0.34, 0, 0.02, 0.02, 0.44, 6, [0.24, 0.22, 0.20], 0, 2);
+          mb2S.addOcta(0, p2 - 0.60, 0, 0.11, 0.12, 0.11, [1.0, 0.88, 0.58], 1.0);
+        }
+        const cabinSecondFloorShell = mb2S.upload();
+
+        // ---- 5. B1 Underground Stone Cellar Base & Ceiling Shell (y floor = -2.12) ----
+        const yB = -2.16;
+        const bW = W * 0.94, bD = D * 0.94;
+        const stoneWall = [0.36, 0.34, 0.33], stoneFloor = [0.32, 0.30, 0.29], stoneTrim = [0.46, 0.43, 0.40];
+        const mbBB = new MeshBuilder();
+        mbBB.addBox(0, yB, 0, bW * 2 + 0.24, 0.10, bD * 2 + 0.24, stoneFloor, 0, 0, 3);
+        // Back & Left masonry walls + decorative timber cellar arches
+        mbBB.addBox(0, yB + 0.92, -bD, bW * 2 + 0.14, 1.76, 0.18, stoneWall, 0, 0, 3);
+        mbBB.addBox(-bW, yB + 0.92, 0, 0.18, 1.76, bD * 2 + 0.14, stoneWall, 0, 0, 3);
+        for (const [bx, bz] of [[-bW, -bD], [bW, -bD], [-bW, bD], [bW, bD]]) mbBB.addBox(bx, yB + 0.92, bz, 0.22, 1.80, 0.22, trimCol, 0, 0, 3);
+        // Stone staircase ascending up toward 1F trapdoor on back-left
+        for (let s = 0; s < 7; s++) {
+          mbBB.addBox(-bW + 0.32, yB + 0.16 + s * 0.22, -bD + 0.32 + s * 0.18, 0.42, 0.12, 0.20, stoneTrim, 0, 0, 3);
+        }
+        // Built-in Oak Wine & Supply Barrel Rack along back stone wall
+        mbBB.addBox(0.32, yB + 0.56, -bD + 0.24, 1.10, 0.98, 0.30, trimCol, 0, 0, 3);
+        for (const rx of [-0.04, 0.32, 0.68]) {
+          mbBB.addCylinder(rx, yB + 0.36, -bD + 0.28, 0.13, 0.13, 0.28, 7, [0.54, 0.34, 0.18], 0, 3);
+          mbBB.addCylinder(rx, yB + 0.72, -bD + 0.28, 0.11, 0.11, 0.26, 7, [0.46, 0.28, 0.16], 0, 3);
+        }
+        // Warm glowing wall torches (sconces) on back & left walls!
+        for (const [tx, tz] of [[0, -bD + 0.16], [-bW + 0.16, 0.25]]) {
+          mbBB.addBox(tx, yB + 1.12, tz, 0.07, 0.22, 0.07, [0.22, 0.20, 0.19], 0, 0, 2);
+          mbBB.addOcta(tx, yB + 1.28, tz, 0.09, 0.12, 0.09, [1.0, 0.74, 0.28], 1.0);
+        }
+        const cabinBasementBase = mbBB.upload();
+
+        const mbBS = new MeshBuilder();
+        // Right & Front stone walls + heavy walnut cellar ceiling beams + glowing sconces
+        mbBS.addBox(bW, yB + 0.92, 0, 0.18, 1.76, bD * 2 + 0.14, stoneWall, 0, 0, 3);
+        mbBS.addBox(0, yB + 0.92, bD, bW * 2 + 0.14, 1.76, 0.18, stoneWall, 0, 0, 3);
+        mbBS.addBox(0, yB + 1.80, 0, bW * 2 + 0.16, 0.12, bD * 2 + 0.16, [0.32, 0.23, 0.16], 0, 0, 3);
+        for (let rz = -bD * 0.55; rz <= bD * 0.58; rz += Math.max(0.66, bD * 0.56)) {
+          mbBS.addBox(0, yB + 1.70, rz, bW * 2 - 0.12, 0.11, 0.12, trimCol, 0, 0, 3);
+        }
+        for (const [tx, tz] of [[bW - 0.16, -0.10], [0, bD - 0.16]]) {
+          mbBS.addBox(tx, yB + 1.12, tz, 0.07, 0.22, 0.07, [0.22, 0.20, 0.19], 0, 0, 2);
+          mbBS.addOcta(tx, yB + 1.28, tz, 0.09, 0.12, 0.09, [1.0, 0.74, 0.28], 1.0);
+        }
+        const cabinBasementShell = mbBS.upload();
+
+        return { cabinInteriorBase, cabinTrueInteriorShell, cabinRoofShell, cabinSecondFloorBase, cabinSecondFloorShell, cabinBasementBase, cabinBasementShell };
+      }
+
+      function rebuildCabin(expRaw, triggerPop = false) {
+        for (const k of ['cabinInteriorBase', 'cabinTrueInteriorShell', 'cabinRoofShell', 'cabinSecondFloorBase', 'cabinSecondFloorShell', 'cabinBasementBase', 'cabinBasementShell']) {
+          disposeMesh(MESH[k]);
+        }
+        Object.assign(MESH, buildCabinArchitecture(expRaw || ensureExpansion(state)));
+        if (triggerPop) cabinPopTime = performance.now() * 0.001;
+      }
+      rebuildCabin(ensureExpansion(state), false);
 
       MESH.cabinBed = (() => {
         const mb = new MeshBuilder();
@@ -3481,6 +3908,77 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         return mb.upload();
       })();
 
+      // ---- 7 New Multi-Floor & Expanded Wing 3D Furniture Meshes ----
+      MESH.decorLoungeSofa = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.16, 0, 1.18, 0.24, 0.56, [0.58, 0.30, 0.24]);
+        mb.addBox(0, 0.42, -0.22, 1.18, 0.38, 0.14, [0.64, 0.34, 0.27]);
+        mb.addBox(-0.54, 0.32, 0, 0.14, 0.34, 0.56, [0.52, 0.27, 0.22]);
+        mb.addBox( 0.54, 0.32, 0, 0.14, 0.34, 0.56, [0.52, 0.27, 0.22]);
+        mb.addBox(-0.28, 0.36, -0.06, 0.26, 0.18, 0.14, [0.92, 0.82, 0.58], 0, 0.15);
+        mb.addBox( 0.26, 0.36, -0.06, 0.24, 0.18, 0.14, [0.44, 0.64, 0.56], 0, -0.15);
+        return mb.upload();
+      })();
+      MESH.decorBanquetTable = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.44, 0, 1.18, 0.08, 0.66, [0.52, 0.35, 0.20], 0, 0, 3);
+        for (const [lx, lz] of [[-0.50,-0.24],[0.50,-0.24],[-0.50,0.24],[0.50,0.24]]) mb.addBox(lx, 0.22, lz, 0.07, 0.44, 0.07, [0.36, 0.23, 0.14]);
+        mb.addBox(0, 0.49, 0, 0.92, 0.02, 0.24, [0.88, 0.82, 0.72]);
+        mb.addCylinder(0, 0.56, 0, 0.05, 0.04, 0.12, 6, [0.84, 0.66, 0.28], 0, 2);
+        mb.addOcta(0, 0.67, 0, 0.05, 0.08, 0.05, [1.0, 0.86, 0.42], 1.0);
+        for (const ox of [-0.34, 0.34]) {
+          mb.addBox(ox, 0.24, -0.44, 0.30, 0.06, 0.28, [0.46, 0.30, 0.18]);
+          mb.addBox(ox, 0.24,  0.44, 0.30, 0.06, 0.28, [0.46, 0.30, 0.18]);
+        }
+        return mb.upload();
+      })();
+      MESH.decorGrandPiano = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.52, -0.14, 1.12, 0.96, 0.34, [0.22, 0.14, 0.11], 0, 0, 3);
+        mb.addBox(0, 0.44,  0.14, 1.06, 0.12, 0.28, [0.26, 0.17, 0.13]);
+        mb.addBox(0, 0.51,  0.16, 0.92, 0.04, 0.16, [0.96, 0.94, 0.90]);
+        for (let k = -0.36; k <= 0.38; k += 0.12) mb.addBox(k, 0.54, 0.11, 0.04, 0.03, 0.08, [0.10, 0.10, 0.11]);
+        mb.addBox(0, 0.26, 0.48, 0.52, 0.08, 0.24, [0.36, 0.22, 0.14]);
+        mb.addBox(-0.20, 0.13, 0.48, 0.06, 0.26, 0.20, [0.26, 0.16, 0.10]);
+        mb.addBox( 0.20, 0.13, 0.48, 0.06, 0.26, 0.20, [0.26, 0.16, 0.10]);
+        return mb.upload();
+      })();
+      MESH.decorLoftTelescope = (() => {
+        const mb = new MeshBuilder();
+        mb.addCylinder(0, 0.34, 0, 0.04, 0.18, 0.68, 6, [0.36, 0.25, 0.16]);
+        mb.addBox(0, 0.72, 0, 0.14, 0.10, 0.14, [0.76, 0.58, 0.24], 0, 0, 2);
+        mb.addCylinder(0, 0.88, 0.12, 0.06, 0.09, 0.72, 8, [0.88, 0.70, 0.30], 0.12, 2);
+        mb.addOcta(0, 1.02, 0.28, 0.07, 0.07, 0.07, [0.72, 0.92, 1.0], 0.85);
+        return mb.upload();
+      })();
+      MESH.decorLoftDaybed = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.14, 0, 1.18, 0.16, 0.82, [0.46, 0.32, 0.20], 0, 0, 3);
+        mb.addBox(0, 0.28, 0, 1.08, 0.16, 0.72, [0.86, 0.88, 0.94]);
+        mb.addBox(-0.22, 0.31, 0.04, 0.64, 0.14, 0.73, [0.54, 0.68, 0.86]);
+        mb.addBox(0.36, 0.38, 0, 0.26, 0.16, 0.52, [0.98, 0.92, 0.76]);
+        mb.addOcta(-0.44, 0.42, -0.26, 0.10, 0.10, 0.10, [1.0, 0.88, 0.50], 0.8);
+        return mb.upload();
+      })();
+      MESH.decorCellarAlchemy = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.44, 0, 1.10, 0.09, 0.58, [0.38, 0.28, 0.20], 0, 0, 3);
+        for (const [lx, lz] of [[-0.46,-0.22],[0.46,-0.22],[-0.46,0.22],[0.46,0.22]]) mb.addBox(lx, 0.22, lz, 0.08, 0.44, 0.08, [0.28, 0.21, 0.16]);
+        mb.addCylinder(-0.28, 0.62, 0, 0.11, 0.05, 0.26, 7, [0.36, 0.86, 0.78], 0.78);
+        mb.addCylinder( 0.02, 0.58, -0.06, 0.08, 0.04, 0.20, 7, [0.96, 0.54, 0.26], 0.85);
+        mb.addOcta(0.30, 0.64, 0.04, 0.12, 0.18, 0.12, [0.68, 0.54, 1.0], 0.92);
+        return mb.upload();
+      })();
+      MESH.decorCellarHotspring = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.20, 0, 1.24, 0.38, 1.06, [0.46, 0.44, 0.42], 0, 0, 3);
+        mb.addBox(0, 0.34, 0, 1.02, 0.14, 0.84, [0.24, 0.78, 0.86], 0.62, 0, 1);
+        mb.addBox(-0.56, 0.42, -0.44, 0.26, 0.48, 0.26, [0.38, 0.37, 0.36], 0, 0, 3);
+        mb.addOcta(-0.56, 0.72, -0.44, 0.09, 0.10, 0.09, [1.0, 0.84, 0.46], 1.0);
+        mb.addBox(0.46, 0.39, 0.38, 0.24, 0.12, 0.24, [0.56, 0.39, 0.24]);
+        return mb.upload();
+      })();
+
       // ---- SimCity Frontier Settlement 3D Building Meshes ----
       MESH.structCampfire = (() => {
         const mb = new MeshBuilder();
@@ -3541,6 +4039,47 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         mb.addBox(-0.42, 0.30, 0.38, 0.32, 0.30, 0.32, [0.64, 0.46, 0.26]);
         mb.addBox( 0.44, 0.26, 0.40, 0.26, 0.24, 0.26, [0.56, 0.38, 0.22]);
         mb.addBox( 0.0,  0.72, 0.32, 0.14, 0.18, 0.14, [1.0, 0.82, 0.38], 1.0);
+        return mb.upload();
+      })();
+
+      MESH.structLumberMill = (() => {
+        const mb = new MeshBuilder();
+        mb.addBox(0, 0.08, 0, 1.66, 0.14, 1.38, [0.44, 0.36, 0.26], 0, 0, 3);
+        for (const [px, pz] of [[-0.66,-0.48],[0.66,-0.48],[-0.66,0.48],[0.66,0.48]]) mb.addBox(px, 0.62, pz, 0.10, 1.08, 0.10, [0.38, 0.25, 0.15]);
+        mb.addGableRoof(0, 1.14, 0, 1.66, 0.44, 1.32, [0.52, 0.34, 0.20]);
+        // Stacked pine timber logs + metallic saw table
+        for (const lz of [-0.20, 0.02, 0.24]) mb.addBox(-0.28, 0.24, lz, 0.78, 0.16, 0.16, [0.62, 0.44, 0.26], 0, 0, 3);
+        mb.addBox(-0.28, 0.40, 0.02, 0.78, 0.16, 0.16, [0.68, 0.50, 0.30], 0, 0, 3);
+        mb.addBox(0.36, 0.36, 0, 0.48, 0.42, 0.56, [0.48, 0.33, 0.20]);
+        mb.addCylinder(0.36, 0.66, 0, 0.20, 0.20, 0.04, 10, [0.76, 0.80, 0.84], 0.1, 2);
+        return mb.upload();
+      })();
+
+      MESH.structWindmillTower = (() => {
+        const mb = new MeshBuilder();
+        mb.addCylinder(0, 0.96, 0, 0.62, 0.38, 1.92, 8, [0.84, 0.78, 0.68], 0, 3);
+        mb.addCylinder(0, 2.08, 0, 0.48, 0.04, 0.48, 8, [0.54, 0.28, 0.22]);
+        mb.addBox(0, 0.36, 0.56, 0.30, 0.56, 0.12, [0.38, 0.24, 0.15]);
+        mb.addBox(0, 1.20, 0.44, 0.22, 0.26, 0.10, [1.0, 0.84, 0.44], 0.95);
+        return mb.upload();
+      })();
+      MESH.structWindmillBlades = (() => {
+        const mb = new MeshBuilder();
+        mb.addCylinder(0, 0, 0, 0.10, 0.10, 0.16, 6, [0.36, 0.24, 0.15]);
+        for (const a of [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5]) {
+          const sx = Math.cos(a), sy = Math.sin(a);
+          mb.addBox(sx * 0.56, sy * 0.56, 0.04, Math.abs(sx) * 1.06 + 0.08, Math.abs(sy) * 1.06 + 0.08, 0.04, [0.44, 0.29, 0.17]);
+          mb.addBox(sx * 0.66 + (-sy) * 0.11, sy * 0.66 + sx * 0.11, 0.05, Math.abs(sx) * 0.80 + 0.18, Math.abs(sy) * 0.80 + 0.18, 0.025, [0.94, 0.90, 0.80]);
+        }
+        return mb.upload();
+      })();
+
+      MESH.structCrystalShrine = (() => {
+        const mb = new MeshBuilder();
+        mb.addCylinder(0, 0.10, 0, 0.92, 0.82, 0.20, 8, [0.56, 0.58, 0.62], 0, 3);
+        for (const sx of [-0.52, 0.52]) mb.addBox(sx, 0.86, 0, 0.18, 1.36, 0.18, [0.64, 0.66, 0.70], 0, 0, 3);
+        mb.addBox(0, 1.54, 0, 1.34, 0.16, 0.26, [0.48, 0.54, 0.64], 0, 0, 3);
+        mb.addOcta(0, 0.94, 0, 0.26, 0.44, 0.26, [0.56, 0.92, 1.0], 1.0);
         return mb.upload();
       })();
 
@@ -4128,15 +4667,51 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       rebuildPet(ensurePet(state), false);
 
       const cam = { yaw: 0.72, targetYaw: 0.72, pitch: 0.56, targetPitch: 0.56, dist: 6.4, targetDist: 6.4, cx: 0, cy: 0.75, cz: 0, tx: 0, ty: 0.75, tz: 0 };
-      const INTERIOR_SPOTS = [
-        { name: '房中環視', x:  0.82, y: 1.30, z:  0.92, yaw: -2.42, pitch: -0.15, zoom: 1.18, tip: '🛋️ 房中環視：拖曳 360° 環顧全室、點地板或右下方向鍵自由走動' },
-        { name: '窗邊賞景', x: -0.74, y: 1.18, z:  0.14, yaw: -1.58, pitch:  0.03, zoom: 0.98, tip: '🪟 窗邊賞景：透過全景木格大窗遠眺雪峰、雲海與天氣' },
-        { name: '爐火取暖', x:  0.46, y: 1.04, z:  0.04, yaw: -2.56, pitch: -0.20, zoom: 1.06, tip: '🔥 爐火取暖：近距離感受壁爐火光與療癒寵物陪伴' },
-        { name: '書桌窗景', x: -0.36, y: 1.22, z: -0.12, yaw:  1.44, pitch: -0.06, zoom: 1.04, tip: '📖 書桌窗景：越過冒險書桌欣賞右側山谷窗景' },
-        { name: '挑高全景', x: -0.62, y: 1.62, z:  0.92, yaw:  2.52, pitch: -0.22, zoom: 1.20, tip: '✨ 挑高全景：從門邊俯瞰全屋擺設，往上拖可仰望木樑吊燈' }
-      ];
+      let activeFloor = '1f';       // '1f' | '2f' | 'b1'
+      let interiorView = 'fpv';     // 'fpv' (第一人稱360°) | 'overhead' (正上方鳥瞰俯瞰360°)
+      let overheadHigh = true;      // true: 正上方俯瞰 (84°), false: 建築斜角俯瞰 (48°)
       let interiorSpotIdx = 0;
       const roomCam = { x: 0.82, y: 1.30, z: 0.92, tx: 0.82, ty: 1.30, tz: 0.92 };
+
+      function getFloorY(fl = activeFloor) {
+        if (fl === '2f') return 1.88;
+        if (fl === 'b1') return -2.12;
+        return 0.38;
+      }
+      function getCabinWalkBounds(fl = activeFloor) {
+        const d = getCabinDims(ensureExpansion(state));
+        const sc = fl === 'b1' ? 0.90 : 1.0;
+        const maxX = Math.max(0.85, d.halfW * sc - 0.30);
+        const maxZ = Math.max(0.78, d.halfD * sc - 0.28);
+        const fy = getFloorY(fl);
+        return { minX: -maxX, maxX, minZ: -maxZ + 0.08, maxZ, minY: fy + 0.38, maxY: fy + 1.52 };
+      }
+      function getInteriorSpotsForFloor(fl = activeFloor) {
+        const d = getCabinDims(ensureExpansion(state));
+        const W = d.halfW, D = d.halfD, fy = getFloorY(fl);
+        if (fl === '2f') {
+          return [
+            { name: '2F 閣樓環視', x:  W * 0.58, y: fy + 0.92, z:  D * 0.66, yaw: -2.42, pitch: -0.14, zoom: 1.18, tip: '⬆️ 2F 閣樓環視：拖曳 360° 欣賞星空閣樓與全景窗景，點「🦅 俯瞰」從正上方鳥瞰' },
+            { name: '2F 雲海窗景', x: -W * 0.55, y: fy + 0.86, z:  0.10,     yaw: -1.58, pitch:  0.04, zoom: 1.00, tip: '🪟 2F 雲海窗景：居高臨下眺望雪峰、雲海與飛翔的雲翼白鰩' },
+            { name: '2F 星空南窗', x:  0.0,      y: fy + 0.88, z:  D * 0.45, yaw:  0.00, pitch:  0.05, zoom: 1.04, tip: '🌌 2F 星空南窗：面向大片南側觀星全景窗' }
+          ];
+        }
+        if (fl === 'b1') {
+          return [
+            { name: 'B1 地窖環視', x:  W * 0.56, y: fy + 0.94, z:  D * 0.60, yaw: -2.44, pitch: -0.16, zoom: 1.18, tip: '⬇️ B1 秘境地窖：在火把微光中漫遊地下室，點「🦅 俯瞰」可從正上方檢視全室' },
+            { name: 'B1 藏酒石牆', x: -W * 0.40, y: fy + 0.88, z:  D * 0.35, yaw: -2.92, pitch: -0.10, zoom: 1.06, tip: '🍷 B1 藏酒石牆：欣賞橡木藏酒架、煉金台與地熱泡湯池' },
+            { name: 'B1 溫泉秘角', x: -W * 0.38, y: fy + 0.86, z: -D * 0.36, yaw:  0.76, pitch: -0.22, zoom: 1.08, tip: '♨️ B1 溫泉秘角：近距離感受地熱石砌溫泉與煉金微光' }
+          ];
+        }
+        return [
+          { name: '1F 房中環視', x:  W * 0.60, y: fy + 0.92, z:  D * 0.72, yaw: -2.42, pitch: -0.15, zoom: 1.18, tip: '🛋️ 1F 房中環視：拖曳 360° 漫遊，拉遠或點「🦅 俯瞰」可從正上方鳥瞰全屋' },
+          { name: '1F 窗邊賞景', x: -W * 0.56, y: fy + 0.80, z:  0.12,     yaw: -1.58, pitch:  0.03, zoom: 0.98, tip: '🪟 1F 窗邊賞景：透過全景木格大窗遠眺雪峰、雲海與即時天氣' },
+          { name: '1F 爐火取暖', x:  0.46,     y: fy + 0.66, z:  -D + 1.24, yaw: -2.56, pitch: -0.20, zoom: 1.06, tip: '🔥 1F 爐火取暖：近距離感受壁爐火光與療癒寵物陪伴' },
+          { name: '1F 書桌窗景', x: -0.32,     y: fy + 0.84, z: -0.12,     yaw:  1.44, pitch: -0.06, zoom: 1.04, tip: '📖 1F 書桌窗景：越過冒險書桌欣賞右側山谷窗景' },
+          { name: '1F 挑高全景', x: -W * 0.48, y: fy + 1.22, z:  D * 0.72, yaw:  2.52, pitch: -0.22, zoom: 1.20, tip: '✨ 1F 挑高全景：從門邊俯瞰全屋擺設，往上拖可仰望木樑吊燈' }
+        ];
+      }
+
       const pressedKeys = new Set();
       window.addEventListener('keydown', e => {
         if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -4151,18 +4726,18 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           pressedKeys.add(kCode);
           btn.classList.add('pressed');
           if (typeof dismissCompactPopups === 'function') dismissCompactPopups();
-          // Immediate crisp micro-step on tap + smooth continuous walk while held
+          const b = getCabinWalkBounds();
           const fx = Math.sin(cam.yaw), fz = Math.cos(cam.yaw);
           const rx = -Math.cos(cam.yaw), rz = Math.sin(cam.yaw);
-          const step = 0.16;
+          const step = 0.18;
           if (kCode === 'w') { roomCam.tx += fx * step; roomCam.tz += fz * step; }
           else if (kCode === 's') { roomCam.tx -= fx * step; roomCam.tz -= fz * step; }
           else if (kCode === 'd') { roomCam.tx += rx * step; roomCam.tz += rz * step; }
           else if (kCode === 'a') { roomCam.tx -= rx * step; roomCam.tz -= rz * step; }
-          roomCam.tx = clamp(roomCam.tx, -1.06, 1.06);
-          roomCam.tz = clamp(roomCam.tz, -0.88, 1.00);
+          roomCam.tx = clamp(roomCam.tx, b.minX, b.maxX);
+          roomCam.tz = clamp(roomCam.tz, b.minZ, b.maxZ);
           const lbl = document.getElementById('interiorSpotLabel');
-          if (lbl) lbl.textContent = '自由漫步';
+          if (lbl) lbl.textContent = `${activeFloor.toUpperCase()} 自由漫步`;
         };
         const stopWalk = () => { pressedKeys.delete(kCode); btn.classList.remove('pressed'); };
         btn.addEventListener('pointerdown', startWalk);
@@ -4182,20 +4757,95 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         if (playful) petAnim.playUntil = nowS + 2.8;
       }
 
-      const CABIN_HOTSPOTS = [
-        { id: 'bed',        label: '🛏️ 松木床鋪',     sub: '點擊休整過夜（收成農田與驛站）', min: [-1.25, 0.35, -1.15], max: [-0.35, 1.05, 0.10] },
-        { id: 'hearth',     label: '🔥 溫熱壁爐',     sub: '點擊添柴烤火（精神 +8）',       min: [-0.55, 0.35, -1.25], max: [0.55, 1.45, -0.75] },
-        { id: 'desk',       label: '✨ 冒險書桌',     sub: '點擊設定 Gemini AI 與橋接',     min: [0.38,  0.35, -1.15], max: [1.22, 1.05, -0.35] },
-        { id: 'chest',      label: '🎒 物資木箱',     sub: '點擊檢視背包與物資',            min: [0.55,  0.35,  0.22], max: [1.22, 0.90,  0.95] },
-        { id: 'iron_stove', requiresDecor: 'iron_stove', label: '🔥 鑄鐵暖心火爐', sub: '點擊煮茶取暖（體力 +12 · 精神 +12）', min: [-0.92, 0.35, 0.64], max: [-0.36, 1.42, 1.18] }
-      ];
-      const CABIN_BUILD_HOTSPOTS = [
-        { catalogId: 'iron_stove',      label: '🔥 建造：鑄鐵暖心火爐', sub: '點擊直接建造（松木 ×2）', min: [-0.94, 0.35, 0.62], max: [-0.34, 0.56, 1.20] },
-        { catalogId: 'woven_rug',       label: '🪑 建造：暖絨編織地毯', sub: '點擊直接建造（松木 ×1）', min: [-0.42, 0.35, -0.18], max: [0.32, 0.56, 0.58] },
-        { catalogId: 'herb_rack',       label: '🪑 建造：乾燥草藥木架', sub: '點擊直接建造（松木 ×2）', min: [0.60,  0.35, -0.42], max: [1.30, 0.56, 0.32] },
-        { catalogId: 'carto_bookshelf', label: '🪑 建造：探險家典籍書架', sub: '點擊建造（松木×2 齒輪×1）', min: [-1.40, 0.35, 0.25], max: [-0.74, 0.56, 0.98] },
-        { catalogId: 'tea_table',       label: '🪑 建造：手工草藥茶几', sub: '點擊建造（松木×1 銀霧菇×1）', min: [-0.42, 0.35, 0.56], max: [0.28, 0.56, 1.15] }
-      ];
+      // Dynamic Furniture Positions & Hotspots adapting smoothly to Width Tier 0/1/2 + 2F + B1!
+      function getCabinLayout() {
+        const exp = ensureExpansion(state);
+        const d = getCabinDims(exp);
+        const W = d.halfW, D = d.halfD;
+        const wB = -D + 0.02, wF = D - 0.02, wL = -W + 0.04, wR = W - 0.04;
+        return {
+          W, D, wB, wF, wL, wR, wt: d.wt, exp,
+          hearthZ:   wB + 0.28,
+          bed:       [-Math.min(W - 0.52, 1.05), wB + 0.74],
+          desk:      [ Math.min(W - 0.56, 0.96), wB + 0.52],
+          chest:     [ wR - 0.38, wF - 0.32],
+          ironStove: [-Math.min(W - 0.68, 0.88), wF - 0.32],
+          rug:       [-0.05, 0.16],
+          herbRack:  [ wR - 0.34, -0.05],
+          bookshelf: [ wL + 0.24, wF - 0.62],
+          teaTable:  [-0.08, wF - 0.40],
+          sofa:      [ W - 0.82,  D * 0.20],
+          banquet:   [-W + 1.00,  D * 0.22],
+          piano:     [ 0.95,      D - 0.56],
+          // 2F Loft Positions (y = 1.88)
+          telescope: [-W * 0.48,  D * 0.42],
+          daybed:    [ W * 0.28, -D * 0.22],
+          // B1 Cellar Positions (y = -2.12)
+          alchemy:   [-W * 0.32,  D * 0.26],
+          hotspring: [ W * 0.36,  D * 0.22]
+        };
+      }
+
+      function getCabinHotspots() {
+        const L = getCabinLayout();
+        if (activeFloor === '2f') {
+          const y2 = 1.88;
+          return [
+            { id: 'loft_telescope', requiresDecor: 'loft_telescope', label: '🔭 閣樓黃銅望遠鏡', sub: '點擊展開觀星（精神 +12）', min: [L.telescope[0]-0.36, y2, L.telescope[1]-0.36], max: [L.telescope[0]+0.36, y2+1.25, L.telescope[1]+0.36] },
+            { id: 'loft_daybed',    requiresDecor: 'loft_daybed',    label: '🌙 雲朵星空臥榻',   sub: '點擊雲端小睡（體+20 精+16）', min: [L.daybed[0]-0.66, y2, L.daybed[1]-0.48], max: [L.daybed[0]+0.66, y2+0.68, L.daybed[1]+0.48] }
+          ];
+        }
+        if (activeFloor === 'b1') {
+          const yB = -2.12;
+          return [
+            { id: 'cellar_alchemy',   requiresDecor: 'cellar_alchemy',   label: '⚗️ 地底煉金工匠台', sub: '點擊提煉安神草茶 ×1',           min: [L.alchemy[0]-0.62, yB, L.alchemy[1]-0.38], max: [L.alchemy[0]+0.62, yB+0.92, L.alchemy[1]+0.38] },
+            { id: 'cellar_hotspring', requiresDecor: 'cellar_hotspring', label: '♨️ 地熱石砌泡湯池', sub: '點擊暖泉泡湯（血+25 體+25）',   min: [L.hotspring[0]-0.68, yB, L.hotspring[1]-0.58], max: [L.hotspring[0]+0.68, yB+0.78, L.hotspring[1]+0.58] }
+          ];
+        }
+        return [
+          { id: 'bed',           label: '🛏️ 松木床鋪',         sub: '點擊休整過夜（收成聚落與莊園產出）', min: [L.bed[0]-0.44, 0.35, L.bed[1]-0.62], max: [L.bed[0]+0.44, 1.05, L.bed[1]+0.62] },
+          { id: 'hearth',        label: '🔥 溫熱壁爐',         sub: '點擊添柴烤火（精神 +8）',            min: [-0.55, 0.35, L.wB-0.02], max: [0.55, 1.45, L.wB+0.48] },
+          { id: 'desk',          label: '✨ 冒險書桌',         sub: '點擊設定 Gemini AI 與橋接',          min: [L.desk[0]-0.45, 0.35, L.desk[1]-0.38], max: [L.desk[0]+0.45, 1.05, L.desk[1]+0.38] },
+          { id: 'chest',         label: '🎒 物資木箱',         sub: '點擊檢視背包與物資',                 min: [L.chest[0]-0.36, 0.35, L.chest[1]-0.34], max: [L.chest[0]+0.36, 0.90, L.chest[1]+0.34] },
+          { id: 'iron_stove',    requiresDecor: 'iron_stove',    label: '🔥 鑄鐵暖心火爐',   sub: '點擊煮茶取暖（體+12 精+12）', min: [L.ironStove[0]-0.30, 0.35, L.ironStove[1]-0.30], max: [L.ironStove[0]+0.30, 1.42, L.ironStove[1]+0.30] },
+          { id: 'lounge_sofa',   requiresDecor: 'lounge_sofa',   label: '🛋️ 復古暖絨長沙發', sub: '點擊小憩恢復精神 +12',        min: [L.sofa[0]-0.64, 0.35, L.sofa[1]-0.34], max: [L.sofa[0]+0.64, 1.00, L.sofa[1]+0.34] },
+          { id: 'banquet_table', requiresDecor: 'banquet_table', label: '🍽️ 實木長餐桌燭台', sub: '點擊享用熱餐體力 +18',        min: [L.banquet[0]-0.64, 0.35, L.banquet[1]-0.42], max: [L.banquet[0]+0.64, 1.05, L.banquet[1]+0.42] },
+          { id: 'grand_piano',   requiresDecor: 'grand_piano',   label: '🎹 邊境直立木鋼琴', sub: '點擊彈奏樂曲（精神 +18）',    min: [L.piano[0]-0.60, 0.35, L.piano[1]-0.32], max: [L.piano[0]+0.60, 1.38, L.piano[1]+0.52] }
+        ];
+      }
+
+      function getCabinBuildHotspots() {
+        const L = getCabinLayout();
+        if (activeFloor === '2f') {
+          const y2 = 1.88;
+          return [
+            { catalogId: 'loft_telescope', label: '🔭 建造：閣樓黃銅望遠鏡', sub: '點擊建造（松木×1 齒輪×1）', min: [L.telescope[0]-0.36, y2, L.telescope[1]-0.36], max: [L.telescope[0]+0.36, y2+0.24, L.telescope[1]+0.36] },
+            { catalogId: 'loft_daybed',    label: '🌙 建造：雲朵星空臥榻',   sub: '點擊建造（松木 ×2）',       min: [L.daybed[0]-0.56, y2, L.daybed[1]-0.42], max: [L.daybed[0]+0.56, y2+0.24, L.daybed[1]+0.42] }
+          ];
+        }
+        if (activeFloor === 'b1') {
+          const yB = -2.12;
+          return [
+            { catalogId: 'cellar_alchemy',   label: '⚗️ 建造：地底煉金工匠台', sub: '點擊建造（松木×2 齒輪×1）', min: [L.alchemy[0]-0.54, yB, L.alchemy[1]-0.36], max: [L.alchemy[0]+0.54, yB+0.24, L.alchemy[1]+0.36] },
+            { catalogId: 'cellar_hotspring', label: '♨️ 建造：地熱石砌泡湯池', sub: '點擊建造（松木×2 銀霧菇×1）', min: [L.hotspring[0]-0.62, yB, L.hotspring[1]-0.52], max: [L.hotspring[0]+0.62, yB+0.24, L.hotspring[1]+0.52] }
+          ];
+        }
+        const slots = [
+          { catalogId: 'iron_stove',      label: '🔥 建造：鑄鐵暖心火爐', sub: '點擊建造（松木 ×2）', min: [L.ironStove[0]-0.32, 0.35, L.ironStove[1]-0.32], max: [L.ironStove[0]+0.32, 0.56, L.ironStove[1]+0.32] },
+          { catalogId: 'woven_rug',       label: '🧶 建造：暖絨編織地毯', sub: '點擊建造（松木 ×1）', min: [L.rug[0]-0.40, 0.35, L.rug[1]-0.38], max: [L.rug[0]+0.40, 0.56, L.rug[1]+0.38] },
+          { catalogId: 'herb_rack',       label: '🌿 建造：乾燥草藥木架', sub: '點擊建造（松木 ×2）', min: [L.herbRack[0]-0.34, 0.35, L.herbRack[1]-0.36], max: [L.herbRack[0]+0.34, 0.56, L.herbRack[1]+0.36] },
+          { catalogId: 'carto_bookshelf', label: '📚 建造：探險家典籍書架', sub: '點擊建造（松木×2 齒輪×1）', min: [L.bookshelf[0]-0.32, 0.35, L.bookshelf[1]-0.36], max: [L.bookshelf[0]+0.32, 0.56, L.bookshelf[1]+0.36] },
+          { catalogId: 'tea_table',       label: '🍵 建造：手工草藥茶几', sub: '點擊建造（松木×1 銀霧菇×1）', min: [L.teaTable[0]-0.34, 0.35, L.teaTable[1]-0.32], max: [L.teaTable[0]+0.34, 0.56, L.teaTable[1]+0.32] }
+        ];
+        if (L.wt >= 1) {
+          slots.push({ catalogId: 'lounge_sofa',   label: '🛋️ 建造：復古暖絨長沙發', sub: '點擊建造（松木 ×2）', min: [L.sofa[0]-0.56, 0.35, L.sofa[1]-0.34], max: [L.sofa[0]+0.56, 0.56, L.sofa[1]+0.34] });
+          slots.push({ catalogId: 'banquet_table', label: '🍽️ 建造：實木長餐桌燭台', sub: '點擊建造（松木 ×2）', min: [L.banquet[0]-0.56, 0.35, L.banquet[1]-0.38], max: [L.banquet[0]+0.56, 0.56, L.banquet[1]+0.38] });
+        }
+        if (L.wt >= 2) {
+          slots.push({ catalogId: 'grand_piano',   label: '🎹 建造：邊境直立木鋼琴', sub: '點擊建造（松木×3 齒輪×1）', min: [L.piano[0]-0.54, 0.35, L.piano[1]-0.32], max: [L.piano[0]+0.54, 0.56, L.piano[1]+0.36] });
+        }
+        return slots;
+      }
 
       let hoveredTarget = null, lastVP = M4.ident(), lastInvVP = M4.ident(), lastSkyVP = M4.ident();
       const STRIDE = 11 * 4;
@@ -4276,46 +4926,49 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       function pickAt(clientX, clientY) {
         if (cameraMode === 'stargaze') return null;
         const ray = screenToRay(clientX, clientY);
-        const insideView = (cameraMode === 'interior') || (wallsCutaway && cam.dist < 13.5);
+        const insideView = (cameraMode === 'interior') || (wallsCutaway && cam.dist < 16.5);
+        const cDims = getCabinDims(ensureExpansion(state));
+        const curFloorY = getFloorY(activeFloor);
 
         if (!pendingStructureId && buildModeActive && insideView) {
           let bestB = null, bestT = 1e9;
-          for (const bs of CABIN_BUILD_HOTSPOTS) {
+          for (const bs of getCabinBuildHotspots()) {
             if (hasDecor(bs.catalogId)) continue;
             const t = rayAABB(ray, bs.min, bs.max);
             if (t !== null && t < bestT) { bestT = t; bestB = bs; }
           }
           if (bestB) return { kind: 'build_slot', slot: bestB, worldPos: [(bestB.min[0]+bestB.max[0])/2, bestB.max[1]+0.15, (bestB.min[2]+bestB.max[2])/2] };
         }
-        if (!pendingStructureId && !buildModeActive && cam.dist < 16.0) {
+        if (!pendingStructureId && !buildModeActive && cam.dist < 18.0) {
           // Pick 3D Pet Companion
-          const petInCab = Math.abs(petAnim.x) < 1.32 && Math.abs(petAnim.z) < 1.32;
-          const py = petInCab ? 0.38 : sampleTerrainY(petAnim.x, petAnim.z);
+          const petInCab = Math.abs(petAnim.x) < cDims.halfW && Math.abs(petAnim.z) < cDims.halfD;
+          const py = petInCab ? curFloorY : sampleTerrainY(petAnim.x, petAnim.z);
           const tPet = rayAABB(ray, [petAnim.x - 0.28, py, petAnim.z - 0.28], [petAnim.x + 0.28, py + 0.62, petAnim.z + 0.28]);
           if (tPet !== null) return { kind: 'pet', worldPos: [petAnim.x, py + 0.72, petAnim.z] };
           // Pick Explorer Character ("Your Sim")
-          const inCab = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
-          const by = inCab ? 0.38 : sampleTerrainY(sim.x, sim.z);
+          const inCab = Math.abs(sim.x) < cDims.halfW && Math.abs(sim.z) < cDims.halfD;
+          const by = inCab ? curFloorY : sampleTerrainY(sim.x, sim.z);
           const tSim = rayAABB(ray, [sim.x - 0.28, by, sim.z - 0.28], [sim.x + 0.28, by + 1.38, sim.z + 0.28]);
           if (tSim !== null) return { kind: 'avatar', worldPos: [sim.x, by + 1.48, sim.z] };
         }
         if (!pendingStructureId && insideView) {
           let bestHit = null, bestT = 1e9;
-          for (const hs of CABIN_HOTSPOTS) {
+          for (const hs of getCabinHotspots()) {
             if (hs.requiresDecor && !hasDecor(hs.requiresDecor)) continue;
             const t = rayAABB(ray, hs.min, hs.max);
             if (t !== null && t < bestT) { bestT = t; bestHit = hs; }
           }
           if (bestHit) return { kind: 'furniture', hotspot: bestHit, worldPos: [(bestHit.min[0]+bestHit.max[0])/2, bestHit.max[1]+0.15, (bestHit.min[2]+bestHit.max[2])/2] };
         }
-        // In True Interior mode, clicking cabin plank floor walks Sim around the room!
+        // In Interior Mode, clicking the active floor walks around (FPV moves camera; Overhead walks Sim!)
         if (cameraMode === 'interior') {
           if (Math.abs(ray.d[1]) > 1e-4) {
-            const tf = (0.38 - ray.o[1]) / ray.d[1];
-            if (tf > 0.1 && tf < 6.0) {
+            const tf = (curFloorY - ray.o[1]) / ray.d[1];
+            if (tf > 0.1 && tf < 24.0) {
               const fx = ray.o[0] + ray.d[0] * tf, fz = ray.o[2] + ray.d[2] * tf;
-              if (Math.abs(fx) < 1.05 && Math.abs(fz) < 0.96) {
-                return { kind: 'cabin_floor', wx: fx, wz: fz, worldPos: [fx, 0.56, fz] };
+              const wb = getCabinWalkBounds();
+              if (fx >= wb.minX - 0.15 && fx <= wb.maxX + 0.15 && fz >= wb.minZ - 0.15 && fz <= wb.maxZ + 0.15) {
+                return { kind: 'cabin_floor', wx: clamp(fx, wb.minX, wb.maxX), wz: clamp(fz, wb.minZ, wb.maxZ), worldPos: [fx, curFloorY + 0.18, fz] };
               }
             }
           }
@@ -4333,19 +4986,41 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         return { kind: 'tile', tx, ty, worldPos: [tx * TILE_SIZE, wy + 0.55, ty * TILE_SIZE] };
       }
 
-      // Multi-touch Orbit + Pinch Zoom + Click
+      // Multi-touch Orbit + Pinch Zoom + Seamless Top-Down Overhead Transition + Click
       const activePointers = new Map();
       let isDrag = false, downX = 0, downY = 0, prevX = 0, prevY = 0, prevPinchDist = 0;
 
       function getDistBounds() {
-        if (cameraMode === 'interior') return [0.62, 1.32];
+        if (cameraMode === 'interior') return interiorView === 'fpv' ? [0.62, 1.32] : [2.6, 17.5];
         if (cameraMode === 'stargaze') return [1.6, 5.5];
         return [2.7, 28.0];
       }
       function getPitchBounds() {
-        if (cameraMode === 'interior') return [-1.12, 1.12];
+        if (cameraMode === 'interior') return interiorView === 'fpv' ? [-1.12, 1.12] : [0.16, 1.54];
         if (cameraMode === 'stargaze') return [-0.76, 0.12];
-        return [0.16, 1.24];
+        return [0.16, 1.46];
+      }
+      function applyZoomChange(rawDelta) {
+        if (cameraMode === 'interior') {
+          if (interiorView === 'fpv') {
+            const next = cam.targetDist + rawDelta * 0.055;
+            if (next > 1.36) {
+              setInteriorView('overhead', false, true);
+              return;
+            }
+            cam.targetDist = clamp(next, 0.62, 1.34);
+          } else {
+            const next = cam.targetDist + rawDelta;
+            if (next < 2.55) {
+              setInteriorView('fpv', false, true);
+              return;
+            }
+            cam.targetDist = clamp(next, 2.6, 17.5);
+          }
+          return;
+        }
+        const [dMin, dMax] = getDistBounds();
+        cam.targetDist = clamp(cam.targetDist + rawDelta, dMin, dMax);
       }
 
       canvas.addEventListener('pointerdown', e => {
@@ -4362,11 +5037,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       canvas.addEventListener('pointermove', e => {
         if (activePointers.has(e.pointerId)) {
           activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          const [dMin, dMax] = getDistBounds();
           const [pMin, pMax] = getPitchBounds();
           if (activePointers.size === 2) {
             const pts = [...activePointers.values()], d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            if (prevPinchDist > 0) cam.targetDist = clamp(cam.targetDist - (d - prevPinchDist) * (cameraMode === 'interior' ? 0.0036 : 0.04), dMin, dMax);
+            if (prevPinchDist > 0) applyZoomChange(-(d - prevPinchDist) * 0.045);
             prevPinchDist = d; return;
           }
           const dx = e.clientX - prevX, dy = e.clientY - prevY;
@@ -4375,8 +5049,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
             if (typeof dismissCompactPopups === 'function') dismissCompactPopups();
           }
           if (isDrag) {
-            const yawDir = (cameraMode === 'interior') ? 0.0072 : (cameraMode === 'stargaze' ? 0.0065 : -0.0075);
-            const pitchDir = (cameraMode === 'stargaze') ? -0.0055 : (cameraMode === 'interior' ? 0.0062 : 0.0055);
+            const isFpv = (cameraMode === 'interior' && interiorView === 'fpv');
+            const yawDir = isFpv ? 0.0072 : (cameraMode === 'stargaze' ? 0.0065 : -0.0075);
+            const pitchDir = (cameraMode === 'stargaze') ? -0.0055 : (isFpv ? 0.0062 : 0.0060);
             cam.targetYaw += dx * yawDir;
             cam.targetPitch = clamp(cam.targetPitch + dy * pitchDir, pMin, pMax);
           }
@@ -4398,9 +5073,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       canvas.addEventListener('pointercancel', onPointerEnd);
       canvas.addEventListener('wheel', e => {
         e.preventDefault();
-        const [dMin, dMax] = getDistBounds();
-        const step = cameraMode === 'interior' ? 0.0014 : 0.012;
-        cam.targetDist = clamp(cam.targetDist + e.deltaY * step, dMin, dMax);
+        applyZoomChange(e.deltaY * 0.014);
       }, { passive: false });
 
       function handleWorldClick(hit) {
@@ -4413,13 +5086,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         if (hit.kind === 'pet') { interactPet('pet'); return; }
         if (hit.kind === 'avatar') { openDrawer('avatar'); return; }
         if (hit.kind === 'cabin_floor') {
-          if (cameraMode === 'interior') {
-            roomCam.tx = clamp(hit.wx, -1.04, 1.04);
-            roomCam.tz = clamp(hit.wz, -0.82, 0.98);
-            roomCam.ty = 1.22;
+          if (cameraMode === 'interior' && interiorView === 'fpv') {
+            const b = getCabinWalkBounds();
+            roomCam.tx = clamp(hit.wx, b.minX, b.maxX);
+            roomCam.tz = clamp(hit.wz, b.minZ, b.maxZ);
+            roomCam.ty = getFloorY(activeFloor) + 0.86;
             const lbl = document.getElementById('interiorSpotLabel');
-            if (lbl) lbl.textContent = '自由漫步';
-            spawnFloatingTextAt(hit.wx, 0.56, hit.wz, '🚶 走過來', 'info');
+            if (lbl) lbl.textContent = `${activeFloor.toUpperCase()} 自由漫步`;
+            spawnFloatingTextAt(hit.wx, getFloorY(activeFloor) + 0.18, hit.wz, '🚶 走過來', 'info');
           } else {
             walkCharacterInCabin(hit.wx, hit.wz);
           }
@@ -4433,6 +5107,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           else if (id === 'iron_stove') useIronStove();
           else if (id === 'desk') openAIModal('live');
           else if (id === 'chest') openDrawer('bag');
+          else interactExtraFurniture(id);
           return;
         }
         if (hit.kind === 'tile') {
@@ -4496,12 +5171,26 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       }
 
       function syncModeBars() {
+        const exp = ensureExpansion(state);
+        if (activeFloor === '2f' && !exp.hasSecondFloor) activeFloor = '1f';
+        if (activeFloor === 'b1' && !exp.hasBasement) activeFloor = '1f';
         document.getElementById('btnCamInterior')?.classList.toggle('active', cameraMode === 'interior');
         document.getElementById('btnCamCabin')?.classList.toggle('active', cameraMode === 'cabin');
         document.getElementById('btnCamMap')?.classList.toggle('active', cameraMode === 'map');
         document.getElementById('btnCamStargaze')?.classList.toggle('active', cameraMode === 'stargaze');
         document.getElementById('interiorBar')?.classList.toggle('active', cameraMode === 'interior');
-        document.getElementById('roomWalkPad')?.classList.toggle('active', cameraMode === 'interior');
+        document.getElementById('roomWalkPad')?.classList.toggle('active', cameraMode === 'interior' && interiorView === 'fpv');
+        const flBtn = document.getElementById('btnInteriorFloor');
+        if (flBtn) {
+          const multi = exp.hasSecondFloor || exp.hasBasement;
+          flBtn.style.display = multi ? 'inline-flex' : 'none';
+          flBtn.textContent = `🪜 ${activeFloor.toUpperCase()}`;
+        }
+        const vwBtn = document.getElementById('btnInteriorView');
+        if (vwBtn) {
+          vwBtn.classList.toggle('active', interiorView === 'overhead');
+          vwBtn.textContent = interiorView === 'overhead' ? '👁️ 漫遊' : '🦅 俯瞰';
+        }
         const sgBar = document.getElementById('stargazeBar');
         if (sgBar) {
           sgBar.classList.toggle('active', cameraMode === 'stargaze');
@@ -4512,14 +5201,75 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         starLayerEl.style.display = cameraMode === 'stargaze' ? 'block' : 'none';
       }
 
+      function setInteriorView(mode, snap = false, announce = false) {
+        interiorView = (mode === 'overhead') ? 'overhead' : 'fpv';
+        const dims = getCabinDims(ensureExpansion(state));
+        const fy = getFloorY(activeFloor);
+        if (interiorView === 'overhead') {
+          overheadHigh = true;
+          cam.tx = 0; cam.ty = fy + 0.36; cam.tz = 0;
+          cam.targetDist = 5.4 + dims.halfW * 2.05;
+          cam.targetPitch = 1.46; // ~83.6° near straight top-down blueprint view! (draggable up to 88.2°!)
+          cam.targetYaw = 0.0;
+          if (snap) { cam.cx = 0; cam.cy = cam.ty; cam.cz = 0; cam.dist = cam.targetDist; cam.pitch = cam.targetPitch; cam.yaw = cam.targetYaw; }
+          const lbl = document.getElementById('interiorSpotLabel');
+          if (lbl) lbl.textContent = `${activeFloor.toUpperCase()} 正上方俯瞰`;
+          if (announce) showToast(`🦅 已切換至「${activeFloor.toUpperCase()} 正上方俯瞰」：可 360° 旋轉、縮放、或點「👁️ 漫遊」回到室內第一人稱！`);
+        } else {
+          applyInteriorSpot(0, snap, false);
+          if (announce) showToast(`👁️ 已進入「${activeFloor.toUpperCase()} 第一人稱 360° 漫遊」：拖曳環顧或用方向鍵自由走動！`);
+        }
+        syncModeBars();
+      }
+
+      function toggleInteriorView() {
+        if (cameraMode !== 'interior') { setCameraPreset('interior'); setInteriorView('overhead', false, true); return; }
+        setInteriorView(interiorView === 'overhead' ? 'fpv' : 'overhead', false, true);
+      }
+
+      function setActiveFloor(fl, announce = false) {
+        const exp = ensureExpansion(state);
+        if (fl === '2f' && !exp.hasSecondFloor) { showToast('尚未增建二樓！請在「🏠 擴建」建造二樓閣樓。'); return; }
+        if (fl === 'b1' && !exp.hasBasement) { showToast('尚未開鑿地下室！請在「🏠 擴建」開鑿石砌地下室。'); return; }
+        activeFloor = fl;
+        const fy = getFloorY(fl);
+        if (cameraMode === 'interior') {
+          if (interiorView === 'overhead') {
+            cam.ty = fy + 0.36;
+            const lbl = document.getElementById('interiorSpotLabel');
+            if (lbl) lbl.textContent = `${activeFloor.toUpperCase()} ${overheadHigh ? '正上方俯瞰' : '斜角鳥瞰'}`;
+          } else {
+            applyInteriorSpot(0, true, false);
+          }
+        } else if (cameraMode === 'cabin') {
+          cam.ty = fy + 0.36;
+        }
+        syncModeBars();
+        if (announce) {
+          const names = { '1f': '1F 一樓主廳', '2f': '2F 星空觀景閣樓', 'b1': 'B1 石砌秘境地下室' };
+          showToast(`🪜 已切換至【${names[fl] || fl}】！`);
+        }
+      }
+
+      function cycleActiveFloor() {
+        const exp = ensureExpansion(state);
+        const list = ['1f'];
+        if (exp.hasSecondFloor) list.push('2f');
+        if (exp.hasBasement) list.push('b1');
+        if (list.length <= 1) { showToast('在「🏠 擴建」增建二樓或地下室後即可自由切換樓層！'); return; }
+        const nextIdx = (list.indexOf(activeFloor) + 1) % list.length;
+        setActiveFloor(list[nextIdx], true);
+      }
+
       function applyInteriorSpot(idx, snap = false, announce = false) {
-        interiorSpotIdx = ((idx % INTERIOR_SPOTS.length) + INTERIOR_SPOTS.length) % INTERIOR_SPOTS.length;
-        const sp = INTERIOR_SPOTS[interiorSpotIdx];
+        const spots = getInteriorSpotsForFloor(activeFloor);
+        interiorSpotIdx = ((idx % spots.length) + spots.length) % spots.length;
+        const sp = spots[interiorSpotIdx];
         roomCam.tx = sp.x; roomCam.ty = sp.y; roomCam.tz = sp.z;
         if (snap) { roomCam.x = sp.x; roomCam.y = sp.y; roomCam.z = sp.z; }
-        cam.tx = 0; cam.ty = 1.0; cam.tz = 0;
+        cam.tx = 0; cam.ty = getFloorY(activeFloor) + 0.62; cam.tz = 0;
         cam.targetYaw = sp.yaw; cam.targetPitch = sp.pitch; cam.targetDist = sp.zoom;
-        if (snap) { cam.yaw = sp.yaw; cam.pitch = sp.pitch; cam.dist = sp.zoom; cam.cx = 0; cam.cy = 1.0; cam.cz = 0; }
+        if (snap) { cam.yaw = sp.yaw; cam.pitch = sp.pitch; cam.dist = sp.zoom; cam.cx = 0; cam.cy = cam.ty; cam.cz = 0; }
         const lbl = document.getElementById('interiorSpotLabel');
         if (lbl) lbl.textContent = sp.name;
         if (announce) showToast(sp.tip);
@@ -4527,15 +5277,26 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       function cycleInteriorSpot() {
         if (cameraMode !== 'interior') { setCameraPreset('interior'); return; }
+        if (interiorView === 'overhead') {
+          overheadHigh = !overheadHigh;
+          const dims = getCabinDims(ensureExpansion(state));
+          cam.targetPitch = overheadHigh ? 1.48 : 0.82;
+          cam.targetDist = overheadHigh ? (5.4 + dims.halfW * 2.15) : (4.8 + dims.halfW * 1.9);
+          const lbl = document.getElementById('interiorSpotLabel');
+          if (lbl) lbl.textContent = `${activeFloor.toUpperCase()} ${overheadHigh ? '正上方俯瞰' : '斜角鳥瞰'}`;
+          showToast(overheadHigh ? '🦅 正上方平面鳥瞰視角（85° 垂直俯視全屋！）' : '🏛️ 建築斜角 360° 鳥瞰視角！');
+          return;
+        }
         applyInteriorSpot(interiorSpotIdx + 1, false, true);
       }
 
       function setCameraPreset(preset) {
         const prevMode = cameraMode;
         cameraMode = preset;
-        syncModeBars();
         if (preset === 'interior') {
-          applyInteriorSpot(0, prevMode !== 'interior', false);
+          if (prevMode !== 'interior') interiorView = 'fpv';
+          if (interiorView === 'overhead') setInteriorView('overhead', false, false);
+          else applyInteriorSpot(0, prevMode !== 'interior', false);
           if (state.meta.mode === 'cabin') {
             sim.targetX = 0.52; sim.targetZ = -0.46;
             sim.facing = -0.68;
@@ -4547,25 +5308,33 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           cam.targetDist = 2.3; cam.targetPitch = -0.44; cam.targetYaw = 0.28;
           triggerMeteorShower();
         } else if (preset === 'avatar') {
-          const inCab = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
-          const by = inCab ? 0.38 : sampleTerrainY(sim.x, sim.z);
+          const cDims = getCabinDims(ensureExpansion(state));
+          const inCab = Math.abs(sim.x) < cDims.halfW && Math.abs(sim.z) < cDims.halfD;
+          const by = inCab ? getFloorY(activeFloor) : sampleTerrainY(sim.x, sim.z);
           cam.tx = sim.x + 0.22; cam.ty = by + 0.72; cam.tz = sim.z;
           cam.targetDist = 3.20; cam.targetPitch = 0.25; cam.targetYaw = 0.56;
           sim.facing = cam.targetYaw;
         } else if (preset === 'cabin') {
-          cam.tx = 0; cam.ty = 0.72; cam.tz = 0; cam.targetDist = 6.2; cam.targetPitch = 0.56; cam.targetYaw = 0.70;
+          const dims = getCabinDims(ensureExpansion(state));
+          const fy = getFloorY(activeFloor);
+          cam.tx = 0; cam.ty = fy + 0.36; cam.tz = 0;
+          cam.targetDist = 5.4 + dims.halfW * 1.35;
+          cam.targetPitch = 0.58; cam.targetYaw = 0.70;
         } else {
+          activeFloor = '1f';
           const px = state.player.pos.x * TILE_SIZE, pz = state.player.pos.y * TILE_SIZE;
           cam.tx = px; cam.ty = sampleTerrainY(px, pz) + 0.65; cam.tz = pz;
           cam.targetDist = 16.4; cam.targetPitch = 0.42; cam.targetYaw = 0.62;
         }
+        syncModeBars();
       }
       function focusOnTile(tx, ty, closeUp) {
         cameraMode = closeUp ? 'cabin' : 'map';
+        if (!closeUp) activeFloor = '1f';
         syncModeBars();
         const wx = tx * TILE_SIZE, wz = ty * TILE_SIZE;
-        cam.tx = wx; cam.ty = closeUp ? 0.72 : (sampleTerrainY(wx, wz) + 0.65); cam.tz = wz;
-        cam.targetDist = closeUp ? 6.4 : 13.8;
+        cam.tx = wx; cam.ty = closeUp ? (getFloorY(activeFloor) + 0.36) : (sampleTerrainY(wx, wz) + 0.65); cam.tz = wz;
+        cam.targetDist = closeUp ? (5.4 + getCabinDims(ensureExpansion(state)).halfW * 1.35) : 13.8;
         if (!closeUp) cam.targetPitch = 0.46;
       }
       function setWallsCutaway(flag) {
@@ -4588,7 +5357,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         setTimeout(() => el.remove(), 1820);
       }
       function spawnFloatingText(text, kind = 'pos') {
-        const y = (Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35) ? 1.85 : (sampleTerrainY(sim.x, sim.z) + 1.68);
+        const cDims = getCabinDims(ensureExpansion(state));
+        const inCab = Math.abs(sim.x) < cDims.halfW && Math.abs(sim.z) < cDims.halfD;
+        const y = inCab ? (getFloorY(activeFloor) + 1.48) : (sampleTerrainY(sim.x, sim.z) + 1.68);
         spawnFloatingTextAt(sim.x, y, sim.z, text, kind);
       }
 
@@ -4611,8 +5382,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         cam.yaw += (cam.targetYaw - cam.yaw)*k; cam.pitch += (cam.targetPitch - cam.pitch)*k; cam.dist += (cam.targetDist - cam.dist)*k;
         cam.cx += (cam.tx - cam.cx)*k; cam.cy += (cam.ty - cam.cy)*k; cam.cz += (cam.tz - cam.cz)*k;
 
-        if (cameraMode === 'interior') {
-          const spd = 1.55 * dt;
+        if (cameraMode === 'interior' && interiorView === 'fpv') {
+          const b = getCabinWalkBounds();
+          const spd = 1.65 * dt;
           const fx = Math.sin(cam.yaw), fz = Math.cos(cam.yaw);
           const rx = -Math.cos(cam.yaw), rz = Math.sin(cam.yaw);
           let moved = false;
@@ -4623,9 +5395,9 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           if (pressedKeys.has('e') || pressedKeys.has('pageup'))     { roomCam.ty += 0.9 * dt; moved = true; }
           if (pressedKeys.has('q') || pressedKeys.has('pagedown'))   { roomCam.ty -= 0.9 * dt; moved = true; }
           if (moved) {
-            roomCam.tx = clamp(roomCam.tx, -1.06, 1.06);
-            roomCam.ty = clamp(roomCam.ty, 0.78, 1.88);
-            roomCam.tz = clamp(roomCam.tz, -0.88, 1.00);
+            roomCam.tx = clamp(roomCam.tx, b.minX, b.maxX);
+            roomCam.ty = clamp(roomCam.ty, b.minY, b.maxY);
+            roomCam.tz = clamp(roomCam.tz, b.minZ, b.maxZ);
           }
           roomCam.x += (roomCam.tx - roomCam.x) * k;
           roomCam.y += (roomCam.ty - roomCam.y) * k;
@@ -4640,8 +5412,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           sim.facing = Math.atan2(dx, dz); sim.walkPhase += dt * 13; sim.isWalking = true;
         } else sim.isWalking = false;
 
-        // 3D Pet Follower AI
+        // 3D Pet Follower AI (adapts to widened cabin & active floor!)
         const pet = ensurePet(state);
+        const curExp = ensureExpansion(state);
+        const curDims = getCabinDims(curExp);
+        const curLayout = getCabinLayout();
         let ptx, ptz;
         if (t < petAnim.playUntil) {
           const ang = t * 4.4;
@@ -4652,11 +5427,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           ptz = sim.z + Math.sin(sim.facing) * 0.56 - Math.cos(sim.facing) * 0.25;
         } else {
           // Rest cozily by stove or rug inside cabin
-          ptx = hasDecor('iron_stove') ? -0.32 : -0.15;
-          ptz = hasDecor('iron_stove') ? 0.56 : 0.24;
+          ptx = hasDecor('iron_stove') ? (curLayout.ironStove[0] + 0.34) : curLayout.rug[0];
+          ptz = hasDecor('iron_stove') ? (curLayout.ironStove[1] - 0.26) : curLayout.rug[1];
         }
-        if (Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35) {
-          ptx = clamp(ptx, -0.96, 0.96); ptz = clamp(ptz, -0.82, 0.88);
+        if (Math.abs(sim.x) < curDims.halfW + 0.14 && Math.abs(sim.z) < curDims.halfD + 0.14) {
+          const scPet = activeFloor === 'b1' ? 0.88 : 1.0;
+          const maxPX = Math.max(0.85, curDims.halfW * scPet - 0.36);
+          const maxPZ = Math.max(0.75, curDims.halfD * scPet - 0.34);
+          ptx = clamp(ptx, -maxPX, maxPX); ptz = clamp(ptz, -maxPZ, maxPZ);
         }
         const pdx = ptx - petAnim.x, pdz = ptz - petAnim.z, pDist = Math.hypot(pdx, pdz);
         if (pDist > 0.08) {
@@ -4704,18 +5482,26 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         let campfireLightPos = [0.8, 1.35, TILE_SIZE - 0.45];
         let campfireLightPower = hasAnyTag('wt_way_lantern') ? 1.15 : 0.0;
 
+        const isInterior = (cameraMode === 'interior');
+        const isInteriorFpv = (isInterior && interiorView === 'fpv');
+        const isCutawayOrInt = isInterior || (cameraMode === 'cabin' && wallsCutaway);
+        const showB1 = (activeFloor === 'b1' && curExp.hasBasement && isCutawayOrInt);
+        const show2F = (activeFloor === '2f' && curExp.hasSecondFloor && isCutawayOrInt);
+
         // 1. Sky-Style Panoramic Horizon (Snow-Capped Mountain Ring + Drifting Cloud Sea + 3 Gliding Luminous Mantas!)
-        queueMesh(MESH.distantMountains, M4.trs(0, 0, 0, 0, 1), wSpec.id === 'rain' ? [0.76, 0.82, 0.90] : [1, 1, 1], 1.0, false);
-        const cloudTint = effPhase === 3 ? [0.42, 0.50, 0.68] : (effPhase === 2 ? [1.14, 0.78, 0.66] : [1.04, 1.0, 0.96]);
-        queueMesh(MESH.cloudSeaRing, M4.trs(0, Math.sin(t * 0.35) * 0.25, 0, t * 0.012, 1), cloudTint, 1.0, false);
-        for (let m = 0; m < 3; m++) {
-          const orbitAng = t * (0.14 + m * 0.03) + m * 2.12;
-          const rad = 8.4 + m * 4.4;
-          const mx = Math.cos(orbitAng) * rad, mz = Math.sin(orbitAng) * rad;
-          const my = 4.4 + m * 1.4 + Math.sin(t * 1.1 + m * 1.9) * 0.55;
-          const heading = Math.atan2(-Math.sin(orbitAng), Math.cos(orbitAng));
-          const bank = Math.sin(t * 2.6 + m) * 0.14;
-          queueMesh(MESH.skyManta, M4.trs(mx, my, mz, heading, 0.92 + m * 0.14, bank), [1, 1, 1], 1.0, false);
+        if (!showB1) {
+          queueMesh(MESH.distantMountains, M4.trs(0, 0, 0, 0, 1), wSpec.id === 'rain' ? [0.76, 0.82, 0.90] : [1, 1, 1], 1.0, false);
+          const cloudTint = effPhase === 3 ? [0.42, 0.50, 0.68] : (effPhase === 2 ? [1.14, 0.78, 0.66] : [1.04, 1.0, 0.96]);
+          queueMesh(MESH.cloudSeaRing, M4.trs(0, Math.sin(t * 0.35) * 0.25, 0, t * 0.012, 1), cloudTint, 1.0, false);
+          for (let m = 0; m < 3; m++) {
+            const orbitAng = t * (0.14 + m * 0.03) + m * 2.12;
+            const rad = 8.4 + m * 4.4;
+            const mx = Math.cos(orbitAng) * rad, mz = Math.sin(orbitAng) * rad;
+            const my = 4.4 + m * 1.4 + Math.sin(t * 1.1 + m * 1.9) * 0.55;
+            const heading = Math.atan2(-Math.sin(orbitAng), Math.cos(orbitAng));
+            const bank = Math.sin(t * 2.6 + m) * 0.14;
+            queueMesh(MESH.skyManta, M4.trs(mx, my, mz, heading, 0.92 + m * 0.14, bank), [1, 1, 1], 1.0, false);
+          }
         }
 
         for (const k2 of Object.keys(state.map)) {
@@ -4741,61 +5527,119 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           const baseMat = M4.trs(wx, 0, wz, 0, popS);
           const centerY = sampleTerrainY(wx, wz);
 
-          queueMesh(getSlopedTileMesh(gx, gy, tile.biome, false), baseMat, tileTint);
+          if (!(tile.biome === 'cabin' && showB1)) {
+            queueMesh(getSlopedTileMesh(gx, gy, tile.biome, false), baseMat, tileTint);
+          }
 
           if (tile.biome === 'cabin') {
-            queueMesh(MESH.cabinInteriorBase, baseMat, [1,1,1], curLight.winGlow);
-            queueMesh(MESH.flame, M4.trs(wx, 0.42, wz - 0.96, t*2, 0.85 + Math.sin(t*14)*0.16), [1,1,1], 1.0, false);
-            for (let i = 0; i < 3; i++) {
-              const ph = (t*0.55 + i/3) % 1;
-              queueMesh(MESH.spark, M4.trs(wx + Math.sin(t+i)*0.14, 2.62 + ph*1.4, wz - 1.08, t, 1.2 + ph*1.6), [0.85, 0.86, 0.88], 0.1, false);
+            let cabPopS = popS;
+            const cPopAge = t - cabinPopTime;
+            if (cPopAge >= 0 && cPopAge < 0.55) {
+              const cp = cPopAge / 0.55;
+              cabPopS *= 1 + Math.sin(cp * Math.PI) * 0.06;
             }
+            const cabMat = M4.trs(wx, 0, wz, 0, cabPopS);
+            const L = curLayout;
             const hId = (hoveredTarget && hoveredTarget.kind === 'furniture') ? hoveredTarget.hotspot.id : null;
-            queueMesh(MESH.cabinBed,   M4.trs(wx - 0.82, 0.36, wz - 0.50), hId === 'bed' ? [1.25,1.2,1.05] : [1,1,1]);
-            queueMesh(MESH.cabinDesk,  M4.trs(wx + 0.80, 0.36, wz - 0.72), hId === 'desk' ? [1.25,1.2,1.05] : [1,1,1], curLight.winGlow);
-            queueMesh(MESH.cabinChest, M4.trs(wx + 0.88, 0.36, wz + 0.58, -0.35), hId === 'chest' ? [1.25,1.2,1.05] : [1,1,1]);
-
             const popFor = id => {
               if (!decorPopTimers.has(id)) return 1;
               const age = t - decorPopTimers.get(id);
               if (age >= 0.5) { decorPopTimers.delete(id); return 1; }
               return 0.4 + 0.6*(1 - Math.pow(1 - age/0.5, 3)) + Math.sin((age/0.5)*Math.PI)*0.25;
             };
-            if (hasDecor('hearth_stone'))    queueMesh(MESH.decorHearthStone, M4.trs(wx, 0.36, wz - 0.76, 0, popFor('hearth_stone')), [1,1,1], 0.9, false);
-            if (hasDecor('iron_stove')) {
-              const stPop = popFor('iron_stove');
-              const stGlow = 0.88 + Math.sin(t * 11) * 0.14;
-              queueMesh(MESH.decorIronStove, M4.trs(wx - 0.64, 0.37, wz + 0.92, 0.42, stPop), hId === 'iron_stove' ? [1.22, 1.18, 1.06] : [1, 1, 1], stGlow);
-              for (let i = 0; i < 2; i++) {
-                const sph = (t * 0.7 + i * 0.5) % 1;
-                queueMesh(MESH.spark, M4.trs(wx - 0.59 + Math.sin(t * 2 + i) * 0.05, 1.15 + sph * 0.42, wz + 0.95, t, 0.55 + sph * 0.65), [0.95, 0.96, 0.98], 0.32 * (1 - sph), false);
+
+            if (showB1) {
+              // B1 Underground Stone Cellar View (FPV or Straight-Down Overhead!)
+              const yB = -2.12;
+              queueMesh(MESH.cabinBasementBase, cabMat, [1, 1, 1], 1.0);
+              if (isInteriorFpv) {
+                queueMesh(MESH.cabinBasementShell, cabMat, [1, 1, 1], 1.0, false);
+              }
+              if (hasDecor('cellar_alchemy')) {
+                queueMesh(MESH.decorCellarAlchemy, M4.trs(wx + L.alchemy[0], yB, wz + L.alchemy[1], 0, popFor('cellar_alchemy')), hId === 'cellar_alchemy' ? [1.24, 1.20, 1.08] : [1, 1, 1], 1.0);
+              }
+              if (hasDecor('cellar_hotspring')) {
+                queueMesh(MESH.decorCellarHotspring, M4.trs(wx + L.hotspring[0], yB, wz + L.hotspring[1], 0, popFor('cellar_hotspring')), hId === 'cellar_hotspring' ? [1.22, 1.18, 1.08] : [1, 1, 1], 1.0);
+                for (let s3 = 0; s3 < 3; s3++) {
+                  const sph = (t * 0.48 + s3 / 3) % 1;
+                  queueMesh(MESH.spark, M4.trs(wx + L.hotspring[0] + Math.sin(t * 2.2 + s3 * 2.1) * 0.28, yB + 0.44 + sph * 0.62, wz + L.hotspring[1] + Math.cos(t * 1.9 + s3) * 0.22, t, 0.75 + sph * 0.7), [0.82, 0.96, 1.0], 0.55 * (1 - sph), false);
+                }
+              }
+            } else {
+              // 1F Base + Core & Widened Furniture + Optional 2F Loft or Full Multi-Story Exterior Roof!
+              queueMesh(MESH.cabinInteriorBase, cabMat, [1,1,1], curLight.winGlow);
+              queueMesh(MESH.flame, M4.trs(wx, 0.42, wz + L.hearthZ + 0.06, t*2, 0.85 + Math.sin(t*14)*0.16), [1,1,1], 1.0, false);
+              const smokeBaseY = L.exp.hasSecondFloor ? 3.92 : 2.62;
+              for (let i = 0; i < 3; i++) {
+                const ph = (t*0.55 + i/3) % 1;
+                queueMesh(MESH.spark, M4.trs(wx + Math.sin(t+i)*0.14, smokeBaseY + ph*1.4, wz + L.hearthZ - 0.08, t, 1.2 + ph*1.6), [0.85, 0.86, 0.88], 0.1, false);
+              }
+              queueMesh(MESH.cabinBed,   M4.trs(wx + L.bed[0],   0.36, wz + L.bed[1]),          hId === 'bed'   ? [1.25,1.2,1.05] : [1,1,1]);
+              queueMesh(MESH.cabinDesk,  M4.trs(wx + L.desk[0],  0.36, wz + L.desk[1]),         hId === 'desk'  ? [1.25,1.2,1.05] : [1,1,1], curLight.winGlow);
+              queueMesh(MESH.cabinChest, M4.trs(wx + L.chest[0], 0.36, wz + L.chest[1], -0.35), hId === 'chest' ? [1.25,1.2,1.05] : [1,1,1]);
+
+              if (hasDecor('hearth_stone'))    queueMesh(MESH.decorHearthStone, M4.trs(wx, 0.36, wz + L.hearthZ + 0.24, 0, popFor('hearth_stone')), [1,1,1], 0.9, false);
+              if (hasDecor('iron_stove')) {
+                const stPop = popFor('iron_stove');
+                const stGlow = 0.88 + Math.sin(t * 11) * 0.14;
+                queueMesh(MESH.decorIronStove, M4.trs(wx + L.ironStove[0], 0.37, wz + L.ironStove[1], 0.42, stPop), hId === 'iron_stove' ? [1.22, 1.18, 1.06] : [1, 1, 1], stGlow);
+                for (let i = 0; i < 2; i++) {
+                  const sph = (t * 0.7 + i * 0.5) % 1;
+                  queueMesh(MESH.spark, M4.trs(wx + L.ironStove[0] + 0.05 + Math.sin(t * 2 + i) * 0.05, 1.15 + sph * 0.42, wz + L.ironStove[1] + 0.03, t, 0.55 + sph * 0.65), [0.95, 0.96, 0.98], 0.32 * (1 - sph), false);
+                }
+              }
+              if (hasDecor('woven_rug'))       queueMesh(MESH.decorWovenRug,     M4.trs(wx + L.rug[0],       0.37, wz + L.rug[1],       0,     popFor('woven_rug')), [1,1,1], 1.0, false);
+              if (hasDecor('herb_rack'))       queueMesh(MESH.decorHerbRack,     M4.trs(wx + L.herbRack[0],  0.37, wz + L.herbRack[1],  -1.57, popFor('herb_rack')));
+              if (hasDecor('carto_bookshelf')) queueMesh(MESH.decorBookshelf,    M4.trs(wx + L.bookshelf[0], 0.37, wz + L.bookshelf[1], 0,     popFor('carto_bookshelf')));
+              if (hasDecor('tea_table'))       queueMesh(MESH.decorTeaTable,     M4.trs(wx + L.teaTable[0],  0.37, wz + L.teaTable[1],  0,     popFor('tea_table')));
+              if (hasDecor('lounge_sofa'))     queueMesh(MESH.decorLoungeSofa,   M4.trs(wx + L.sofa[0],      0.37, wz + L.sofa[1],      -0.42, popFor('lounge_sofa')),   hId === 'lounge_sofa'   ? [1.24,1.2,1.06] : [1,1,1]);
+              if (hasDecor('banquet_table'))   queueMesh(MESH.decorBanquetTable, M4.trs(wx + L.banquet[0],   0.37, wz + L.banquet[1],   0,     popFor('banquet_table')), hId === 'banquet_table' ? [1.24,1.2,1.06] : [1,1,1], 1.0);
+              if (hasDecor('grand_piano'))     queueMesh(MESH.decorGrandPiano,   M4.trs(wx + L.piano[0],     0.37, wz + L.piano[1],     -0.28, popFor('grand_piano')),   hId === 'grand_piano'   ? [1.24,1.2,1.06] : [1,1,1]);
+              if (hasDecor('crow_chime'))      queueMesh(MESH.decorCrowChime,    M4.trs(wx + 0.48, 1.44, wz + L.D + 0.40, 0, popFor('crow_chime'), Math.sin(t*2.4)*0.14));
+              if (hasDecor('brass_astrolabe')) queueMesh(MESH.decorAstrolabe,    M4.trs(wx + L.desk[0] - 0.12, 0.88, wz + L.desk[1] - 0.02, t*1.1, popFor('brass_astrolabe')));
+              if (hasDecor('belfry_lantern'))  queueMesh(MESH.decorLantern,      M4.trs(wx + L.wL + 0.20, 0.82, wz + 0.10, 0, popFor('belfry_lantern')), [1,1,1], 1.0);
+
+              if (show2F) {
+                const y2 = 1.88;
+                queueMesh(MESH.cabinSecondFloorBase, cabMat, [1, 1, 1], 1.0);
+                if (hasDecor('loft_telescope')) {
+                  queueMesh(MESH.decorLoftTelescope, M4.trs(wx + L.telescope[0], y2, wz + L.telescope[1], -0.42, popFor('loft_telescope')), hId === 'loft_telescope' ? [1.24, 1.2, 1.06] : [1, 1, 1], 1.0);
+                }
+                if (hasDecor('loft_daybed')) {
+                  queueMesh(MESH.decorLoftDaybed, M4.trs(wx + L.daybed[0], y2, wz + L.daybed[1], 0, popFor('loft_daybed')), hId === 'loft_daybed' ? [1.24, 1.2, 1.06] : [1, 1, 1], 1.0);
+                }
+                if (isInteriorFpv) {
+                  queueMesh(MESH.cabinSecondFloorShell, cabMat, [1, 1, 1], 1.0, false);
+                }
+              } else if (isInteriorFpv) {
+                queueMesh(MESH.cabinTrueInteriorShell, cabMat, [1, 1, 1], 1.0, false);
+              } else if (!isInterior && !wallsCutaway) {
+                queueMesh(MESH.cabinRoofShell, cabMat, [1, 1, 1], curLight.winGlow);
+              }
+
+              // Keep decorative pine trees cleanly outside widened cabin walls
+              if (L.W <= 2.15) {
+                const pxL = Math.max(-2.40, -L.W - 0.34), pxR = Math.min(2.40, L.W + 0.34);
+                const pzT = Math.max(-2.32, -L.D - 0.30);
+                queueMesh(MESH.pineTree, M4.trs(wx + pxL, sampleTerrainY(wx + pxL, wz + pzT), wz + pzT, 0.3, 0.70));
+                queueMesh(MESH.pineTree, M4.trs(wx + pxR, sampleTerrainY(wx + pxR, wz + pzT + 0.06), wz + pzT + 0.06, 1.1, 0.64));
+              }
+              if (hasAnyTag('wt_white_crow')) {
+                const crowY = isCutawayOrInt ? (show2F ? 3.04 : 1.54) : (L.exp.hasSecondFloor ? (L.exp.hasRoofDeck ? 3.84 : 4.22) : 2.86);
+                queueMesh(MESH.whiteCrow, M4.trs(wx - 0.45, crowY + Math.abs(Math.sin(t*2))*0.05, isCutawayOrInt ? wz + L.D + 0.36 : wz + 0.25, Math.sin(t*0.7)*0.5));
               }
             }
-            if (hasDecor('woven_rug'))       queueMesh(MESH.decorWovenRug,    M4.trs(wx - 0.05, 0.37, wz + 0.20, 0, popFor('woven_rug')), [1,1,1], 1.0, false);
-            if (hasDecor('herb_rack'))       queueMesh(MESH.decorHerbRack,    M4.trs(wx + 0.96, 0.37, wz - 0.05, -1.57, popFor('herb_rack')));
-            if (hasDecor('carto_bookshelf')) queueMesh(MESH.decorBookshelf,   M4.trs(wx - 1.12, 0.37, wz + 0.62, 0, popFor('carto_bookshelf')));
-            if (hasDecor('tea_table'))       queueMesh(MESH.decorTeaTable,    M4.trs(wx - 0.08, 0.37, wz + 0.84, 0, popFor('tea_table')));
-            if (hasDecor('crow_chime'))      queueMesh(MESH.decorCrowChime,   M4.trs(wx + 0.48, 1.44, wz + 1.66, 0, popFor('crow_chime'), Math.sin(t*2.4)*0.14));
-            if (hasDecor('brass_astrolabe')) queueMesh(MESH.decorAstrolabe,   M4.trs(wx + 0.68, 0.88, wz - 0.74, t*1.1, popFor('brass_astrolabe')));
-            if (hasDecor('belfry_lantern'))  queueMesh(MESH.decorLantern,     M4.trs(wx - 1.16, 0.82, wz + 0.10, 0, popFor('belfry_lantern')), [1,1,1], 1.0);
 
-            if (buildModeActive && (wallsCutaway || cameraMode === 'interior') && !pendingStructureId) {
+            if (buildModeActive && isCutawayOrInt && !pendingStructureId) {
               const pulse = 0.82 + Math.sin(t*5)*0.18;
-              if (!hasDecor('iron_stove'))      queueMesh(MESH.buildPad, M4.trs(wx - 0.64, 0.38, wz + 0.92), [1.0, pulse * 0.78, 0.45], 0.95, false);
-              if (!hasDecor('woven_rug'))       queueMesh(MESH.buildPad, M4.trs(wx - 0.05, 0.38, wz + 0.20), [pulse, pulse, 1], 0.9, false);
-              if (!hasDecor('herb_rack'))       queueMesh(MESH.buildPad, M4.trs(wx + 0.96, 0.38, wz - 0.05), [pulse, pulse, 1], 0.9, false);
-              if (!hasDecor('carto_bookshelf')) queueMesh(MESH.buildPad, M4.trs(wx - 1.08, 0.38, wz + 0.62), [pulse, pulse, 1], 0.9, false);
-              if (!hasDecor('tea_table'))       queueMesh(MESH.buildPad, M4.trs(wx - 0.08, 0.38, wz + 0.84), [pulse, pulse, 1], 0.9, false);
-            }
-            if (cameraMode === 'interior') {
-              queueMesh(MESH.cabinTrueInteriorShell, baseMat, [1, 1, 1], 1.0, false);
-            } else if (!wallsCutaway) {
-              queueMesh(MESH.cabinRoofShell, baseMat, [1,1,1], curLight.winGlow);
-            }
-            queueMesh(MESH.pineTree, M4.trs(wx - 1.62, sampleTerrainY(wx - 1.62, wz - 1.55), wz - 1.55, 0.3, 0.72));
-            queueMesh(MESH.pineTree, M4.trs(wx + 1.64, sampleTerrainY(wx + 1.64, wz - 1.48), wz - 1.48, 1.1, 0.66));
-            if (hasAnyTag('wt_white_crow')) {
-              queueMesh(MESH.whiteCrow, M4.trs(wx - 0.45, (wallsCutaway ? 1.54 : 2.86) + Math.abs(Math.sin(t*2))*0.05, wallsCutaway ? wz + 1.62 : wz + 0.25, Math.sin(t*0.7)*0.5));
+              for (const slot of getCabinBuildHotspots()) {
+                if (hasDecor(slot.catalogId)) continue;
+                const sx = (slot.min[0] + slot.max[0]) * 0.5;
+                const sy = slot.min[1] + 0.03;
+                const sz = (slot.min[2] + slot.max[2]) * 0.5;
+                const padCol = slot.catalogId === 'iron_stove' ? [1.0, pulse * 0.78, 0.45] : [pulse, pulse, 1];
+                queueMesh(MESH.buildPad, M4.trs(wx + sx, sy, wz + sz), padCol, 0.92, false);
+              }
             }
           } else {
             // Sloped Outdoor Props, Structures & AI 3D Landmarks
@@ -4812,6 +5656,18 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
                 queueMesh(MESH.structStarFarm, M4.trs(wx, centerY, wz, 0, popS));
               } else if (tile.structure === 'supply_depot') {
                 queueMesh(MESH.structSupplyDepot, M4.trs(wx, sampleTerrainY(wx, wz - 0.10), wz - 0.10, 0, popS));
+              } else if (tile.structure === 'lumber_mill') {
+                queueMesh(MESH.structLumberMill, M4.trs(wx, centerY, wz, 0, popS));
+                queueMesh(MESH.pineTree, M4.trs(wx - 1.38, sampleTerrainY(wx - 1.38, wz - 1.18), wz - 1.18, 0.6, 0.78*popS));
+              } else if (tile.structure === 'windmill_bakery') {
+                queueMesh(MESH.structWindmillTower, M4.trs(wx, centerY, wz, 0, popS), [1, 1, 1], curLight.winGlow);
+                queueMesh(MESH.structWindmillBlades, M4.trs(wx, centerY + 1.56 * popS, wz + 0.46 * popS, 0, popS, t * 1.35));
+              } else if (tile.structure === 'crystal_shrine') {
+                queueMesh(MESH.structCrystalShrine, M4.trs(wx, centerY, wz, 0, popS), [1, 1, 1], 0.90 + Math.sin(t * 4) * 0.10);
+                for (let ci = 0; ci < 2; ci++) {
+                  const ca = t * 1.4 + ci * Math.PI;
+                  queueMesh(MESH.spark, M4.trs(wx + Math.cos(ca) * 0.62, centerY + 1.05 + Math.sin(t * 3 + ci) * 0.18, wz + Math.sin(ca) * 0.62, t, 1.1), [0.56, 0.94, 1.0], 1.0, false);
+                }
               }
             } else if (tile.landmark3d && tile.landmark3d !== 'none' && MESH['lm_' + tile.landmark3d]) {
               const tintRgb = hexToRgb(tile.accentColor);
@@ -4870,13 +5726,15 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         }
 
         // 3. Frontier Fog Hills & Mist Clouds
-        for (const fk of fogRing) {
-          const [fx, fy] = fk.split(',').map(Number), wx = fx * TILE_SIZE, wz = fy * TILE_SIZE;
-          const isAdj = (Math.abs(fx - state.player.pos.x) + Math.abs(fy - state.player.pos.y)) === 1;
-          const isHover = hoveredTarget && hoveredTarget.kind === 'tile' && hoveredTarget.tx === fx && hoveredTarget.ty === fy;
-          const fyH = sampleTerrainY(wx, wz);
-          queueMesh(getSlopedTileMesh(fx, fy, 'fog', true), M4.trs(wx, -0.02, wz), isHover ? [1.25,1.18,1.0] : (isAdj ? [0.95,0.98,1.05] : [0.75,0.78,0.82]), 1.0, false);
-          queueMesh(MESH.fogCloud, M4.trs(wx, fyH + 0.12 + Math.sin(t*1.4 + fx*1.7 + fy*2.3)*0.08, wz, (fx+fy)*0.8, isHover ? 0.88 : 1.0), isHover ? [1.15,1.10,0.96] : [1,1,1], 1.0, false);
+        if (!showB1) {
+          for (const fk of fogRing) {
+            const [fx, fy] = fk.split(',').map(Number), wx = fx * TILE_SIZE, wz = fy * TILE_SIZE;
+            const isAdj = (Math.abs(fx - state.player.pos.x) + Math.abs(fy - state.player.pos.y)) === 1;
+            const isHover = hoveredTarget && hoveredTarget.kind === 'tile' && hoveredTarget.tx === fx && hoveredTarget.ty === fy;
+            const fyH = sampleTerrainY(wx, wz);
+            queueMesh(getSlopedTileMesh(fx, fy, 'fog', true), M4.trs(wx, -0.02, wz), isHover ? [1.25,1.18,1.0] : (isAdj ? [0.95,0.98,1.05] : [0.75,0.78,0.82]), 1.0, false);
+            queueMesh(MESH.fogCloud, M4.trs(wx, fyH + 0.12 + Math.sin(t*1.4 + fx*1.7 + fy*2.3)*0.08, wz, (fx+fy)*0.8, isHover ? 0.88 : 1.0), isHover ? [1.15,1.10,0.96] : [1,1,1], 1.0, false);
+          }
         }
 
         if (hoveredTarget && hoveredTarget.kind === 'tile') {
@@ -4884,13 +5742,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           queueMesh(MESH.tileFrame, M4.trs(hwx, sampleTerrainY(hwx, hwz) + 0.10, hwz), pendingStructureId ? [0.55, 1.35, 0.85] : [1, 1, 1], 0.95, false);
         }
 
-        // ---- Compute Camera Eye & Look Target (True First-Person 360° Free-Look indoors!) ----
+        // ---- Compute Camera Eye & Look Target (FPV 360° Free-Look OR Overhead 360° Straight-Down Orbit!) ----
         let eye, lookTarget;
-        if (cameraMode === 'interior') {
+        if (isInteriorFpv) {
+          const wb = getCabinWalkBounds();
           eye = [
-            clamp(roomCam.x, -1.08, 1.08),
-            clamp(roomCam.y, 0.76, 1.90),
-            clamp(roomCam.z, -0.92, 1.02)
+            clamp(roomCam.x, wb.minX, wb.maxX),
+            clamp(roomCam.y, wb.minY, wb.maxY),
+            clamp(roomCam.z, wb.minZ, wb.maxZ)
           ];
           const dirX = Math.cos(cam.pitch) * Math.sin(cam.yaw);
           const dirY = Math.sin(cam.pitch);
@@ -4906,9 +5765,10 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         }
 
         // 4. Explorer Character ("Your Sim") + Articulated Limbs + Mood Plumbob
-        const inCabin = Math.abs(sim.x) < 1.35 && Math.abs(sim.z) < 1.35;
-        const onRug = inCabin && hasDecor('woven_rug') && Math.abs(sim.x + 0.05) < 0.72 && Math.abs(sim.z - 0.20) < 0.56;
-        const floorY = inCabin ? (onRug ? 0.43 : 0.38) : sampleTerrainY(sim.x, sim.z);
+        const inCabin = Math.abs(sim.x) < curDims.halfW + 0.14 && Math.abs(sim.z) < curDims.halfD + 0.14;
+        const activeFloorY = getFloorY(activeFloor);
+        const onRug = inCabin && activeFloor === '1f' && hasDecor('woven_rug') && Math.abs(sim.x - curLayout.rug[0]) < 0.72 && Math.abs(sim.z - curLayout.rug[1]) < 0.56;
+        const floorY = inCabin ? (onRug ? 0.43 : activeFloorY) : sampleTerrainY(sim.x, sim.z);
         const popAge = t - avatarPopTime;
         const avPop = (popAge >= 0 && popAge < 0.45) ? Math.sin((popAge / 0.45) * Math.PI) * 0.16 : 0;
         const avScale = (popAge >= 0 && popAge < 0.38) ? 1 + Math.sin((popAge / 0.38) * Math.PI) * 0.09 : 1;
@@ -4916,7 +5776,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const bodyY = floorY + bounce;
         const emLantern = 0.75 + curLight.winGlow * 0.25;
         const simCamDist = Math.hypot(eye[0] - sim.x, eye[2] - sim.z);
-        const hideSimClose = (cameraMode === 'interior' && simCamDist < 0.80);
+        const hideSimClose = (isInteriorFpv && simCamDist < 0.80);
         if (!hideSimClose) {
           queueMesh(MESH.simBody, M4.trs(sim.x, bodyY, sim.z, sim.facing, avScale), [1, 1, 1], emLantern);
           const legSwing = sim.isWalking ? Math.sin(sim.walkPhase) * 0.52 : 0;
@@ -4929,16 +5789,16 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           queueMesh(MESH.simArmL, M4.trsPitch(sim.x - cosF*sx, bodyY + 0.65*avScale, sim.z + sinF*sx, sim.facing, armSwing, avScale));
         }
 
-        if (cameraMode !== 'interior' && cameraMode !== 'stargaze') {
+        if (!isInterior && cameraMode !== 'stargaze') {
           const minVital = Math.min(state.player.hp, state.player.stamina, state.player.sanity);
           const plumbobTint = minVital > 55 ? [0.65, 1.25, 0.78] : (minVital > 28 ? [1.45, 1.05, 0.40] : [1.55, 0.45, 0.40]);
           queueMesh(MESH.plumbob, M4.trs(sim.x, floorY + avatarMetrics.hatTopY + Math.sin(t*3.4)*0.08 + avPop, sim.z, t*1.8), plumbobTint, 1.0, false);
         }
 
-        // 5. 3D Pet Companion (Follows across cabin & sloped hills!)
-        const petInCab = Math.abs(petAnim.x) < 1.32 && Math.abs(petAnim.z) < 1.32;
-        const petOnRug = petInCab && hasDecor('woven_rug') && Math.abs(petAnim.x + 0.05) < 0.72 && Math.abs(petAnim.z - 0.20) < 0.56;
-        const petBaseY = petInCab ? (petOnRug ? 0.42 : 0.38) : sampleTerrainY(petAnim.x, petAnim.z);
+        // 5. 3D Pet Companion (Follows across 1F / 2F / B1 & sloped hills!)
+        const petInCab = Math.abs(petAnim.x) < curDims.halfW + 0.12 && Math.abs(petAnim.z) < curDims.halfD + 0.12;
+        const petOnRug = petInCab && activeFloor === '1f' && hasDecor('woven_rug') && Math.abs(petAnim.x - curLayout.rug[0]) < 0.72 && Math.abs(petAnim.z - curLayout.rug[1]) < 0.56;
+        const petBaseY = petInCab ? (petOnRug ? 0.42 : activeFloorY) : sampleTerrainY(petAnim.x, petAnim.z);
         const petHappyHop = t < petAnim.happyUntil ? Math.abs(Math.sin(t * 13)) * 0.20 : 0;
         const petMoveHop = petAnim.isMoving ? Math.abs(Math.sin(petAnim.hopPhase)) * 0.08 : 0;
         const owlFloat = pet.species === 'star_owl' ? (0.28 + Math.sin(t * 3.8) * 0.09) : 0;
@@ -4947,39 +5807,40 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const isHoverPet = hoveredTarget && hoveredTarget.kind === 'pet';
         queueMesh(MESH.pet, M4.trs(petAnim.x, petBaseY + petHappyHop + petMoveHop + owlFloat, petAnim.z, petAnim.facing, petScale), isHoverPet ? [1.22, 1.18, 1.08] : [1, 1, 1], 1.0);
 
-        // 6. Dynamic 3D Weather Particles (kept outside cabin roof so rain/snow looks cozy through True Interior windows!)
+        // 6. Dynamic 3D Weather Particles (skipped underground in B1 & kept outside widened cabin walls!)
         const wId = wSpec.id;
-        for (const wp of weatherParticles) {
-          const px = cam.cx + wp.ox, pz = cam.cz + wp.oz;
-          const insideCabinBox = Math.abs(px) < 1.65 && Math.abs(pz) < 1.55;
-          if (insideCabinBox && (wId === 'rain' || wId === 'snow')) continue;
-          if (wId === 'rain') {
-            const ph = (t * 2.4 * wp.speed + wp.phase) % 1;
-            const py = 8.5 * (1 - ph) + 0.2;
-            queueMesh(MESH.rainDrop, M4.trs(px, py, pz, 0, 1.0, 0.14), [0.82, 0.92, 1.0], 0.85, false);
-          } else if (wId === 'snow') {
-            const ph = (t * 0.36 * wp.speed + wp.phase) % 1;
-            const py = 7.8 * (1 - ph) + 0.2;
-            const driftX = Math.sin(t * 1.4 + wp.phase * 12) * 0.55;
-            queueMesh(MESH.snowFlake, M4.trs(px + driftX, py, pz, t + wp.phase * 6, 0.9 + (wp.phase % 0.4)), [1, 1, 1], 0.95, false);
-          } else {
-            // Sky-style warm golden / aurora floating spirit motes!
-            if (insideCabinBox) continue;
-            const ph = (t * 0.14 * wp.speed + wp.phase) % 1;
-            const py = 0.6 + ph * 6.5;
-            const drift = Math.sin(t * 1.2 + wp.phase * 10) * 0.45;
-            const moteTint = wId === 'aurora' ? [0.46, 1.0, 0.84] : [1.0, 0.94, 0.68];
-            queueMesh(MESH.lightMote, M4.trs(px + drift, py, pz, t * 1.8, 0.65 + Math.sin(ph * Math.PI) * 0.6), moteTint, 1.0, false);
+        if (!showB1) {
+          for (const wp of weatherParticles) {
+            const px = cam.cx + wp.ox, pz = cam.cz + wp.oz;
+            const insideCabinBox = Math.abs(px) < curDims.halfW + 0.30 && Math.abs(pz) < curDims.halfD + 0.30;
+            if (insideCabinBox && (wId === 'rain' || wId === 'snow')) continue;
+            if (wId === 'rain') {
+              const ph = (t * 2.4 * wp.speed + wp.phase) % 1;
+              const py = 8.5 * (1 - ph) + 0.2;
+              queueMesh(MESH.rainDrop, M4.trs(px, py, pz, 0, 1.0, 0.14), [0.82, 0.92, 1.0], 0.85, false);
+            } else if (wId === 'snow') {
+              const ph = (t * 0.36 * wp.speed + wp.phase) % 1;
+              const py = 7.8 * (1 - ph) + 0.2;
+              const driftX = Math.sin(t * 1.4 + wp.phase * 12) * 0.55;
+              queueMesh(MESH.snowFlake, M4.trs(px + driftX, py, pz, t + wp.phase * 6, 0.9 + (wp.phase % 0.4)), [1, 1, 1], 0.95, false);
+            } else {
+              if (insideCabinBox) continue;
+              const ph = (t * 0.14 * wp.speed + wp.phase) % 1;
+              const py = 0.6 + ph * 6.5;
+              const drift = Math.sin(t * 1.2 + wp.phase * 10) * 0.45;
+              const moteTint = wId === 'aurora' ? [0.46, 1.0, 0.84] : [1.0, 0.94, 0.68];
+              queueMesh(MESH.lightMote, M4.trs(px + drift, py, pz, t * 1.8, 0.65 + Math.sin(ph * Math.PI) * 0.6), moteTint, 1.0, false);
+            }
           }
         }
 
         // ---- Compute Projection & View Matrices ----
         const aspect = cw / Math.max(1, ch);
         const interiorBaseFov = aspect < 0.85 ? 1.24 : 1.02;
-        const fov = cameraMode === 'interior'
-          ? clamp(interiorBaseFov * cam.dist, 0.56, 1.52)
-          : (cameraMode === 'stargaze' ? 0.82 : 0.68);
-        const nearP = cameraMode === 'interior' ? 0.06 : 0.25;
+        const fov = isInteriorFpv
+          ? clamp(interiorBaseFov * cam.dist, 0.56, 1.50)
+          : (cameraMode === 'stargaze' ? 0.82 : (isInterior ? 0.72 : 0.68));
+        const nearP = isInteriorFpv ? 0.06 : (isInterior ? 0.14 : 0.25);
         const proj = M4.perspective(fov, aspect, nearP, 155);
         const view = M4.lookAt(eye, lookTarget, [0, 1, 0]);
         lastVP = M4.mul(proj, view); lastInvVP = M4.invert(lastVP);
@@ -4993,7 +5854,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         const sLen = Math.hypot(sd[0], sd[1], sd[2]) || 1;
         const sunEye = [cam.cx + (sd[0]/sLen)*22, (sd[1]/sLen)*22, cam.cz + (sd[2]/sLen)*22];
         const lightVP = M4.mul(M4.ortho(-18, 18, -18, 18, 2, 54), M4.lookAt(sunEye, [cam.cx, 0, cam.cz], [0, 1, 0]));
-        const useDirShadows = shadowsEnabled && shadowFboReady && cameraMode !== 'stargaze' && cameraMode !== 'interior';
+        const useDirShadows = shadowsEnabled && shadowFboReady && cameraMode !== 'stargaze' && !isInteriorFpv && !showB1;
 
         // ==== PASS 1: Real-Time 1024x1024 Shadow Depth Map ====
         if (useDirShadows) {
@@ -5026,20 +5887,20 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         gl.bindBuffer(gl.ARRAY_BUFFER, skyVbo);
         useAttribs([skyLoc.aQuad]);
         gl.vertexAttribPointer(skyLoc.aQuad, 2, gl.FLOAT, false, 0, 0);
-        gl.uniform3fv(skyLoc.uSkyTop, curLight.skyTop);
-        gl.uniform3fv(skyLoc.uSkyHor, curLight.skyHor);
-        gl.uniform3fv(skyLoc.uSunCol, curLight.sunCol);
+        gl.uniform3fv(skyLoc.uSkyTop, showB1 ? [0.06, 0.05, 0.05] : curLight.skyTop);
+        gl.uniform3fv(skyLoc.uSkyHor, showB1 ? [0.11, 0.09, 0.08] : curLight.skyHor);
+        gl.uniform3fv(skyLoc.uSunCol, showB1 ? [0.16, 0.11, 0.07] : curLight.sunCol);
         gl.uniform1f(skyLoc.uTime, t);
-        gl.uniform1f(skyLoc.uAurora, curAurora);
+        gl.uniform1f(skyLoc.uAurora, showB1 ? 0.0 : curAurora);
         gl.uniform1f(skyLoc.uAspect, cw / Math.max(1, ch));
         const sunProj = M4.transformPoint(lastSkyVP, (sd[0]/sLen)*70, (sd[1]/sLen)*70, (sd[2]/sLen)*70);
-        const sunVis = (sunProj[3] > 0.1 && wId !== 'rain') ? clamp(1.0 - Math.max(0, Math.abs(sunProj[0]) - 1.1), 0, 1) : 0;
+        const sunVis = (!showB1 && sunProj[3] > 0.1 && wId !== 'rain') ? clamp(1.0 - Math.max(0, Math.abs(sunProj[0]) - 1.1), 0, 1) : 0;
         gl.uniform2f(skyLoc.uSunScreen, sunProj[0]*0.5 + 0.5, sunProj[1]*0.5 + 0.5);
         gl.uniform1f(skyLoc.uSunVis, sunVis);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         // ==== PASS 2B: Twinkling 3D Starfield, Constellations & Shooting Stars ====
-        if (curStarAlpha > 0.02) {
+        if (!showB1 && curStarAlpha > 0.02) {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
           gl.useProgram(starProg);
@@ -5115,7 +5976,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           }
         }
 
-        // ==== PASS 3: Beauty Pass (PCF Soft Shadows + Reflective Water + Point Lights) ====
+        // ==== PASS 3: Beauty Pass (PCF Soft Shadows + Reflective Water + Multi-Floor Point Lights) ====
         gl.enable(gl.DEPTH_TEST);
         gl.enable(gl.CULL_FACE);
         gl.useProgram(mainProg);
@@ -5124,11 +5985,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         gl.uniformMatrix4fv(loc.uView, false, view);
         gl.uniformMatrix4fv(loc.uLightVP, false, lightVP);
         gl.uniform3fv(loc.uSunDir, curLight.sunDir);
-        gl.uniform3fv(loc.uSunCol, curLight.sunCol);
-        gl.uniform3fv(loc.uSkyCol, curLight.sky);
-        gl.uniform3fv(loc.uGroundCol, curLight.ground);
-        gl.uniform3fv(loc.uFogCol, curLight.fog);
-        gl.uniform1f(loc.uFogNear, cameraMode === 'interior' ? 30.0 : 24.0);
+        gl.uniform3fv(loc.uSunCol, showB1 ? [0.22, 0.19, 0.16] : curLight.sunCol);
+        gl.uniform3fv(loc.uSkyCol, showB1 ? [0.36, 0.30, 0.25] : curLight.sky);
+        gl.uniform3fv(loc.uGroundCol, showB1 ? [0.22, 0.18, 0.15] : curLight.ground);
+        gl.uniform3fv(loc.uFogCol, showB1 ? [0.09, 0.08, 0.07] : curLight.fog);
+        gl.uniform1f(loc.uFogNear, isInterior ? 32.0 : 24.0);
         gl.uniform1f(loc.uFogFar, 88.0);
         gl.uniform3fv(loc.uCamPos, eye);
         gl.uniform1f(loc.uTime, t);
@@ -5140,25 +6001,56 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
         const flicker = 0.88 + Math.sin(t*11)*0.08 + Math.cos(t*17)*0.04;
         const stoveBuilt = hasDecor('iron_stove');
-        const inRoom = cameraMode === 'interior';
-        const hearthPower = (inRoom ? 0.58 : (0.75 + (state.cabin.warmth/100)*0.65 + (stoveBuilt ? 0.25 : 0))) * flicker;
-        const lanternPower = inRoom ? 0.22 : (0.45 + curLight.winGlow*0.85);
-        const warmSpotPos = (stoveBuilt && state.meta.mode === 'cabin') ? [-0.64, 0.78, 0.92] : campfireLightPos;
-        const warmSpotPow = (stoveBuilt && state.meta.mode === 'cabin') ? (inRoom ? 0.52 : 1.15) : campfireLightPower;
-        const light4Pos = inRoom ? [0.0, 2.04, 0.08] : [-TILE_SIZE, 1.35, 0];
-        const light4Col = inRoom ? [0.46, 0.34, 0.20] : [0.35, 0.64, 0.88];
-        gl.uniform3fv(loc.uLightPos, new Float32Array([
-          0, 0.95, -0.82,
-          sim.x + Math.sin(sim.facing)*0.25, floorY + 0.68, sim.z + Math.cos(sim.facing)*0.25,
-          warmSpotPos[0], warmSpotPos[1], warmSpotPos[2],
-          light4Pos[0], light4Pos[1], light4Pos[2]
-        ]));
-        gl.uniform3fv(loc.uLightCol, new Float32Array([
-          1.12*hearthPower, 0.58*hearthPower, 0.22*hearthPower,
-          0.95*lanternPower, 0.66*lanternPower, 0.32*lanternPower,
-          1.15*warmSpotPow*flicker, 0.62*warmSpotPow*flicker, 0.24*warmSpotPow*flicker,
-          light4Col[0], light4Col[1], light4Col[2]
-        ]));
+        const inRoom = isInterior;
+        if (showB1) {
+          // Warm Amber Cellar Torchlight + Geothermal Hotspring Glow!
+          const hsBuilt = hasDecor('cellar_hotspring');
+          gl.uniform3fv(loc.uLightPos, new Float32Array([
+            0.0, -0.95, -curDims.halfD * 0.72,
+            -curDims.halfW * 0.72, -0.95, 0.25,
+            curLayout.hotspring[0], -1.35, curLayout.hotspring[1],
+            0.0, -0.58, 0.0
+          ]));
+          gl.uniform3fv(loc.uLightCol, new Float32Array([
+            1.18 * flicker, 0.70 * flicker, 0.30 * flicker,
+            0.96 * flicker, 0.56 * flicker, 0.26 * flicker,
+            hsBuilt ? 0.36 : 0.74, hsBuilt ? 0.88 : 0.52, hsBuilt ? 0.96 : 0.28,
+            0.66, 0.48, 0.30
+          ]));
+        } else if (show2F) {
+          // Cozy 2F Loft Pendant Lantern + Panoramic Starlight Accent!
+          gl.uniform3fv(loc.uLightPos, new Float32Array([
+            0.0, 3.25, 0.05,
+            sim.x + Math.sin(sim.facing)*0.25, floorY + 0.68, sim.z + Math.cos(sim.facing)*0.25,
+            curLayout.telescope[0], 2.75, curLayout.telescope[1],
+            0.0, 2.55, curLayout.hearthZ + 0.25
+          ]));
+          gl.uniform3fv(loc.uLightCol, new Float32Array([
+            0.88 * flicker, 0.64 * flicker, 0.34 * flicker,
+            0.52, 0.42, 0.26,
+            0.46, 0.68, 0.92,
+            0.68, 0.46, 0.24
+          ]));
+        } else {
+          const hearthPower = (inRoom ? 0.62 : (0.75 + (state.cabin.warmth/100)*0.65 + (stoveBuilt ? 0.25 : 0))) * flicker;
+          const lanternPower = inRoom ? 0.26 : (0.45 + curLight.winGlow*0.85);
+          const warmSpotPos = (stoveBuilt && state.meta.mode === 'cabin') ? [curLayout.ironStove[0], 0.78, curLayout.ironStove[1]] : campfireLightPos;
+          const warmSpotPow = (stoveBuilt && state.meta.mode === 'cabin') ? (inRoom ? 0.54 : 1.15) : campfireLightPower;
+          const light4Pos = inRoom ? [0.0, 2.08, 0.08] : [-TILE_SIZE, 1.35, 0];
+          const light4Col = inRoom ? [0.54, 0.40, 0.24] : [0.35, 0.64, 0.88];
+          gl.uniform3fv(loc.uLightPos, new Float32Array([
+            0, 0.95, curLayout.hearthZ + 0.14,
+            sim.x + Math.sin(sim.facing)*0.25, floorY + 0.68, sim.z + Math.cos(sim.facing)*0.25,
+            warmSpotPos[0], warmSpotPos[1], warmSpotPos[2],
+            light4Pos[0], light4Pos[1], light4Pos[2]
+          ]));
+          gl.uniform3fv(loc.uLightCol, new Float32Array([
+            1.12*hearthPower, 0.58*hearthPower, 0.22*hearthPower,
+            0.95*lanternPower, 0.66*lanternPower, 0.32*lanternPower,
+            1.15*warmSpotPow*flicker, 0.62*warmSpotPow*flicker, 0.24*warmSpotPow*flicker,
+            light4Col[0], light4Col[1], light4Col[2]
+          ]));
+        }
 
         useAttribs([loc.aPos, loc.aNorm, loc.aCol, loc.aMat]);
 
@@ -5184,14 +6076,17 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       return {
         walkCharacterTo, walkCharacterInCabin, snapCharacterTo, setCameraPreset, cycleInteriorSpot, focusOnTile, setWallsCutaway,
-        rebuildAvatar, rebuildPet, triggerPetHop, triggerMeteorShower, invalidateTerrainCache,
+        rebuildAvatar, rebuildPet, rebuildCabin, triggerPetHop, triggerMeteorShower, invalidateTerrainCache,
+        setInteriorView, toggleInteriorView, setActiveFloor, cycleActiveFloor,
         getCameraMode: () => cameraMode,
+        getInteriorView: () => interiorView,
+        getActiveFloor: () => activeFloor,
         spinCharacter: rad => { sim.facing += rad; },
         triggerTilePop: k => tilePopTimers.set(k, performance.now()*0.001),
         triggerDecorPop: id => decorPopTimers.set(id, performance.now()*0.001),
         spawnFloatingText, spawnFloatingTextAt,
-        rotateBy: rad => { cam.targetYaw += (cameraMode === 'interior' ? -rad : rad); },
-        zoomBy: d => { const [lo, hi] = getDistBounds(); cam.targetDist = clamp(cam.targetDist + (cameraMode === 'interior' ? d * 0.048 : d), lo, hi); },
+        rotateBy: rad => { cam.targetYaw += ((cameraMode === 'interior' && interiorView === 'fpv') ? -rad : rad); },
+        zoomBy: d => { applyZoomChange(d); },
         setBuildHighlight: flag => { buildModeActive = flag; },
         setShadowsEnabled: flag => { shadowsEnabled = flag && shadowFboReady; }
       };
@@ -5270,7 +6165,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         html += `
           <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;">
             <button id="btnQuickRest" class="btn btn-primary btn-touch" style="flex:1;" type="button">🛏️ 休整過夜（體力+${45 + buffs.restStamina} / 精神+${35 + buffs.restSanity}）</button>
-            <button id="btnQuickInterior" class="btn btn-touch" type="button">🛋️ 真室內</button>
+            <button id="btnQuickInterior" class="btn btn-touch" type="button">🛋️ 室內模式</button>
             <button id="btnQuickHearth" class="btn btn-touch" type="button">🔥 烤火</button>
             <button id="btnQuickExplore" class="btn btn-sage btn-touch" type="button">🧭 探索山川</button>
           </div>`;
@@ -5290,7 +6185,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
 
       body.querySelectorAll('[data-cid]').forEach(b => b.addEventListener('click', () => resolveChoice(b.dataset.cid, b.dataset.clabel)));
       const qr = document.getElementById('btnQuickRest'); if (qr) qr.addEventListener('click', restInCabin);
-      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); if (isCompactViewport()) setStoryMinimized(true); showToast('🛋️ 真室內自由漫遊：拖曳 360° 環顧、點地板走動、點「🚶 換位」切換窗景與爐火！'); });
+      const qi = document.getElementById('btnQuickInterior'); if (qi) qi.addEventListener('click', () => { World3D.setCameraPreset('interior'); if (isCompactViewport()) setStoryMinimized(true); showToast('🛋️ 室內模式：拖曳 360° 漫遊，雙指縮小或點「🦅 俯瞰」即可從正上方鳥瞰全屋！'); });
       const qh = document.getElementById('btnQuickHearth'); if (qh) qh.addEventListener('click', warmByHearth);
       const qe = document.getElementById('btnQuickExplore'); if (qe) qe.addEventListener('click', () => { World3D.setCameraPreset('map'); if (isCompactViewport()) setStoryMinimized(true); showToast('直接點擊山坡花坡、瀑布谷或相鄰 3D 迷霧即可出門探險！'); });
       const rh = document.getElementById('btnRetHome'); if (rh) rh.addEventListener('click', returnToCabin);
@@ -5421,13 +6316,14 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       document.querySelectorAll('.drawer-tab[data-dtab]').forEach(t => t.classList.toggle('active', t.dataset.dtab === tab));
       document.getElementById('btnToggleAvatar').classList.toggle('active', tab === 'avatar');
       document.getElementById('btnTogglePet')?.classList.toggle('active', tab === 'pet');
-      document.getElementById('btnToggleCabinBuild').classList.toggle('active', tab === 'cabin_build');
+      document.getElementById('btnToggleCabinBuild').classList.toggle('active', tab === 'cabin_build' || tab === 'cabin_expand');
       document.getElementById('btnToggleCityBuild').classList.toggle('active', tab === 'city_build');
       document.getElementById('btnToggleBag').classList.toggle('active', tab === 'bag' || tab === 'world' || tab === 'journal');
       World3D.setBuildHighlight(tab === 'cabin_build');
       if (tab === 'avatar') { World3D.setCameraPreset('avatar'); World3D.setWallsCutaway(true); }
       else if (tab === 'pet') { if (World3D.getCameraMode() !== 'interior') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); } }
       else if (tab === 'cabin_build') { if (World3D.getCameraMode() !== 'interior') { World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true); } }
+      else if (tab === 'cabin_expand') { if (World3D.getCameraMode() !== 'interior') { World3D.setCameraPreset('cabin'); } }
       else if (tab === 'city_build') { World3D.setCameraPreset('map'); }
       renderDrawer();
     }
@@ -5586,20 +6482,54 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         });
       } else if (activeDrawerTab === 'cabin_build') {
         const placed = state.cabin.decor || [];
+        const exp = ensureExpansion(state);
+        const dims = getCabinDims(exp);
         const isInterior = World3D.getCameraMode() === 'interior';
+        const isOverhead = isInterior && World3D.getInteriorView() === 'overhead';
+        const curFl = World3D.getActiveFloor();
+        const floorBtn = (fl, lbl, unlocked) => `<button class="cas-pill ${curFl === fl ? 'active' : ''}" data-pick-floor="${fl}" ${unlocked ? '' : 'disabled'} type="button">${lbl}${unlocked ? '' : ' 🔒'}</button>`;
         let html = `
-          <div class="row-card" style="background:rgba(217,154,67,0.14);border-color:rgba(232,175,92,0.45);">
+          <div class="row-card" style="background:rgba(217,154,67,0.14);border-color:rgba(232,175,92,0.45);flex-direction:column;align-items:stretch;gap:8px;">
             <div>
-              <div class="rc-title">🛋️ 真室內體驗模式</div>
-              <div class="rc-desc">${isInterior ? '你目前正置身溫馨虛擬房內！可 360° 環顧並即時擺放火爐與傢俱。' : '切換走進木屋內部，從窗口遠眺雪峰雲海與天氣，360° 欣賞你的房間！'}</div>
+              <div class="rc-title">🛋️ 室內模式（${esc(dims.label)} · Lv.${state.cabin.level}）</div>
+              <div class="rc-desc">${isInterior ? (isOverhead ? '目前為「正上方俯瞰」：可 360° 旋轉鳥瞰全室格局，拉近即回到第一人稱！' : '目前為「360° 漫遊」：拉遠或點下方「🦅 正上方俯瞰」即可鳥瞰全屋！') : '走進室內 360° 自由漫遊，或直接切換「正上方俯瞰」規劃全屋傢俱！'}</div>
             </div>
-            <button id="btnDrawerToggleInterior" class="btn btn-primary" type="button">${isInterior ? '🏡 返回剖面' : '🛋️ 進入真室內'}</button>
-          </div>
-          <div style="font-size:12px;color:var(--ink-secondary);">模擬市民模式：小屋 <strong>Lv.${state.cabin.level}</strong> · 爐火 <strong>${state.cabin.warmth}%</strong>。點擊屋內青色發光地板位或下方按鈕即可建造！</div>`;
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button id="btnDrawerToggleInterior" class="btn btn-primary" style="flex:1;" type="button">${isInterior ? '🏡 返回外觀' : '🛋️ 進入室內模式'}</button>
+              <button id="btnDrawerTopDown" class="btn ${isOverhead ? 'btn-sage' : ''}" style="flex:1;" type="button">${isOverhead ? '👁️ 切回漫遊' : '🦅 正上方俯瞰'}</button>
+              <button id="btnJumpExpand" class="btn" type="button">🏠 拓寬／擴建</button>
+            </div>
+          </div>`;
+        if (exp.hasSecondFloor || exp.hasBasement) {
+          html += `
+            <div class="cas-section">
+              <div class="cas-label">🪜 切換瀏覽樓層（目前：${curFl.toUpperCase()}）</div>
+              <div class="cas-grid">
+                ${floorBtn('b1', '⬇️ B1 地下室', exp.hasBasement)}
+                ${floorBtn('1f', '🏠 1F 一樓', true)}
+                ${floorBtn('2f', '⬆️ 2F 二樓', exp.hasSecondFloor)}
+              </div>
+            </div>`;
+        }
+        html += `<div style="font-size:12px;color:var(--ink-secondary);">爐火 <strong>${state.cabin.warmth}%</strong> · 建材：🪵松木×${hasItem(state, 'pine_wood')} · ⚙️齒輪×${hasItem(state, 'bronze_gear')} · 🍄銀霧菇×${hasItem(state, 'silver_shroom')}</div>`;
+        const floorTag = item => {
+          if (item.floor === '2f') return '2F 二樓';
+          if (item.floor === 'b1') return 'B1 地下室';
+          if (item.minWidthTier === 2) return '1F 莊園大廳';
+          if (item.minWidthTier === 1) return '1F 拓寬翼';
+          return '1F 主廳';
+        };
         for (const item of CABIN_CATALOG) {
-          const built = hasDecor(item.id), canAfford = item.cost.every(r => hasItem(state, r.id) >= r.qty);
+          const built = hasDecor(item.id);
+          const lockedWidth = Boolean(item.minWidthTier && exp.widthTier < item.minWidthTier);
+          const lockedExp = Boolean(item.reqExp && !hasExpansion(item.reqExp));
+          const locked = lockedWidth || lockedExp;
+          const canAfford = !locked && item.cost.every(r => hasItem(state, r.id) >= r.qty);
           const costTxt = item.cost.map(r => `${matName(r.id)} ${hasItem(state, r.id)}/${r.qty}`).join('、');
-          html += `<div class="row-card"><div><div class="rc-title">${esc(item.name)}</div><div class="rc-desc">${esc(item.desc)}</div><div class="rc-desc" style="color:var(--amber-ink);">需求：${esc(costTxt)}</div></div>${built ? '<span class="delta-badge pos">已擺設</span>' : `<button class="btn btn-primary" data-cbuild="${esc(item.id)}" ${canAfford ? '' : 'disabled'} type="button">建造</button>`}</div>`;
+          const lockTxt = lockedWidth
+            ? `需先於「🏠 擴建」完成房屋拓寬 ${item.minWidthTier === 1 ? 'I' : 'II'}`
+            : (lockedExp ? `需先於「🏠 擴建」解鎖${item.floor === '2f' ? '二樓閣樓' : '地下室'}` : '');
+          html += `<div class="row-card"><div><div class="rc-title">${esc(item.name)} <span class="qty-tag">${floorTag(item)}</span></div><div class="rc-desc">${esc(item.desc)}</div><div class="rc-desc" style="color:${locked ? 'var(--ink-muted)' : 'var(--amber-ink)'};">${locked ? `🔒 ${esc(lockTxt)}` : `需求：${esc(costTxt)}`}</div></div>${built ? '<span class="delta-badge pos">已擺設</span>' : `<button class="btn btn-primary" data-cbuild="${esc(item.id)}" ${canAfford ? '' : 'disabled'} type="button">${locked ? '未解鎖' : '建造'}</button>`}</div>`;
         }
         html += `<div style="font-size:12px;font-weight:700;color:var(--amber-ink);margin-top:4px;">✨ 已安放擺設（${placed.length}）</div>`;
         html += placed.map(d => `<div class="row-card"><div><div class="rc-title">${esc(d.name)}</div><div class="rc-desc">${esc(d.desc)}</div></div><span class="delta-badge pos">生效</span></div>`).join('');
@@ -5608,18 +6538,97 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
           if (World3D.getCameraMode() === 'interior') {
             World3D.setCameraPreset('cabin');
             World3D.setWallsCutaway(true);
-            showToast('🏡 已返回小屋剖面俯瞰視角。');
+            showToast('🏡 已返回小屋剖面視角。');
           } else {
             World3D.setCameraPreset('interior');
-            showToast('🛋️ 已切換為「真室內」漫遊模式！拖曳 360° 環顧房間與窗外風景');
+            showToast('🛋️ 已進入「室內模式」！拖曳 360° 環顧，拉遠或點「🦅 俯瞰」即可正上方鳥瞰！');
           }
           renderDrawer();
         });
+        document.getElementById('btnDrawerTopDown')?.addEventListener('click', () => {
+          World3D.toggleInteriorView();
+          if (isCompactViewport()) closeDrawer();
+          else renderDrawer();
+        });
+        document.getElementById('btnJumpExpand')?.addEventListener('click', () => openDrawer('cabin_expand'));
+        box.querySelectorAll('[data-pick-floor]').forEach(b => b.addEventListener('click', () => {
+          World3D.setActiveFloor(b.dataset.pickFloor, true);
+          renderDrawer();
+        }));
         box.querySelectorAll('[data-cbuild]').forEach(b => b.addEventListener('click', () => craftCabinFurniture(b.dataset.cbuild)));
+      } else if (activeDrawerTab === 'cabin_expand') {
+        const exp = ensureExpansion(state);
+        const dims = getCabinDims(exp);
+        const curFl = World3D.getActiveFloor();
+        const doneCount = EXPANSION_CATALOG.filter(e => hasExpansion(e.id)).length;
+        const floorBtn = (fl, lbl, unlocked) => `<button class="cas-pill ${curFl === fl ? 'active' : ''}" data-exp-floor="${fl}" ${unlocked ? '' : 'disabled'} type="button">${lbl}${unlocked ? '' : ' 🔒'}</button>`;
+        let html = `
+          <div class="row-card" style="background:rgba(104,173,128,0.14);border-color:rgba(104,173,128,0.45);flex-direction:column;align-items:stretch;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div class="rc-title">🏰 ${esc(dims.label)}（擴建 ${doneCount}/${EXPANSION_CATALOG.length}）</div>
+              <span class="delta-badge pos">血量上限 ${state.player.hpMax}</span>
+            </div>
+            <div class="rc-desc">室內尺寸 <strong>${(dims.halfW * 2).toFixed(2)}×${(dims.halfD * 2).toFixed(2)}</strong> · 支援拓寬大廳、二樓星空閣樓、B1 石砌地下室、陽光玻璃花房與屋頂露台！</div>
+            <div class="cas-grid">
+              ${floorBtn('b1', '⬇️ B1 地下室', exp.hasBasement)}
+              ${floorBtn('1f', '🏠 1F 一樓', true)}
+              ${floorBtn('2f', '⬆️ 2F 二樓', exp.hasSecondFloor)}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="btnExpandTopDown" class="btn btn-primary" style="flex:1;" type="button">🦅 室內正上方俯瞰</button>
+              <button id="btnExpandFullExterior" class="btn" style="flex:1;" type="button">🏠 欣賞莊園全貌</button>
+            </div>
+          </div>
+          <div class="row-card" style="background:rgba(217,154,67,0.12);border-color:rgba(232,175,92,0.4);">
+            <div>
+              <div class="rc-title">🪓 屋旁採伐整料</div>
+              <div class="rc-desc">消耗 12 體力 → 獲得乾燥松木×3 ＋ 機率青銅齒輪／銀霧菇<br><span style="color:var(--amber-ink);">現有：🪵松木×${hasItem(state, 'pine_wood')} · ⚙️齒輪×${hasItem(state, 'bronze_gear')} · 🍄銀霧菇×${hasItem(state, 'silver_shroom')}</span></div>
+            </div>
+            <button id="btnGatherHomeMat" class="btn btn-sage" type="button">採伐</button>
+          </div>`;
+        for (const spec of EXPANSION_CATALOG) {
+          const built = hasExpansion(spec.id);
+          const missingReq = Boolean(spec.req && !hasExpansion(spec.req));
+          const reqSpec = spec.req ? EXPANSION_CATALOG.find(x => x.id === spec.req) : null;
+          const canAfford = !built && !missingReq && spec.cost.every(r => hasItem(state, r.id) >= r.qty);
+          const costTxt = spec.cost.map(r => `${matName(r.id)} ${hasItem(state, r.id)}/${r.qty}`).join('、');
+          html += `
+            <div class="row-card">
+              <div>
+                <div class="rc-title">${spec.icon} ${esc(spec.name)}</div>
+                <div class="rc-desc">${esc(spec.desc)}</div>
+                <div class="rc-desc" style="color:${missingReq ? 'var(--ink-muted)' : 'var(--amber-ink)'};">${missingReq ? `🔒 需先完成「${esc(reqSpec?.name || spec.req)}」` : `需求：${esc(costTxt)}`}</div>
+              </div>
+              ${built ? '<span class="delta-badge pos">✓ 已擴建</span>' : `<button class="btn btn-primary" data-expand-id="${esc(spec.id)}" ${canAfford ? '' : 'disabled'} type="button">${missingReq ? '待前置' : '擴建'}</button>`}
+            </div>`;
+        }
+        box.innerHTML = html;
+        document.getElementById('btnGatherHomeMat')?.addEventListener('click', gatherHomeMaterials);
+        document.getElementById('btnExpandTopDown')?.addEventListener('click', () => {
+          World3D.setCameraPreset('interior');
+          World3D.setInteriorView('overhead', false, true);
+          if (isCompactViewport()) closeDrawer();
+          else renderDrawer();
+        });
+        document.getElementById('btnExpandFullExterior')?.addEventListener('click', () => {
+          World3D.setCameraPreset('cabin');
+          World3D.setWallsCutaway(false);
+          if (isCompactViewport()) closeDrawer();
+          showToast('🏠 已切換為完整外觀視角，欣賞你的多層莊園與屋頂露台！');
+        });
+        box.querySelectorAll('[data-exp-floor]').forEach(b => b.addEventListener('click', () => {
+          if (World3D.getCameraMode() !== 'interior') {
+            World3D.setCameraPreset('cabin');
+            World3D.setWallsCutaway(true);
+          }
+          World3D.setActiveFloor(b.dataset.expFloor, true);
+          renderDrawer();
+        }));
+        box.querySelectorAll('[data-expand-id]').forEach(b => b.addEventListener('click', () => buildCabinExpansion(b.dataset.expandId)));
       } else if (activeDrawerTab === 'city_build') {
         const buffs = getGlobalBuffs(state);
-        const builtCount = buffs.campfires + buffs.towers + buffs.farms + buffs.depots;
-        let html = `<div style="font-size:12px;color:var(--ink-secondary);">模擬城市模式：已建 <strong>${builtCount}</strong> 座荒野設施（營火×${buffs.campfires} · 瞭望塔×${buffs.towers} · 農田×${buffs.farms} · 驛站×${buffs.depots}）。選擇藍圖後點擊 3D 荒野地塊即可落成！</div>`;
+        const builtCount = buffs.campfires + buffs.towers + buffs.farms + buffs.depots + buffs.mills + buffs.windmills + buffs.shrines;
+        let html = `<div style="font-size:12px;color:var(--ink-secondary);">模擬城市模式：已建 <strong>${builtCount}</strong> 座荒野設施（營火×${buffs.campfires} · 瞭望塔×${buffs.towers} · 農田×${buffs.farms} · 驛站×${buffs.depots} · 鋸木工坊×${buffs.mills} · 風車×${buffs.windmills} · 祭壇×${buffs.shrines}）。選擇藍圖後點擊 3D 荒野地塊即可落成！</div>`;
         for (const s of FRONTIER_CATALOG) {
           const canAfford = s.cost.every(r => hasItem(state, r.id) >= r.qty);
           const costTxt = s.cost.map(r => `${matName(r.id)} ${hasItem(state, r.id)}/${r.qty}`).join('、');
@@ -5782,7 +6791,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
     });
     document.getElementById('btnToggleCabinBuild').addEventListener('click', () => {
       cancelFrontierPlacement();
-      if (document.getElementById('drawerDock').classList.contains('open') && activeDrawerTab === 'cabin_build') closeDrawer();
+      if (document.getElementById('drawerDock').classList.contains('open') && ['cabin_build', 'cabin_expand'].includes(activeDrawerTab)) closeDrawer();
       else openDrawer('cabin_build');
     });
     document.getElementById('btnToggleCityBuild').addEventListener('click', () => {
@@ -5828,7 +6837,7 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       World3D.setCameraPreset('interior');
       if (isCompactViewport()) setCamDockOpen(false);
       renderDrawer();
-      showToast('🛋️ 真室內 360° 自由漫遊：拖曳自由環顧、點地板走動、點「🚶 換位」切換窗景與爐火！');
+      showToast('🛋️ 室內模式：拖曳 360° 環顧、縮小或點「🦅 俯瞰」即可從正上方鳥瞰全屋！');
     });
     document.getElementById('btnCamCabin').addEventListener('click', () => { World3D.setCameraPreset('cabin'); if (isCompactViewport()) setCamDockOpen(false); renderDrawer(); });
     document.getElementById('btnCamMap').addEventListener('click', () => { World3D.setCameraPreset('map'); if (isCompactViewport()) setCamDockOpen(false); renderDrawer(); });
@@ -5839,13 +6848,15 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       renderUI();
       showToast('🔭 觀星模式已展開！拖曳仰望極光星空並點擊發光星座收集祝福');
     });
+    document.getElementById('btnInteriorFloor')?.addEventListener('click', () => { World3D.cycleActiveFloor(); renderDrawer(); });
+    document.getElementById('btnInteriorView')?.addEventListener('click', () => { World3D.toggleInteriorView(); renderDrawer(); });
     document.getElementById('btnInteriorSpot')?.addEventListener('click', () => World3D.cycleInteriorSpot());
     document.getElementById('btnInteriorBuild').addEventListener('click', () => openDrawer('cabin_build'));
     document.getElementById('btnExitInterior').addEventListener('click', () => {
       World3D.setCameraPreset('cabin');
       World3D.setWallsCutaway(true);
       renderDrawer();
-      showToast('🏡 已返回小屋剖面俯瞰視角。');
+      showToast('🏡 已返回小屋剖面視角。');
     });
     document.getElementById('btnToggleStarList')?.addEventListener('click', () => {
       const isOpen = document.getElementById('stargazeBar')?.classList.contains('chips-open');
@@ -6152,6 +7163,8 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
         ensureAllExtras(state);
         World3D.rebuildAvatar(state.player.avatar, false);
         World3D.rebuildPet(state.pet, false);
+        World3D.rebuildCabin(ensureExpansion(state), false);
+        World3D.setActiveFloor('1f', false);
         World3D.invalidateTerrainCache();
         World3D.snapCharacterTo(state.player.pos.x, state.player.pos.y);
         World3D.focusOnTile(state.player.pos.x, state.player.pos.y, state.meta.mode === 'cabin');
@@ -6169,9 +7182,11 @@ ${JSON.stringify(buildAIContextObject(actionText), null, 2)}`;
       state.player.avatar = keptAvatar;
       state.pet = keptPet;
       undoStack = []; try { localStorage.removeItem(UNDO_KEY); } catch {}
-      currentScene = { title: '山坡晨光中的 3D 邊境小屋', subtitle: '全新世界 · 光遇式山川雲海、真室內與 3D 養寵已就緒', narrative: '壁爐重新燃起微光，窗外的晨曦花坡、瀑布溪谷與遠方雲海正等待你與夥伴再度出發！', callbackNotice: null, lastDeltaPills: [], choices: [] };
+      currentScene = { title: '山坡晨光中的 3D 邊境小屋', subtitle: '全新世界 · 室內模式、多樓層擴建與 3D 養寵已就緒', narrative: '壁爐重新燃起微光，窗外的晨曦花坡、瀑布溪谷與遠方雲海正等待你與夥伴再度出發！', callbackNotice: null, lastDeltaPills: [], choices: [] };
       World3D.rebuildAvatar(state.player.avatar, false);
       World3D.rebuildPet(state.pet, false);
+      World3D.rebuildCabin(ensureExpansion(state), false);
+      World3D.setActiveFloor('1f', false);
       World3D.invalidateTerrainCache();
       World3D.snapCharacterTo(0, 0); World3D.setCameraPreset('cabin'); World3D.setWallsCutaway(true);
       saveState(); renderUI(); document.getElementById('modalSave').classList.remove('open');
